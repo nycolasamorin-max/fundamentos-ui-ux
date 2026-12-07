@@ -126,7 +126,10 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: var(--space-md);
+      gap: var(--space-sm) var(--space-md);
+    }
+    .brand-lockup {
+      flex-shrink: 0;
     }
 
     .brand-lockup {
@@ -180,11 +183,16 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: var(--space-xs);
+      justify-content: center;
+      gap: 4px;
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      padding: 4px;
+      border-radius: var(--rounded-lg);
     }
     .nav-tab {
-      min-height: 44px;
-      padding: var(--space-sm) var(--space-md);
+      min-height: 36px;
+      padding: 6px 12px;
       background: transparent;
       border: 1px solid transparent;
       border-radius: var(--rounded);
@@ -222,11 +230,13 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: var(--space-sm);
+      justify-content: flex-end;
+      gap: 8px;
+      margin-left: auto;
     }
     .btn-utility {
-      min-height: 44px;
-      padding: var(--space-sm) var(--space-md);
+      min-height: 40px;
+      padding: 6px 12px;
       background: var(--surface-container);
       border: 1px solid var(--outline-variant);
       border-radius: var(--rounded);
@@ -275,6 +285,46 @@
     .btn-utility.is-active .count-pill {
       background: var(--primary-container);
       color: var(--on-primary-container);
+    }
+
+    /* High-visibility Login CTA Button */
+    .btn-login-cta {
+      min-height: 40px;
+      padding: 6px 16px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-container) 100%);
+      border: 1px solid #ff707e;
+      border-radius: var(--rounded);
+      color: #ffffff;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 0 18px color-mix(in srgb, var(--primary) 55%, transparent),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition: transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  filter var(--dur-short) var(--ease-out);
+    }
+    .btn-login-cta:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+      box-shadow: 0 0 26px color-mix(in srgb, var(--primary) 80%, transparent),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+    .btn-login-cta:active {
+      transform: scale(0.97);
+    }
+    .btn-login-cta.is-logged-in {
+      background: var(--surface-container-high);
+      border-color: var(--positive);
+      color: var(--on-surface);
+      box-shadow: 0 0 14px color-mix(in srgb, var(--positive) 32%, transparent);
     }
 
     /* Hero Banner & Orientation Strip */
@@ -1257,9 +1307,9 @@
           <span>Comparar</span>
           <span class="count-pill" id="compare-count">0/2</span>
         </button>
-        <a href="login.html" id="btn-auth-status" class="btn-utility">
-          <i data-lucide="user" aria-hidden="true"></i>
-          <span id="auth-user-label">Entrar</span>
+        <a href="login.html" id="btn-auth-status" class="btn-login-cta">
+          <i data-lucide="log-in" aria-hidden="true"></i>
+          <span id="auth-user-label">Entrar / Cadastrar</span>
         </a>
       </div>
     </div>
@@ -1792,8 +1842,12 @@
     function updateAuthHeaderStatus() {
       const session = JSON.parse(localStorage.getItem("veloxauto_session") || "null");
       const labelEl = document.getElementById("auth-user-label");
+      const btnEl = document.getElementById("btn-auth-status");
       if (labelEl) {
-        labelEl.textContent = session && session.name ? session.name.split(" ")[0] : "Entrar";
+        labelEl.textContent = session && session.name ? `Olá, ${session.name.split(" ")[0]}` : "Entrar / Cadastrar";
+      }
+      if (btnEl) {
+        btnEl.classList.toggle("is-logged-in", Boolean(session && session.name));
       }
     }
 
