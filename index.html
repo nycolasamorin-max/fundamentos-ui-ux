@@ -126,10 +126,35 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: var(--space-sm) var(--space-md);
+      gap: var(--space-md);
     }
     .brand-lockup {
       flex-shrink: 0;
+    }
+    .segment-bar-wrap {
+      background: color-mix(in srgb, var(--surface-container) 75%, var(--background));
+      border-top: 1px solid var(--outline-variant);
+    }
+    .segment-bar-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 10px var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm) var(--space-md);
+    }
+    .segment-bar-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
     }
 
     .brand-lockup {
@@ -178,43 +203,53 @@
       margin-top: 2px;
     }
 
-    /* Primary Segment Navigation */
+    /* Primary Segment Navigation (Sub-navbar intuitiva com ícones e contadores) */
     .segment-nav {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: center;
-      gap: 4px;
-      background: var(--surface-container);
-      border: 1px solid var(--outline-variant);
-      padding: 4px;
-      border-radius: var(--rounded-lg);
+      gap: 8px;
+      flex: 1;
     }
     .nav-tab {
-      min-height: 36px;
-      padding: 6px 12px;
-      background: transparent;
-      border: 1px solid transparent;
+      min-height: 38px;
+      padding: 6px 14px;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
       border-radius: var(--rounded);
       color: var(--on-surface-variant);
       font-family: var(--font-label);
       font-size: var(--label-size);
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: var(--space-xs);
+      gap: 8px;
       transition: background-color var(--dur-micro) var(--ease-out),
                   color var(--dur-micro) var(--ease-out),
                   border-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
                   transform var(--dur-micro) var(--ease-out);
+    }
+    .nav-tab svg {
+      width: 15px;
+      height: 15px;
+      opacity: 0.85;
+    }
+    .nav-tab-count {
+      padding: 1px 6px;
+      border-radius: var(--rounded);
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+      font-size: 0.6875rem;
+      font-weight: 700;
     }
     .nav-tab:hover {
       color: var(--on-surface);
-      background: var(--surface-container);
-      border-color: var(--outline-variant);
+      background: var(--surface-container-high);
+      border-color: var(--outline);
     }
     .nav-tab:active {
       transform: scale(0.97);
@@ -224,6 +259,13 @@
       background: var(--primary-container);
       border-color: var(--primary);
       box-shadow: var(--glow-primary);
+    }
+    .nav-tab.is-active svg {
+      opacity: 1;
+    }
+    .nav-tab.is-active .nav-tab-count {
+      background: rgba(0, 0, 0, 0.35);
+      color: #ffffff;
     }
 
     .header-actions {
@@ -1256,8 +1298,16 @@
     }
 
     @media (max-width: 640px) {
-      .header-inner, .hero-inner, .marketplace-shell {
+      .header-inner, .segment-bar-inner, .hero-inner, .marketplace-shell {
         padding: var(--space-md);
+      }
+      .segment-nav {
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        padding-bottom: 4px;
+      }
+      .nav-tab {
+        white-space: nowrap;
       }
       .kpi-grid {
         grid-template-columns: 1fr;
@@ -1273,7 +1323,7 @@
 </head>
 <body>
 
-  <!-- Top Header & Primary Segment Navigation -->
+  <!-- Top Header & Dedicated Category Filter Bar -->
   <header class="site-header">
     <div class="header-inner">
       <a href="index.html" class="brand-lockup">
@@ -1283,14 +1333,6 @@
           <div class="brand-sub">Marketplace Automotivo Nacional</div>
         </div>
       </a>
-
-      <nav class="segment-nav" aria-label="Segmentos de veículos">
-        <button type="button" class="nav-tab is-active" data-seg="Todos" onclick="setSegmentFilter('Todos')">Todos</button>
-        <button type="button" class="nav-tab" data-seg="Sedan" onclick="setSegmentFilter('Sedan')">Sedans</button>
-        <button type="button" class="nav-tab" data-seg="Hatch" onclick="setSegmentFilter('Hatch')">Hatches</button>
-        <button type="button" class="nav-tab" data-seg="SUV" onclick="setSegmentFilter('SUV')">SUVs</button>
-        <button type="button" class="nav-tab" data-seg="Camionete" onclick="setSegmentFilter('Camionete')">Camionetes</button>
-      </nav>
 
       <div class="header-actions">
         <button type="button" class="btn-utility" onclick="openVehicleEditorModal(null)" title="Adicionar novo veículo ao db.json">
@@ -1311,6 +1353,42 @@
           <i data-lucide="log-in" aria-hidden="true"></i>
           <span id="auth-user-label">Entrar / Cadastrar</span>
         </a>
+      </div>
+    </div>
+
+    <div class="segment-bar-wrap">
+      <div class="segment-bar-inner">
+        <span class="segment-bar-label">
+          <i data-lucide="layout-grid" aria-hidden="true"></i>
+          <span>Filtrar modelo por carroceria:</span>
+        </span>
+        <nav class="segment-nav" aria-label="Filtrar modelos por carroceria">
+          <button type="button" class="nav-tab is-active" data-seg="Todos" onclick="setSegmentFilter('Todos')">
+            <i data-lucide="layers" aria-hidden="true"></i>
+            <span>Todos os Modelos</span>
+            <span class="nav-tab-count" id="seg-count-Todos">0</span>
+          </button>
+          <button type="button" class="nav-tab" data-seg="Sedan" onclick="setSegmentFilter('Sedan')">
+            <i data-lucide="car-front" aria-hidden="true"></i>
+            <span>Sedans</span>
+            <span class="nav-tab-count" id="seg-count-Sedan">0</span>
+          </button>
+          <button type="button" class="nav-tab" data-seg="Hatch" onclick="setSegmentFilter('Hatch')">
+            <i data-lucide="car" aria-hidden="true"></i>
+            <span>Hatches</span>
+            <span class="nav-tab-count" id="seg-count-Hatch">0</span>
+          </button>
+          <button type="button" class="nav-tab" data-seg="SUV" onclick="setSegmentFilter('SUV')">
+            <i data-lucide="shield" aria-hidden="true"></i>
+            <span>SUVs</span>
+            <span class="nav-tab-count" id="seg-count-SUV">0</span>
+          </button>
+          <button type="button" class="nav-tab" data-seg="Camionete" onclick="setSegmentFilter('Camionete')">
+            <i data-lucide="truck" aria-hidden="true"></i>
+            <span>Camionetes</span>
+            <span class="nav-tab-count" id="seg-count-Camionete">0</span>
+          </button>
+        </nav>
       </div>
     </div>
   </header>
@@ -1449,11 +1527,11 @@
         <div class="range-pair">
           <div class="sub-input-wrap">
             <label class="sub-label" for="filter-km-min">Mín KM</label>
-            <input type="number" id="filter-km-min" class="filter-control" placeholder="0" step="5000" oninput="handleFilterChange()">
+            <input type="number" id="filter-km-min" class="filter-control" placeholder="0" min="0" max="999999" step="any" oninput="handleFilterChange()">
           </div>
           <div class="sub-input-wrap">
             <label class="sub-label" for="filter-km-max">Máx KM</label>
-            <input type="number" id="filter-km-max" class="filter-control" placeholder="120000" step="5000" oninput="handleFilterChange()">
+            <input type="number" id="filter-km-max" class="filter-control" placeholder="999999" min="0" max="999999" step="any" oninput="handleFilterChange()">
           </div>
         </div>
         <div class="preset-row">
@@ -1640,7 +1718,7 @@
 
         <div class="form-group">
           <label class="form-label" for="edit-km">Quilometragem (KM)</label>
-          <input type="number" id="edit-km" class="filter-control" min="0" step="100" required>
+          <input type="number" id="edit-km" class="filter-control" min="0" max="999999" step="any" placeholder="Ex.: 34527 ou 12450.5" required>
         </div>
 
         <div class="form-group">
@@ -1788,7 +1866,8 @@
     }
 
     function formatKM(km) {
-      return `${Number(km).toLocaleString("pt-BR")} km`;
+      const val = Number(km) || 0;
+      return `${val.toLocaleString("pt-BR", { maximumFractionDigits: 2 })} km`;
     }
 
     // Carrega os veículos diretamente do db.json (ou JSON Server / localStorage)
@@ -1993,6 +2072,18 @@
         countLabel.textContent = `(${list.length} ${list.length === 1 ? "anúncio" : "anúncios"})`;
       }
 
+      // Atualiza os contadores dinâmicos das abas de carroceria
+      const segmentsList = ["Todos", "Sedan", "Hatch", "SUV", "Camionete"];
+      segmentsList.forEach((seg) => {
+        const el = document.getElementById(`seg-count-${seg}`);
+        if (el) {
+          const totalInSeg = seg === "Todos"
+            ? VEHICLES.length
+            : VEHICLES.filter((v) => v.segment === seg).length;
+          el.textContent = String(totalInSeg);
+        }
+      });
+
       const favCountEl = document.getElementById("fav-count");
       if (favCountEl) favCountEl.textContent = String(appState.favorites.length);
 
@@ -2157,7 +2248,8 @@
       const yearLabel = document.getElementById("edit-yearLabel").value.trim();
       const yearMatch = yearLabel.match(/(\d{4})$/);
       const year = yearMatch ? Number(yearMatch[1]) : 2024;
-      const km = Number(document.getElementById("edit-km").value);
+      const rawKm = Number(String(document.getElementById("edit-km").value).replace(",", "."));
+      const km = Math.max(0, Math.min(999999, Number.isFinite(rawKm) ? rawKm : 0));
       const transmission = document.getElementById("edit-transmission").value.trim();
       const fuel = document.getElementById("edit-fuel").value;
       const color = document.getElementById("edit-color").value;

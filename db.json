@@ -292,7 +292,7 @@
       "segment": "SUV",
       "yearLabel": "2022/2023",
       "year": 2023,
-      "km": 32600,
+      "km": 32605,
       "city": "SÃO PAULO / SP",
       "color": "Preto",
       "doors": 4,
@@ -536,5 +536,6 @@
       "status": "Pendente",
       "createdAt": "2026-12-06T16:45:00Z"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
