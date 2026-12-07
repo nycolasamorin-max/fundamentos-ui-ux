@@ -1,0 +1,2832 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="neon_noir">
+  <title>VeloxAuto — Marketplace Automotivo</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* 1. Neon Noir base adapted for black/crimson automotive marketplace */
+      --background: #08080b;
+      --surface-container-low: #101015;
+      --surface-container: #15151c;
+      --surface-container-high: #1f1f29;
+
+      /* Text */
+      --on-surface: #f4f4f7;
+      --on-surface-variant: #a8abb8;
+
+      /* Lines */
+      --outline: #4d4f5e;
+      --outline-variant: #262833;
+
+      /* Crimson Red & Machined Chrome Accents */
+      --primary: #ff3b4e;
+      --on-primary: #ffffff;
+      --primary-container: #c8102e;
+      --on-primary-container: #ffffff;
+      --secondary: #d4d7e0;
+      --tertiary: #f59e0b;
+      --error: #ff5c6a;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #ff3b4e;
+      --data-2: #d4d7e0;
+      --data-3: #f59e0b;
+      --data-4: #22c55e;
+      --data-context: #666a7a;
+
+      /* Vehicle paint tokens for SVG showroom renders */
+      --paint-prata: #b8bec9;
+      --paint-prata-dark: #5e6573;
+      --paint-preto: #272933;
+      --paint-preto-dark: #0f1015;
+      --paint-cinza: #6d7280;
+      --paint-cinza-dark: #343844;
+      --paint-branco: #eceff4;
+      --paint-branco-dark: #9ba3b2;
+      --paint-vermelho: #d9142f;
+      --paint-vermelho-dark: #6e0614;
+      --paint-azul: #2563eb;
+      --paint-azul-dark: #102a6b;
+      --svg-glass: #12151f;
+      --svg-glass-shine: #2d3348;
+      --svg-tire: #0c0d11;
+      --svg-rim: #aeb5c4;
+      --svg-headlight: #f8fafc;
+      --svg-taillight: #ff2a3c;
+      --svg-shadow: #040406;
+
+      /* Fonts */
+      --font-headline: 'Sora', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Space Mono', monospace;
+
+      /* Shape: machined automotive panels */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --glow-text: 0 0 10px color-mix(in srgb, var(--primary) 45%, transparent);
+      --glow-primary: 0 0 18px color-mix(in srgb, var(--primary) 35%, transparent);
+      --glow-secondary: 0 0 14px color-mix(in srgb, var(--secondary) 22%, transparent);
+      --neon-border: 1px solid color-mix(in srgb, var(--primary) 34%, transparent);
+      --neon-border-lit: 1px solid color-mix(in srgb, var(--primary) 65%, transparent);
+      --neon-inset: inset 0 0 14px color-mix(in srgb, var(--primary) 10%, transparent);
+      --scanlines: repeating-linear-gradient(to bottom, transparent 0 3px, color-mix(in srgb, var(--on-surface) 2.5%, transparent) 3px 4px);
+      --backdrop-scrim: color-mix(in srgb, var(--background) 84%, transparent);
+
+      /* 3. Shared tokens */
+      --positive: #22c55e;
+      --warning: #f59e0b;
+      --focus: #ff3b4e;
+
+      /* Type scale (Dashboard / Data Explorer) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base / 8px grid) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      background-image: var(--scanlines);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Top Site Header */
+    .site-header {
+      background: var(--surface-container-low);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .header-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded);
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.125rem;
+      letter-spacing: -0.04em;
+      box-shadow: var(--glow-primary);
+    }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+    .brand-name {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.375rem;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      color: var(--on-surface);
+    }
+    .brand-name span {
+      color: var(--primary);
+      text-shadow: var(--glow-text);
+    }
+    .brand-sub {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin-top: 2px;
+    }
+
+    /* Primary Segment Navigation */
+    .segment-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .nav-tab {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .nav-tab:hover {
+      color: var(--on-surface);
+      background: var(--surface-container);
+      border-color: var(--outline-variant);
+    }
+    .nav-tab:active {
+      transform: scale(0.97);
+    }
+    .nav-tab.is-active {
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: var(--glow-primary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .btn-utility {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: border-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .btn-utility:hover {
+      border-color: var(--primary);
+      box-shadow: var(--glow-primary);
+    }
+    .btn-utility:active {
+      transform: scale(0.97);
+    }
+    .btn-utility.is-active {
+      background: color-mix(in srgb, var(--primary) 16%, var(--surface-container));
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .btn-utility:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .count-pill {
+      padding: 2px 7px;
+      border-radius: var(--rounded);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+    }
+    .btn-utility.is-active .count-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Hero Banner & Orientation Strip */
+    .hero-band {
+      border-bottom: 1px solid var(--outline-variant);
+      background: linear-gradient(135deg, var(--surface-container-low) 0%, var(--background) 70%);
+    }
+    .hero-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-lg) var(--space-md);
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: end;
+    }
+    .hero-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--primary);
+      text-shadow: var(--glow-text);
+      margin: 0 0 var(--space-xs);
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    .hero-subtitle {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      font-size: var(--body-size);
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .kpi-tile {
+      background: var(--surface-container);
+      border: var(--neon-border);
+      box-shadow: var(--neon-inset);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.375rem;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .kpi-value.is-red {
+      color: var(--primary);
+      text-shadow: var(--glow-text);
+    }
+    .kpi-sub {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Main Marketplace Layout (Sidebar + Grid) */
+    .marketplace-shell {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .marketplace-shell * { min-width: 0; }
+
+    /* Sidebar Search Filters (VeloxAuto Inspired) */
+    .filter-sidebar {
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .sidebar-title {
+      font-family: var(--font-headline);
+      font-size: 1.0625rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .btn-reset-link {
+      min-height: 36px;
+      padding: 4px var(--space-sm);
+      background: transparent;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-reset-link:hover {
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .filter-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+    .filter-control, .filter-select {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-bottom: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      transition: border-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .filter-select {
+      padding-right: 2rem;
+      cursor: pointer;
+    }
+    .filter-control:focus, .filter-select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: var(--glow-primary);
+    }
+
+    .range-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .sub-input-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .sub-label {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+    }
+
+    /* Quick Preset Pills */
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .chip-btn {
+      min-height: 34px;
+      padding: 4px 10px;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .chip-btn:hover {
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+    .chip-btn.is-selected {
+      background: color-mix(in srgb, var(--primary) 16%, var(--surface-container-low));
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .mobile-filter-bar {
+      display: none;
+      margin-bottom: var(--space-md);
+    }
+
+    /* Main Catalog Workspace */
+    .catalog-main {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Orientation & Sort Bar */
+    .orientation-bar {
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .breadcrumb-trail {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .breadcrumb-link {
+      background: transparent;
+      border: none;
+      padding: 4px 6px;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      font-family: inherit;
+      font-size: inherit;
+      text-transform: inherit;
+      letter-spacing: inherit;
+      border-radius: var(--rounded);
+    }
+    .breadcrumb-link:hover {
+      color: var(--primary);
+      background: var(--surface-container-high);
+    }
+    .breadcrumb-current {
+      color: var(--on-surface);
+      font-weight: 700;
+    }
+    .results-count {
+      color: var(--primary);
+      font-weight: 700;
+      margin-left: var(--space-xs);
+    }
+
+    .sort-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .sort-group label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+    }
+    .sort-group .filter-select {
+      width: auto;
+      min-width: 190px;
+    }
+
+    /* Active Filters Bar */
+    .active-filters-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .active-filters-bar:empty {
+      display: none;
+    }
+    .active-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 32px;
+      padding: 2px 10px;
+      background: color-mix(in srgb, var(--primary) 14%, var(--surface-container));
+      border: 1px solid color-mix(in srgb, var(--primary) 45%, transparent);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .active-tag:hover {
+      background: color-mix(in srgb, var(--primary) 28%, var(--surface-container));
+    }
+
+    /* Vehicle Card Grid */
+    .vehicle-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .vehicle-card {
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .vehicle-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+      box-shadow: var(--glow-primary);
+    }
+
+    .card-media {
+      position: relative;
+      background: radial-gradient(circle at 50% 62%, var(--surface-container-high) 0%, var(--surface-container-low) 75%);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-md) var(--space-md) var(--space-sm);
+    }
+    .card-badges-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-xs);
+    }
+    .segment-badge {
+      padding: 3px 8px;
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .fipe-badge {
+      padding: 3px 8px;
+      border-radius: var(--rounded);
+      background: color-mix(in srgb, var(--positive) 16%, var(--surface-container-low));
+      border: 1px solid color-mix(in srgb, var(--positive) 45%, transparent);
+      color: var(--positive);
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .car-svg-box {
+      width: 100%;
+      aspect-ratio: 16 / 8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .car-svg-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .card-body {
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      flex: 1;
+    }
+    .card-meta-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+    .card-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .card-brand-model {
+      font-family: var(--font-headline);
+      font-size: 1.1875rem;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .card-version {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .card-specs-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: var(--space-sm) 0;
+      border-top: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .spec-pill {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      background: var(--surface-container-low);
+      padding: 3px 8px;
+      border-radius: var(--rounded);
+    }
+
+    .card-location-seller {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .seller-tag {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      color: var(--secondary);
+      border: 1px solid var(--outline-variant);
+      padding: 2px 6px;
+      border-radius: var(--rounded);
+    }
+
+    .card-footer {
+      margin-top: auto;
+      padding-top: var(--space-sm);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .price-block {
+      display: flex;
+      flex-direction: column;
+    }
+    .price-label {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .price-value {
+      font-family: var(--font-headline);
+      font-size: 1.375rem;
+      font-weight: 800;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+      text-shadow: var(--glow-text);
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-icon {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .btn-icon:hover {
+      border-color: var(--primary);
+      color: var(--on-surface);
+    }
+    .btn-icon:active {
+      transform: scale(0.95);
+    }
+    .btn-icon.is-favorited {
+      background: color-mix(in srgb, var(--primary) 18%, var(--surface-container-low));
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .btn-icon.is-compared {
+      background: color-mix(in srgb, var(--tertiary) 18%, var(--surface-container-low));
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+    }
+
+    .btn-primary {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background: var(--primary-container);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary:hover {
+      background: var(--primary);
+      box-shadow: var(--glow-primary);
+    }
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    /* Empty State */
+    .empty-state {
+      background: var(--surface-container);
+      border: var(--neon-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-2xl) var(--space-lg);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .empty-state h3 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      text-transform: uppercase;
+      margin: 0;
+    }
+    .empty-state p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 48ch;
+    }
+
+    /* Modal System (Vehicle Detail + Comparison) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--backdrop-scrim);
+      backdrop-filter: blur(6px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+      overflow-y: auto;
+    }
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+    .modal-dialog {
+      width: 100%;
+      max-width: 1060px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--surface-container);
+      border: var(--neon-border-lit);
+      box-shadow: var(--glow-primary);
+      border-radius: var(--rounded-lg);
+      display: flex;
+      flex-direction: column;
+      animation: modalEnter var(--dur-short) var(--ease-out);
+    }
+    @keyframes modalEnter {
+      from { opacity: 0; transform: translateY(12px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-topbar {
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border-bottom: 1px solid var(--outline-variant);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .modal-content {
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+    .modal-content * { min-width: 0; }
+
+    .modal-showcase {
+      background: radial-gradient(circle at 50% 60%, var(--surface-container-high) 0%, var(--surface-container-low) 80%);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+    .spec-grid-detail {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .spec-box {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+    }
+    .spec-box-label {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .spec-box-val {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      margin-top: 2px;
+    }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px var(--space-md);
+      list-style: none;
+      padding: 0;
+      margin: var(--space-sm) 0 0;
+    }
+    .checklist-grid li {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    .checklist-grid li span.check-dot {
+      color: var(--positive);
+      font-weight: 700;
+    }
+
+    .panel-box {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .panel-box h4 {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--secondary);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .finance-result {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border: var(--neon-border);
+      border-radius: var(--rounded);
+      margin-top: var(--space-sm);
+    }
+    .finance-monthly {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .proposal-form {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .form-feedback {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      display: none;
+    }
+    .form-feedback.is-error {
+      display: block;
+      background: color-mix(in srgb, var(--error) 15%, var(--surface-container));
+      border: 1px solid var(--error);
+      color: var(--error);
+    }
+    .form-feedback.is-success {
+      display: block;
+      background: color-mix(in srgb, var(--positive) 15%, var(--surface-container));
+      border: 1px solid var(--positive);
+      color: var(--positive);
+    }
+
+    /* Comparison Table */
+    .compare-table-wrap {
+      padding: var(--space-lg);
+      overflow-x: auto;
+    }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .compare-table th, .compare-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      text-align: left;
+      vertical-align: middle;
+    }
+    .compare-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      width: 24%;
+    }
+    .compare-table td {
+      font-size: 0.9375rem;
+    }
+
+    /* Toast Feedback Notification */
+    .toast-region {
+      position: fixed;
+      bottom: var(--space-lg);
+      right: var(--space-lg);
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      pointer-events: none;
+    }
+    .toast-item {
+      pointer-events: auto;
+      background: var(--surface-container-high);
+      border: var(--neon-border-lit);
+      box-shadow: var(--glow-primary);
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Site Footer */
+    .site-footer {
+      max-width: 1440px;
+      margin: var(--space-xl) auto 0;
+      padding: var(--space-lg);
+      border-top: 1px solid var(--outline-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.8125rem;
+    }
+    .footer-mono {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+      }
+      .marketplace-shell {
+        grid-template-columns: 1fr;
+      }
+      .mobile-filter-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-sm);
+      }
+      .filter-sidebar {
+        display: none;
+      }
+      .filter-sidebar.is-mobile-open {
+        display: flex;
+      }
+      .modal-content {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .header-inner, .hero-inner, .marketplace-shell {
+        padding: var(--space-md);
+      }
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+      .spec-grid-detail {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .checklist-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  
+    /* Real Car Photo Styling */
+    .car-photo-box {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--rounded);
+      background: #111116;
+      border: 1px solid var(--outline-variant);
+    }
+    .car-real-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform var(--dur-long) var(--ease-out);
+    }
+    .vehicle-card:hover .car-real-photo {
+      transform: scale(1.06);
+    }
+    .car-photo-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(8,8,11,0.85) 0%, transparent 40%);
+      pointer-events: none;
+    }
+    .modal-photo-main {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      background: #111116;
+      border: var(--neon-border);
+      position: relative;
+    }
+    .modal-photo-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .photo-thumb-grid {
+      display: flex;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+      overflow-x: auto;
+    }
+    .photo-thumb {
+      width: 70px;
+      height: 48px;
+      border-radius: var(--rounded);
+      overflow: hidden;
+      cursor: pointer;
+      border: 1px solid var(--outline-variant);
+      opacity: 0.7;
+      transition: opacity var(--dur-micro), border-color var(--dur-micro);
+    }
+    .photo-thumb.is-active, .photo-thumb:hover {
+      opacity: 1;
+      border-color: var(--primary);
+    }
+    .photo-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Top Header & Primary Segment Navigation -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true">VA</div>
+        <div class="brand-text">
+          <div class="brand-name">VELOX<span>AUTO</span></div>
+          <div class="brand-sub">Marketplace Automotivo Nacional</div>
+        </div>
+      </div>
+
+      <nav class="segment-nav" aria-label="Segmentos de veículos">
+        <button type="button" class="nav-tab is-active" data-seg="Todos" onclick="setSegmentFilter('Todos')">Todos</button>
+        <button type="button" class="nav-tab" data-seg="Sedan" onclick="setSegmentFilter('Sedan')">Sedans</button>
+        <button type="button" class="nav-tab" data-seg="Hatch" onclick="setSegmentFilter('Hatch')">Hatches</button>
+        <button type="button" class="nav-tab" data-seg="SUV" onclick="setSegmentFilter('SUV')">SUVs</button>
+        <button type="button" class="nav-tab" data-seg="Camionete" onclick="setSegmentFilter('Camionete')">Camionetes</button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="btn-toggle-favs" class="btn-utility" onclick="toggleFavoritesView()">
+          <i data-lucide="heart" aria-hidden="true"></i>
+          <span>Favoritos</span>
+          <span class="count-pill" id="fav-count">0</span>
+        </button>
+        <button type="button" id="btn-open-compare" class="btn-utility" onclick="openCompareModal()" disabled>
+          <i data-lucide="git-compare" aria-hidden="true"></i>
+          <span>Comparar</span>
+          <span class="count-pill" id="compare-count">0/2</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero & Live Telemetry KPIs -->
+  <section class="hero-band">
+    <div class="hero-inner">
+      <div>
+        <p class="hero-kicker">Estoque Verificado · Tabela FIPE Integrada</p>
+        <h1 class="hero-title">Encontre sua próxima máquina sem atrito</h1>
+        <p class="hero-subtitle">
+          Compare Sedans, Hatches, SUVs e Camionetes selecionados com laudo cautelar, histórico de quilometragem e simulação imediata de parcelas.
+        </p>
+      </div>
+      <div class="kpi-grid" aria-label="Resumo do estoque filtrado">
+        <div class="kpi-tile">
+          <div class="kpi-label">Veículos no filtro</div>
+          <div class="kpi-value is-red" id="kpi-total">16</div>
+          <div class="kpi-sub" id="kpi-segments-sub">4 segmentos ativos</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-label">Preço médio</div>
+          <div class="kpi-value" id="kpi-avg-price">R$ 171.650</div>
+          <div class="kpi-sub" id="kpi-fipe-sub">Abaixo da média FIPE</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-label">Menor rodagem</div>
+          <div class="kpi-value" id="kpi-min-km">14.200 km</div>
+          <div class="kpi-sub" id="kpi-km-sub">Laudo cautelar aprovado</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Workspace: Sidebar Filters + Vehicle Grid -->
+  <main class="marketplace-shell">
+
+    <!-- Mobile Filter Toggle -->
+    <div class="mobile-filter-bar">
+      <button type="button" class="btn-utility" id="btn-mobile-filters" onclick="toggleMobileFilters()">
+        <i data-lucide="sliders-horizontal" aria-hidden="true"></i>
+        <span>Filtros de Busca</span>
+      </button>
+      <button type="button" class="btn-reset-link" onclick="resetAllFilters()">Limpar filtros</button>
+    </div>
+
+    <!-- Sidebar Search Filters -->
+    <aside class="filter-sidebar" id="filter-sidebar" aria-label="Filtros de busca de veículos">
+      <div class="sidebar-header">
+        <h2 class="sidebar-title">
+          <i data-lucide="sliders-horizontal" aria-hidden="true"></i>
+          Filtros
+        </h2>
+        <button type="button" class="btn-reset-link" onclick="resetAllFilters()">Limpar tudo</button>
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-label" for="filter-query">Buscar modelo ou cidade</label>
+        <input type="text" id="filter-query" class="filter-control" placeholder="Ex.: Civic, Hilux, Piracicaba..." oninput="handleFilterChange()">
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-label" for="filter-segment">Carroceria / Segmento</label>
+        <select id="filter-segment" class="filter-select" onchange="handleSegmentSelect(this.value)">
+          <option value="Todos">Todos os segmentos</option>
+          <option value="Sedan">Sedan</option>
+          <option value="Hatch">Hatch</option>
+          <option value="SUV">SUV</option>
+          <option value="Camionete">Camionete</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-label" for="filter-brand">Marca</label>
+        <select id="filter-brand" class="filter-select" onchange="handleFilterChange()">
+          <option value="Todas">Todas as marcas</option>
+          <option value="BMW">BMW</option>
+          <option value="Chevrolet">Chevrolet</option>
+          <option value="Fiat">Fiat</option>
+          <option value="Ford">Ford</option>
+          <option value="Honda">Honda</option>
+          <option value="Hyundai">Hyundai</option>
+          <option value="Jeep">Jeep</option>
+          <option value="Toyota">Toyota</option>
+          <option value="Volkswagen">Volkswagen</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-label">Faixa de Preço (R$)</label>
+        <div class="range-pair">
+          <div class="sub-input-wrap">
+            <label class="sub-label" for="filter-price-min">Mínimo</label>
+            <input type="number" id="filter-price-min" class="filter-control" placeholder="80000" step="5000" oninput="handleFilterChange()">
+          </div>
+          <div class="sub-input-wrap">
+            <label class="sub-label" for="filter-price-max">Máximo</label>
+            <input type="number" id="filter-price-max" class="filter-control" placeholder="350000" step="5000" oninput="handleFilterChange()">
+          </div>
+        </div>
+        <div class="preset-row">
+          <button type="button" class="chip-btn" onclick="applyPricePreset(0, 120000)">Até 120 mil</button>
+          <button type="button" class="chip-btn" onclick="applyPricePreset(120000, 200000)">120k–200k</button>
+          <button type="button" class="chip-btn" onclick="applyPricePreset(200000, 999999)">Acima 200k</button>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-label">Ano do Modelo</label>
+        <div class="range-pair">
+          <div class="sub-input-wrap">
+            <label class="sub-label" for="filter-year-min">De</label>
+            <select id="filter-year-min" class="filter-select" onchange="handleFilterChange()">
+              <option value="">Qualquer</option>
+              <option value="2018">2018</option>
+              <option value="2019">2019</option>
+              <option value="2020">2020</option>
+              <option value="2021">2021</option>
+              <option value="2022">2022</option>
+              <option value="2023">2023</option>
+              <option value="2024">2024</option>
+            </select>
+          </div>
+          <div class="sub-input-wrap">
+            <label class="sub-label" for="filter-year-max">Até</label>
+            <select id="filter-year-max" class="filter-select" onchange="handleFilterChange()">
+              <option value="">Qualquer</option>
+              <option value="2024">2024</option>
+              <option value="2023">2023</option>
+              <option value="2022">2022</option>
+              <option value="2021">2021</option>
+              <option value="2020">2020</option>
+              <option value="2019">2019</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-label">Quilometragem</label>
+        <div class="range-pair">
+          <div class="sub-input-wrap">
+            <label class="sub-label" for="filter-km-min">Mín KM</label>
+            <input type="number" id="filter-km-min" class="filter-control" placeholder="0" step="5000" oninput="handleFilterChange()">
+          </div>
+          <div class="sub-input-wrap">
+            <label class="sub-label" for="filter-km-max">Máx KM</label>
+            <input type="number" id="filter-km-max" class="filter-control" placeholder="120000" step="5000" oninput="handleFilterChange()">
+          </div>
+        </div>
+        <div class="preset-row">
+          <button type="button" class="chip-btn" onclick="applyKmPreset(30000)">Até 30 mil km</button>
+          <button type="button" class="chip-btn" onclick="applyKmPreset(60000)">Até 60 mil km</button>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-label" for="filter-color">Cor</label>
+        <select id="filter-color" class="filter-select" onchange="handleFilterChange()">
+          <option value="Todas">Todas as cores</option>
+          <option value="Preto">Preto</option>
+          <option value="Prata">Prata</option>
+          <option value="Cinza">Cinza</option>
+          <option value="Branco">Branco</option>
+          <option value="Vermelho">Vermelho</option>
+          <option value="Azul">Azul</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-label" for="filter-fuel">Combustível</label>
+        <select id="filter-fuel" class="filter-select" onchange="handleFilterChange()">
+          <option value="Todos">Todos</option>
+          <option value="Flex">Flex</option>
+          <option value="Gasolina">Gasolina</option>
+          <option value="Diesel">Diesel</option>
+          <option value="Híbrido">Híbrido</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-label" for="filter-seller">Anunciante</label>
+        <select id="filter-seller" class="filter-select" onchange="handleFilterChange()">
+          <option value="Todos">Todos os anunciantes</option>
+          <option value="Pessoa Física">Pessoa Física</option>
+          <option value="Loja Verificada">Loja Verificada</option>
+          <option value="Concessionária">Concessionária</option>
+        </select>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <section class="catalog-main" aria-label="Catálogo de veículos">
+      <!-- Orientation Triad Bar -->
+      <div class="orientation-bar">
+        <div class="breadcrumb-trail" aria-label="Navegação estrutural">
+          <button type="button" class="breadcrumb-link" onclick="resetAllFilters()">Início</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" class="breadcrumb-link" onclick="setSegmentFilter('Todos')">Estoque</button>
+          <span aria-hidden="true">/</span>
+          <span class="breadcrumb-current" id="breadcrumb-current">Todos os Segmentos</span>
+          <span class="results-count" id="results-count-label">(16 anúncios)</span>
+        </div>
+
+        <div class="sort-group">
+          <label for="sort-select">Ordenar por</label>
+          <select id="sort-select" class="filter-select" onchange="handleSortChange(this.value)">
+            <option value="relevance">Destaques</option>
+            <option value="price-asc">Menor Preço</option>
+            <option value="price-desc">Maior Preço</option>
+            <option value="km-asc">Menor Quilometragem</option>
+            <option value="year-desc">Ano Mais Novo</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Active Filter Chips -->
+      <div class="active-filters-bar" id="active-filters-bar" aria-live="polite"></div>
+
+      <!-- Vehicle Card Grid -->
+      <div class="vehicle-grid" id="vehicle-grid"></div>
+    </section>
+  </main>
+
+  <!-- Vehicle Details Modal -->
+  <div class="modal-backdrop" id="vehicle-modal" role="dialog" aria-modal="true" aria-labelledby="modal-vehicle-title" onclick="handleModalBackdropClick(event, 'vehicle-modal')">
+    <div class="modal-dialog">
+      <div class="modal-topbar">
+        <button type="button" class="btn-utility" onclick="closeModal('vehicle-modal')">
+          <i data-lucide="arrow-left" aria-hidden="true"></i>
+          <span>Voltar ao catálogo</span>
+        </button>
+        <div class="breadcrumb-trail" id="modal-breadcrumb">Estoque / Sedan / Honda Civic</div>
+        <div class="header-actions">
+          <button type="button" class="btn-utility" id="modal-fav-btn" onclick="toggleModalFavorite()">
+            <i data-lucide="heart" aria-hidden="true"></i>
+            <span id="modal-fav-label">Favoritar</span>
+          </button>
+          <button type="button" class="btn-utility" id="modal-compare-btn" onclick="toggleModalCompare()">
+            <i data-lucide="git-compare" aria-hidden="true"></i>
+            <span id="modal-compare-label">Comparar</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-content" id="modal-body-content"></div>
+    </div>
+  </div>
+
+  <!-- Side-by-Side Comparison Modal -->
+  <div class="modal-backdrop" id="compare-modal" role="dialog" aria-modal="true" aria-labelledby="compare-modal-title" onclick="handleModalBackdropClick(event, 'compare-modal')">
+    <div class="modal-dialog">
+      <div class="modal-topbar">
+        <button type="button" class="btn-utility" onclick="closeModal('compare-modal')">
+          <i data-lucide="arrow-left" aria-hidden="true"></i>
+          <span>Voltar ao catálogo</span>
+        </button>
+        <h3 id="compare-modal-title" style="margin:0; font-family:var(--font-headline); font-weight:800; text-transform:uppercase;">Comparativo Lado a Lado</h3>
+        <button type="button" class="btn-reset-link" onclick="clearCompareList()">Limpar comparativo</button>
+      </div>
+      <div class="compare-table-wrap" id="compare-table-wrap"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Region -->
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div>
+      <strong>VeloxAuto Marketplace</strong> — Arquitetura de interface centrada no usuário: feedback visual imediato em todos os estados, navegação sem becos sem saída e comparação direta com a Tabela FIPE.
+    </div>
+    <div class="footer-mono">
+      Inspirado em WebMotors, GoGarage e Wireframes VeloxAuto
+    </div>
+  </footer>
+
+  <api-shim></api-shim>
+
+  <script>
+    const VEHICLES = [
+      {
+        id: `civic-2020`,
+        brand: `Honda`,
+        model: `Civic`,
+        version: `2.0 16V FLEXONE EX 4P CVT`,
+        segment: `Sedan`,
+        yearLabel: `2019/2020`,
+        year: 2020,
+        km: 89676,
+        city: `PIRACICABA / SP`,
+        color: `Prata`,
+        doors: 4,
+        transmission: `Automático CVT`,
+        fuel: `Flex`,
+        power: `155 cv`,
+        seller: `Pessoa Física`,
+        price: 118800,
+        fipe: 121400,
+        featured: true,
+        imageUrl: `https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxZ0wPDK-_0o72siiOYmBsdk6wCf-qQu115qOZE5jgXA&s=10
+        `,
+        gallery: [
+          `https://images.unsplash.com/photo-1606152421802-db97b9c7a11b?auto=format&fit=crop&w=1200&q=80`,
+          `https://images.unsplash.com/photo-1590362891991-f776e747a588?auto=format&fit=crop&w=1200&q=80`,
+          `https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?auto=format&fit=crop&w=1200&q=80`
+        ],
+        items: [`Câmera de ré`, `Ar digital dual zone`, `Freio de estacionamento eletrônico`, `Central multimídia 7"`, `Piloto automático`, `6 Airbags`]
+      },
+      {
+        id: `corolla-2023`,
+        brand: `Toyota`,
+        model: `Corolla`,
+        version: `2.0 VVT-IE FLEX XEI DIRECT SHIFT`,
+        segment: `Sedan`,
+        yearLabel: `2022/2023`,
+        year: 2023,
+        km: 34500,
+        city: `SÃO PAULO / SP`,
+        color: `Preto`,
+        doors: 4,
+        transmission: `Automático 10M`,
+        fuel: `Flex`,
+        power: `177 cv`,
+        seller: `Loja Verificada`,
+        price: 139900,
+        fipe: 143200,
+        featured: true,
+        imageUrl: `https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=800&q=80`,
+        gallery: [
+          `https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=1200&q=80`,
+          `https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1200&q=80`
+        ],
+        items: [`Toyota Safety Sense`, `Bancos em couro`, `Chave presencial`, `Paddle shifts`, `Faróis Full LED`, `7 Airbags`]
+      },
+      {
+        id: `jetta-gli-2022`,
+        brand: `Volkswagen`,
+        model: `Jetta GLI`,
+        version: `2.0 350 TSI GASOLINA DSG`,
+        segment: `Sedan`,
+        yearLabel: `2021/2022`,
+        year: 2022,
+        km: 41200,
+        city: `CURITIBA / PR`,
+        color: `Cinza`,
+        doors: 4,
+        transmission: `Automatizado DSG`,
+        fuel: `Gasolina`,
+        power: `230 cv`,
+        seller: `Concessionária`,
+        price: 189500,
+        fipe: 192000,
+        featured: false,
+        imageUrl: `https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=800&q=80`,
+        gallery: [
+          `https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=1200&q=80`
+        ],
+        items: [`Active Info Display`, `Teto solar panorâmico`, `Som Beats Audio`, `Controle de largada`, `Pinças vermelhas`, `ACC adaptativo`]
+      },
+      {
+        id: `bmw-320i-2023`,
+        brand: `BMW`,
+        model: `320i M Sport`,
+        version: `2.0 16V TURBO ACTIVEFLEX`,
+        segment: `Sedan`,
+        yearLabel: `2023/2023`,
+        year: 2023,
+        km: 18400,
+        city: `CAMPINAS / SP`,
+        color: `Branco`,
+        doors: 4,
+        transmission: `Automático 8M`,
+        fuel: `Flex`,
+        power: `184 cv`,
+        seller: `Concessionária`,
+        price: 284900,
+        fipe: 291000,
+        featured: true,
+        imageUrl: `https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=800&q=80`,
+        gallery: [
+          `https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1200&q=80`
+        ],
+        items: [`Pacote M Sport`, `BMW Live Cockpit`, `Teto solar elétrico`, `Assistente de estacionamento`, `Som Harman Kardon`, `Tração traseira`]
+      },
+      {
+        id: `golf-gti-2019`,
+        brand: `Volkswagen`,
+        model: `Golf GTI`,
+        version: `2.0 350 TSI GASOLINA DSG`,
+        segment: `Hatch`,
+        yearLabel: `2018/2019`,
+        year: 2019,
+        km: 62800,
+        city: `SÃO PAULO / SP`,
+        color: `Vermelho`,
+        doors: 4,
+        transmission: `Automatizado DSG`,
+        fuel: `Gasolina`,
+        power: `230 cv`,
+        seller: `Loja Verificada`,
+        price: 174900,
+        fipe: 178500,
+        featured: true,
+        imageUrl: `https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80`,
+        gallery: [
+          `https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80`,
+          `https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?auto=format&fit=crop&w=1200&q=80`
+        ],
+        items: [`Bancos xadrez Clark`, `Modos de condução`, `Painel digital TFT`, `Teto solar`, `Bloqueio eletrônico XDS`, `Escape duplo`]
+      },
+      {
+        id: `hb20-2024`,
+        brand: `Hyundai`,
+        model: `HB20`,
+        version: `1.0 TGDI FLEX PLATINUM PLUS`,
+        segment: `Hatch`,
+        yearLabel: `2023/2024`,
+        year: 2024,
+        km: 21300,
+        city: `PIRACICABA / SP`,
+        color: `Cinza`,
+        doors: 4,
+        transmission: `Automático 6M`,
+        fuel: `Flex`,
+        power: `120 cv`,
+        seller: `Pessoa Física`,
+        price: 94500,
+        fipe: 97200,
+        featured: false,
+        imageUrl: `https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=800&q=80`,
+        gallery: [
+          `https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=1200&q=80`
+        ],
+        items: [`Alerta de ponto cego`, `Frenagem autônoma`, `Carregador por indução`, `Partida remota`, `Apple CarPlay sem fio`, `6 Airbags`]
+      },
+      {
+        id: `onix-2023`,
+        brand: `Chevrolet`,
+        model: `Onix`,
+        version: `1.0 TURBO FLEX PREMIER`,
+        segment: `Hatch`,
+        yearLabel: `2022/2023`,
+        year: 2023,
+        km: 38900,
+        city: `RIBEIRÃO PRETO / SP`,
+        color: `Azul`,
+        doors: 4,
+        transmission: `Automático 6M`,
+        fuel: `Flex`,
+        power: `116 cv`,
+        seller: `Loja Verificada`,
+        price: 86900,
+        fipe: 89400,
+        featured: false,
+        imageUrl: `https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=800&q=80`,
+        gallery: [
+          `https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1200&q=80`
+        ],
+        items: [`Wi-Fi nativo 4G`, `Easy Park`, `Alerta de ponto cego`, `MyLink 8"`, `Sensor crepuscular`, `Chave presencial`]
+      },
+      {
+        id: `city-hatch-2023`,
+        brand: `Honda`,
+        model: `City Hatch`,
+        version: `1.5 16V FLEX TOURING CVT`,
+        segment: `Hatch`,
+        yearLabel: `2022/2023`,
+        year: 2023,
+        km: 29100,
+        city: `BELO HORIZONTE / MG`,
+        color: `Branco`,
+        doors: 4,
+        transmission: `Automático CVT`,
+        fuel: `Flex`,
+        power: `126 cv`,
+        seller: `Concessionária`,
+        price: 114900,
+        fipe: 117800,
+        featured: false,
+        imageUrl: `https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=800&q=80`,
+        gallery: [
+          `https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=1200&q=80`
+        ],
+        items: [`Honda Sensing`, `Bancos Magic Seat`, `LaneWatch`, `Faróis Full LED`, `Partida por botão`, `6 Airbags`]
+      },
+      {
+        id: `compass-2023`,
+        brand: `Jeep`,
+        model: `Compass`,
+        version: `1.3 T270 TURBO FLEX LONGITUDE`,
+        segment: `SUV`,
+        yearLabel: `2022/2023`,
+        year: 2023,
+        km: 32600,
+        city: `SÃO PAULO / SP`,
+        color: `Preto`,
+        doors: 4,
+        transmission: `Automático 6M`,
+        fuel: `Flex`,
+        power: `185 cv`,
+        seller: `Concessionária`,
+        price: 142900,
+        fipe: 146500,
+        featured: true,
+        imageUrl: `https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80`,
+        gallery: [
+          `https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1200&q=80`
+        ],
+        items: [`Multimídia 10.1"`, `Ar dual zone`, `Rodas aro 18"`, `Retrovisores rebatíveis`, `Auto Hold`, `Faróis em LED`]
+      },
+      {
+        id: `corolla-cross-2024`,
+        brand: `Toyota`,
+        model: `Corolla Cross`,
+        version: `1.8 VVT-I HYBRID FLEX XRX CVT`,
+        segment: `SUV`,
+        yearLabel: `2023/2024`,
+        year: 2024,
+        km: 19800,
+        city: `CAMPINAS / SP`,
+        color: `Prata`,
+        doors: 4,
+        transmission: `Automático e-CVT`,
+        fuel: `Híbrido`,
+        power: `122 cv`,
+        seller: `Concessionária`,
+        price: 176900,
+        fipe: 180200,
+        featured: false,
+        imageUrl: `https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=800&q=80`,
+        gallery: [
+          `https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=1200&q=80`
+        ],
+        items: [`Sistema Híbrido Flex`, `Teto solar elétrico`, `Banco motorista elétrico`, `ACC adaptativo`, `Sensor dianteiro/traseiro`, `7 Airbags`]
+      },
+      {
+        id: `tcross-2022`,
+        brand: `Volkswagen`,
+        model: `T-Cross`,
+        version: `1.4 250 TSI FLEX HIGHLINE`,
+        segment: `SUV`,
+        yearLabel: `2021/2022`,
+        year: 2022,
+        km: 48700,
+        city: `SOROCABA / SP`,
+        color: `Vermelho`,
+        doors: 4,
+        transmission: `Automático 6M`,
+        fuel: `Flex`,
+        power: `150 cv`,
+        seller: `Pessoa Física`,
+        price: 119500,
+        fipe: 122900,
+        featured: false,
+        imageUrl: `https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=800&q=80`,
+        gallery: [
+          `https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1200&q=80`
+        ],
+        items: [`VW Play 10.1"`, `Painel Active Info`, `Park Assist`, `Detector de fadiga`, `Bancos em couro`, `4 freios a disco`]
+      },
+      {
+        id: `creta-2023`,
+        brand: `Hyundai`,
+        model: `Creta`,
+        version: `2.0 16V FLEX ULTIMATE`,
+        segment: `SUV`,
+        yearLabel: `2022/2023`,
+        year: 2023,
+        km: 27400,
+        city: `FLORIANÓPOLIS / SC`,
+        color: `Branco`,
+        doors: 4,
+        transmission: `Automático 6M`,
+        fuel: `Flex`,
+        power: `167 cv`,
+        seller: `Loja Verificada`,
+        price: 136800,
+        fipe: 139600,
+        featured: false,
+        imageUrl: `https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=800&q=80`,
+        gallery: [
+          `https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1200&q=80`
+        ],
+        items: [`Câmeras 360 graus`, `Teto solar panorâmico`, `Banco ventilado`, `Frenagem autônoma`, `Multimídia 10.25"`, `Freio eletrônico`]
+      },
+      {
+        id: `hilux-2023`,
+        brand: `Toyota`,
+        model: `Hilux`,
+        version: `2.8 D-4D TURBO DIESEL CD SRX 4X4`,
+        segment: `Camionete`,
+        yearLabel: `2022/2023`,
+        year: 2023,
+        km: 44500,
+        city: `RIBEIRÃO PRETO / SP`,
+        color: `Preto`,
+        doors: 4,
+        transmission: `Automático 6M`,
+        fuel: `Diesel`,
+        power: `204 cv`,
+        seller: `Concessionária`,
+        price: 268900,
+        fipe: 274000,
+        featured: true,
+        imageUrl: `https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80`,
+        gallery: [
+          `https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1200&q=80`
+        ],
+        items: [`Tração 4x4 reduzida`, `Som JBL 8 alto-falantes`, `Câmera 360 graus`, `Bancos ventilados`, `Bloqueio do diferencial`, `Controle de descida`]
+      },
+      {
+        id: `ranger-v6-2024`,
+        brand: `Ford`,
+        model: `Ranger Limited`,
+        version: `3.0 V6 TURBO DIESEL CD 4WD`,
+        segment: `Camionete`,
+        yearLabel: `2023/2024`,
+        year: 2024,
+        km: 14200,
+        city: `GOIÂNIA / GO`,
+        color: `Azul`,
+        doors: 4,
+        transmission: `Automático 10M`,
+        fuel: `Diesel`,
+        power: `250 cv`,
+        seller: `Concessionária`,
+        price: 319900,
+        fipe: 325000,
+        featured: true,
+        imageUrl: `https://images.unsplash.com/photo-1559416523-140ddc3d238c?auto=format&fit=crop&w=800&q=80`,
+        gallery: [
+          `https://images.unsplash.com/photo-1559416523-140ddc3d238c?auto=format&fit=crop&w=1200&q=80`
+        ],
+        items: [`Motor V6 3.0 250 cv`, `Tela vertical 12"`, `Painel digital 12.4"`, `6 modos de terreno`, `Câmeras 360 graus`, `ACC Stop & Go`]
+      },
+      {
+        id: `s10-2022`,
+        brand: `Chevrolet`,
+        model: `S10 High Country`,
+        version: `2.8 16V TURBO DIESEL CD 4X4`,
+        segment: `Camionete`,
+        yearLabel: `2021/2022`,
+        year: 2022,
+        km: 64900,
+        city: `PIRACICABA / SP`,
+        color: `Cinza`,
+        doors: 4,
+        transmission: `Automático 6M`,
+        fuel: `Diesel`,
+        power: `200 cv`,
+        seller: `Pessoa Física`,
+        price: 214500,
+        fipe: 219800,
+        featured: false,
+        imageUrl: `https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=800&q=80`,
+        gallery: [
+          `https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=1200&q=80`
+        ],
+        items: [`Santantônio exclusivo`, `Capota marítima`, `Wi-Fi embarcado`, `Alerta de colisão`, `Tração 4x4`, `Estribos laterais`]
+      },
+      {
+        id: `toro-ultra-2023`,
+        brand: `Fiat`,
+        model: `Toro Ultra`,
+        version: `2.0 16V TURBO DIESEL 4X4`,
+        segment: `Camionete`,
+        yearLabel: `2022/2023`,
+        year: 2023,
+        km: 39200,
+        city: `CURITIBA / PR`,
+        color: `Vermelho`,
+        doors: 4,
+        transmission: `Automático 9M`,
+        fuel: `Diesel`,
+        power: `170 cv`,
+        seller: `Loja Verificada`,
+        price: 158900,
+        fipe: 163000,
+        featured: false,
+        imageUrl: `https://images.unsplash.com/photo-1584345604476-8ec5e12e42dd?auto=format&fit=crop&w=800&q=80`,
+        gallery: [
+          `https://images.unsplash.com/photo-1584345604476-8ec5e12e42dd?auto=format&fit=crop&w=1200&q=80`
+        ],
+        items: [`Capota rígida Dynamic Cover`, `Multimídia vertical 10.1"`, `Tração 4x4 AWD`, `Carregador sem fio`, `Bancos em couro`, `Sensor dianteiro`]
+      }
+    ];
+
+    const COLOR_TOKEN_MAP = {
+      Prata: { main: `var(--paint-prata)`, dark: `var(--paint-prata-dark)` },
+      Preto: { main: `var(--paint-preto)`, dark: `var(--paint-preto-dark)` },
+      Cinza: { main: `var(--paint-cinza)`, dark: `var(--paint-cinza-dark)` },
+      Branco: { main: `var(--paint-branco)`, dark: `var(--paint-branco-dark)` },
+      Vermelho: { main: `var(--paint-vermelho)`, dark: `var(--paint-vermelho-dark)` },
+      Azul: { main: `var(--paint-azul)`, dark: `var(--paint-azul-dark)` }
+    };
+
+    let appState = {
+      filters: {
+        query: ``,
+        segment: `Todos`,
+        brand: `Todas`,
+        priceMin: ``,
+        priceMax: ``,
+        yearMin: ``,
+        yearMax: ``,
+        kmMin: ``,
+        kmMax: ``,
+        color: `Todas`,
+        fuel: `Todos`,
+        seller: `Todos`,
+        onlyFavorites: false
+      },
+      sortBy: `relevance`,
+      favorites: [],
+      compareIds: [],
+      proposals: {},
+      activeModalVehicleId: null
+    };
+
+    function formatBRL(value) {
+      return Number(value).toLocaleString(`pt-BR`, { style: `currency`, currency: `BRL`, maximumFractionDigits: 0 });
+    }
+
+    function formatKM(km) {
+      return `${Number(km).toLocaleString(`pt-BR`)} km`;
+    }
+
+    function buildVehicleSvg(vehicle) {
+      const palette = COLOR_TOKEN_MAP[vehicle.color] || COLOR_TOKEN_MAP.Prata;
+      const gradId = `paint-${vehicle.id}`;
+      let bodyPath = ``;
+      let glassPath = ``;
+      let wheelPositions = [94, 296];
+      let wheelR = 29;
+
+      if (vehicle.segment === `Sedan`) {
+        bodyPath = `M 30 132 L 34 106 Q 46 92 95 86 L 148 56 Q 198 50 250 62 L 320 82 Q 354 88 364 106 L 368 132 L 342 136 A 32 32 0 0 0 278 136 L 128 136 A 32 32 0 0 0 64 136 Z`;
+        glassPath = `M 148 62 Q 198 56 244 66 L 290 83 L 132 84 Z`;
+      } else if (vehicle.segment === `Hatch`) {
+        bodyPath = `M 42 132 L 46 105 Q 58 89 108 82 L 154 54 Q 204 49 266 54 L 318 82 Q 344 92 348 110 L 348 132 L 324 136 A 31 31 0 0 0 262 136 L 130 136 A 31 31 0 0 0 68 136 Z`;
+        glassPath = `M 156 60 Q 204 55 258 60 L 292 82 L 132 82 Z`;
+        wheelPositions = [99, 293];
+      } else if (vehicle.segment === `SUV`) {
+        bodyPath = `M 32 130 L 36 96 Q 46 78 96 74 L 146 44 Q 206 38 286 44 L 336 74 Q 362 84 364 108 L 364 130 L 338 134 A 34 34 0 0 0 270 134 L 128 134 A 34 34 0 0 0 60 134 Z`;
+        glassPath = `M 150 51 Q 206 46 278 51 L 312 75 L 128 75 Z`;
+        wheelPositions = [94, 304];
+        wheelR = 32;
+      } else {
+        bodyPath = `M 24 128 L 28 92 Q 38 74 90 70 L 142 40 Q 196 36 238 42 L 244 76 L 368 78 L 372 118 L 348 130 A 35 35 0 0 0 278 130 L 126 130 A 35 35 0 0 0 56 130 Z`;
+        glassPath = `M 145 48 Q 186 44 228 48 L 232 74 L 124 74 Z`;
+        wheelPositions = [91, 313];
+        wheelR = 33;
+      }
+
+      const wheelsMarkup = wheelPositions.map((cx) => `
+        <g transform="translate(${cx}, 136)">
+          <circle cx="0" cy="0" r="${wheelR}" fill="var(--svg-tire)"/>
+          <circle cx="0" cy="0" r="${wheelR - 9}" fill="none" stroke="var(--svg-rim)" stroke-width="3"/>
+          <circle cx="0" cy="0" r="8" fill="var(--primary)"/>
+          <line x1="-14" y1="0" x2="14" y2="0" stroke="var(--svg-rim)" stroke-width="2.5"/>
+          <line x1="0" y1="-14" x2="0" y2="14" stroke="var(--svg-rim)" stroke-width="2.5"/>
+          <line x1="-10" y1="-10" x2="10" y2="10" stroke="var(--svg-rim)" stroke-width="2"/>
+          <line x1="-10" y1="10" x2="10" y2="-10" stroke="var(--svg-rim)" stroke-width="2"/>
+        </g>
+      `).join(``);
+
+      return `
+        <svg viewBox="0 0 400 185" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${palette.main}"/>
+              <stop offset="68%" stop-color="${palette.main}"/>
+              <stop offset="100%" stop-color="${palette.dark}"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="200" cy="168" rx="166" ry="8" fill="var(--svg-shadow)" opacity="0.9"/>
+          <line x1="22" y1="168" x2="378" y2="168" stroke="var(--primary)" stroke-opacity="0.32" stroke-width="1.5"/>
+          <path d="${bodyPath}" fill="url(#${gradId})" stroke="var(--outline)" stroke-width="1.2"/>
+          <path d="${glassPath}" fill="var(--svg-glass)" stroke="var(--svg-glass-shine)" stroke-width="1.2"/>
+          <line x1="205" y1="53" x2="205" y2="82" stroke="var(--outline-variant)" stroke-width="3"/>
+          <path d="M 38 104 L 62 100 L 58 109 L 36 111 Z" fill="var(--svg-headlight)"/>
+          <path d="M 352 94 L 366 96 L 366 108 L 350 106 Z" fill="var(--svg-taillight)"/>
+          <line x1="115" y1="98" x2="288" y2="96" stroke="var(--on-surface)" stroke-opacity="0.16" stroke-width="2"/>
+          ${wheelsMarkup}
+        </svg>
+      `;
+    }
+
+    function getFilteredVehicles() {
+      const f = appState.filters;
+      const q = f.query.trim().toLowerCase();
+
+      const list = VEHICLES.filter((v) => {
+        if (f.onlyFavorites && !appState.favorites.includes(v.id)) return false;
+        if (f.segment !== `Todos` && v.segment !== f.segment) return false;
+        if (f.brand !== `Todas` && v.brand !== f.brand) return false;
+        if (f.color !== `Todas` && v.color !== f.color) return false;
+        if (f.fuel !== `Todos` && v.fuel !== f.fuel) return false;
+        if (f.seller !== `Todos` && v.seller !== f.seller) return false;
+
+        if (f.priceMin !== `` && v.price < Number(f.priceMin)) return false;
+        if (f.priceMax !== `` && v.price > Number(f.priceMax)) return false;
+        if (f.yearMin !== `` && v.year < Number(f.yearMin)) return false;
+        if (f.yearMax !== `` && v.year > Number(f.yearMax)) return false;
+        if (f.kmMin !== `` && v.km < Number(f.kmMin)) return false;
+        if (f.kmMax !== `` && v.km > Number(f.kmMax)) return false;
+
+        if (q) {
+          const hay = `${v.brand} ${v.model} ${v.version} ${v.city} ${v.segment}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const sorted = [...list];
+      if (appState.sortBy === `price-asc`) sorted.sort((a, b) => a.price - b.price);
+      else if (appState.sortBy === `price-desc`) sorted.sort((a, b) => b.price - a.price);
+      else if (appState.sortBy === `km-asc`) sorted.sort((a, b) => a.km - b.km);
+      else if (appState.sortBy === `year-desc`) sorted.sort((a, b) => b.year - a.year || a.km - b.km);
+      else sorted.sort((a, b) => Number(b.featured) - Number(a.featured) || a.price - b.price);
+
+      return sorted;
+    }
+
+    function syncFilterInputsFromState() {
+      const f = appState.filters;
+      const setVal = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.value = val;
+      };
+      setVal(`filter-query`, f.query);
+      setVal(`filter-segment`, f.segment);
+      setVal(`filter-brand`, f.brand);
+      setVal(`filter-price-min`, f.priceMin);
+      setVal(`filter-price-max`, f.priceMax);
+      setVal(`filter-year-min`, f.yearMin);
+      setVal(`filter-year-max`, f.yearMax);
+      setVal(`filter-km-min`, f.kmMin);
+      setVal(`filter-km-max`, f.kmMax);
+      setVal(`filter-color`, f.color);
+      setVal(`filter-fuel`, f.fuel);
+      setVal(`filter-seller`, f.seller);
+      setVal(`sort-select`, appState.sortBy);
+
+      document.querySelectorAll(`.nav-tab`).forEach((tab) => {
+        tab.classList.toggle(`is-active`, tab.dataset.seg === f.segment && !f.onlyFavorites);
+      });
+
+      const favBtn = document.getElementById(`btn-toggle-favs`);
+      if (favBtn) favBtn.classList.toggle(`is-active`, f.onlyFavorites);
+    }
+
+    function renderKPIs(list) {
+      const totalEl = document.getElementById(`kpi-total`);
+      const avgEl = document.getElementById(`kpi-avg-price`);
+      const minKmEl = document.getElementById(`kpi-min-km`);
+      const fipeSubEl = document.getElementById(`kpi-fipe-sub`);
+      const segSubEl = document.getElementById(`kpi-segments-sub`);
+
+      if (totalEl) totalEl.textContent = String(list.length);
+
+      if (list.length === 0) {
+        if (avgEl) avgEl.textContent = `—`;
+        if (minKmEl) minKmEl.textContent = `—`;
+        if (fipeSubEl) fipeSubEl.textContent = `Ajuste os filtros`;
+        if (segSubEl) segSubEl.textContent = `Nenhum anúncio no filtro`;
+        return;
+      }
+
+      const avgPrice = list.reduce((acc, v) => acc + v.price, 0) / list.length;
+      const avgDiff = list.reduce((acc, v) => acc + (v.fipe - v.price), 0) / list.length;
+      const minKm = Math.min(...list.map((v) => v.km));
+      const uniqueSegments = new Set(list.map((v) => v.segment)).size;
+
+      if (avgEl) avgEl.textContent = formatBRL(avgPrice);
+      if (minKmEl) minKmEl.textContent = formatKM(minKm);
+      if (fipeSubEl) fipeSubEl.textContent = `Economia média de ${formatBRL(avgDiff)} vs FIPE`;
+      if (segSubEl) segSubEl.textContent = `${uniqueSegments} ${uniqueSegments === 1 ? `segmento` : `segmentos`} no filtro`;
+    }
+
+    function renderActiveFilterTags() {
+      const bar = document.getElementById(`active-filters-bar`);
+      if (!bar) return;
+      const f = appState.filters;
+      const tags = [];
+
+      if (f.onlyFavorites) tags.push({ key: `onlyFavorites`, label: `Somente Favoritos` });
+      if (f.query.trim()) tags.push({ key: `query`, label: `Busca: "${f.query.trim()}"` });
+      if (f.segment !== `Todos`) tags.push({ key: `segment`, label: `Segmento: ${f.segment}` });
+      if (f.brand !== `Todas`) tags.push({ key: `brand`, label: `Marca: ${f.brand}` });
+      if (f.priceMin !== `` || f.priceMax !== ``) {
+        const minTxt = f.priceMin ? formatBRL(f.priceMin) : `R$ 0`;
+        const maxTxt = f.priceMax ? formatBRL(f.priceMax) : `Sem limite`;
+        tags.push({ key: `price`, label: `Preço: ${minTxt} – ${maxTxt}` });
+      }
+      if (f.yearMin !== `` || f.yearMax !== ``) {
+        tags.push({ key: `year`, label: `Ano: ${f.yearMin || `...`} – ${f.yearMax || `...`}` });
+      }
+      if (f.kmMin !== `` || f.kmMax !== ``) {
+        tags.push({ key: `km`, label: `KM: ${f.kmMin || `0`} – ${f.kmMax || `Máx`}` });
+      }
+      if (f.color !== `Todas`) tags.push({ key: `color`, label: `Cor: ${f.color}` });
+      if (f.fuel !== `Todos`) tags.push({ key: `fuel`, label: `Combustível: ${f.fuel}` });
+      if (f.seller !== `Todos`) tags.push({ key: `seller`, label: `Anunciante: ${f.seller}` });
+
+      bar.innerHTML = tags.map((t) => `
+        <button type="button" class="active-tag" onclick="removeFilterTag('${t.key}')">
+          <span>${t.label}</span>
+          <span aria-hidden="true">×</span>
+        </button>
+      `).join(``);
+    }
+
+    function renderCatalog() {
+      const list = getFilteredVehicles();
+      renderKPIs(list);
+      renderActiveFilterTags();
+
+      const breadEl = document.getElementById(`breadcrumb-current`);
+      const countLabel = document.getElementById(`results-count-label`);
+      if (breadEl) {
+        breadEl.textContent = appState.filters.onlyFavorites
+          ? `Meus Favoritos`
+          : (appState.filters.segment === `Todos` ? `Todos os Segmentos` : `${appState.filters.segment}s`);
+      }
+      if (countLabel) {
+        countLabel.textContent = `(${list.length} ${list.length === 1 ? `anúncio` : `anúncios`})`;
+      }
+
+      const favCountEl = document.getElementById(`fav-count`);
+      if (favCountEl) favCountEl.textContent = String(appState.favorites.length);
+
+      const cmpCountEl = document.getElementById(`compare-count`);
+      const cmpBtnEl = document.getElementById(`btn-open-compare`);
+      if (cmpCountEl) cmpCountEl.textContent = `${appState.compareIds.length}/2`;
+      if (cmpBtnEl) cmpBtnEl.disabled = appState.compareIds.length < 2;
+
+      const grid = document.getElementById(`vehicle-grid`);
+      if (!grid) return;
+
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state" style="grid-column: 1 / -1;">
+            <h3>Nenhum veículo encontrado</h3>
+            <p>Os filtros selecionados não correspondem a nenhum anúncio ativo no momento. Limpe os critérios para visualizar todo o estoque.</p>
+            <button type="button" class="btn-primary" onclick="resetAllFilters()">Restaurar catálogo completo</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = list.map((v) => {
+        const isFav = appState.favorites.includes(v.id);
+        const isCmp = appState.compareIds.includes(v.id);
+        const fipeSaving = v.fipe - v.price;
+        const fipePct = Math.round((fipeSaving / v.fipe) * 100);
+
+        return `
+          <article class="vehicle-card">
+            <div class="card-media">
+              <div class="card-badges-top">
+                <span class="segment-badge">${v.segment}</span>
+                <span class="fipe-badge">-${fipePct}% FIPE</span>
+              </div>
+              <div class="car-photo-box">
+                <img src="${v.imageUrl}" alt="${v.brand} ${v.model}" class="car-real-photo" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?auto=format&fit=crop&w=800&q=80'">
+                <div class="car-photo-overlay"></div>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <div class="card-meta-line">
+                <span>${v.yearLabel}</span>
+                <span>${formatKM(v.km)}</span>
+              </div>
+
+              <div class="card-title-group">
+                <h3 class="card-brand-model">${v.brand} ${v.model}</h3>
+                <div class="card-version">${v.version}</div>
+              </div>
+
+              <div class="card-specs-strip">
+                <span class="spec-pill">${v.transmission}</span>
+                <span class="spec-pill">${v.fuel}</span>
+                <span class="spec-pill">${v.color}</span>
+              </div>
+
+              <div class="card-location-seller">
+                <span>${v.city}</span>
+                <span class="seller-tag">${v.seller}</span>
+              </div>
+
+              <div class="card-footer">
+                <div class="price-block">
+                  <span class="price-label">À vista</span>
+                  <span class="price-value">${formatBRL(v.price)}</span>
+                </div>
+                <div class="card-actions">
+                  <button type="button" class="btn-icon ${isFav ? `is-favorited` : ``}" aria-label="${isFav ? `Remover dos favoritos` : `Favoritar`}" title="Favoritar" onclick="toggleFavorite('${v.id}')">
+                    <i data-lucide="heart" aria-hidden="true"></i>
+                  </button>
+                  <button type="button" class="btn-icon ${isCmp ? `is-compared` : ``}" aria-label="${isCmp ? `Remover da comparação` : `Comparar veículo`}" title="Comparar" onclick="toggleCompare('${v.id}')">
+                    <i data-lucide="git-compare" aria-hidden="true"></i>
+                  </button>
+                  <button type="button" class="btn-primary" onclick="openVehicleModal('${v.id}')">Detalhes</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join(``);
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function handleFilterChange() {
+      const readVal = (id) => {
+        const el = document.getElementById(id);
+        return el ? el.value : ``;
+      };
+      appState.filters.query = readVal(`filter-query`);
+      appState.filters.segment = readVal(`filter-segment`) || `Todos`;
+      appState.filters.brand = readVal(`filter-brand`) || `Todas`;
+      appState.filters.priceMin = readVal(`filter-price-min`);
+      appState.filters.priceMax = readVal(`filter-price-max`);
+      appState.filters.yearMin = readVal(`filter-year-min`);
+      appState.filters.yearMax = readVal(`filter-year-max`);
+      appState.filters.kmMin = readVal(`filter-km-min`);
+      appState.filters.kmMax = readVal(`filter-km-max`);
+      appState.filters.color = readVal(`filter-color`) || `Todas`;
+      appState.filters.fuel = readVal(`filter-fuel`) || `Todos`;
+      appState.filters.seller = readVal(`filter-seller`) || `Todos`;
+
+      syncFilterInputsFromState();
+      renderCatalog();
+      persistState();
+    }
+
+    function setSegmentFilter(segment) {
+      appState.filters.onlyFavorites = false;
+      appState.filters.segment = segment;
+      syncFilterInputsFromState();
+      renderCatalog();
+      persistState();
+    }
+
+    function handleSegmentSelect(val) {
+      appState.filters.segment = val;
+      syncFilterInputsFromState();
+      renderCatalog();
+      persistState();
+    }
+
+    function handleSortChange(val) {
+      appState.sortBy = val;
+      renderCatalog();
+      persistState();
+    }
+
+    function applyPricePreset(minVal, maxVal) {
+      appState.filters.priceMin = minVal ? String(minVal) : ``;
+      appState.filters.priceMax = maxVal < 999999 ? String(maxVal) : ``;
+      syncFilterInputsFromState();
+      renderCatalog();
+      persistState();
+    }
+
+    function applyKmPreset(maxKm) {
+      appState.filters.kmMin = `0`;
+      appState.filters.kmMax = String(maxKm);
+      syncFilterInputsFromState();
+      renderCatalog();
+      persistState();
+    }
+
+    function removeFilterTag(key) {
+      if (key === `onlyFavorites`) appState.filters.onlyFavorites = false;
+      else if (key === `query`) appState.filters.query = ``;
+      else if (key === `segment`) appState.filters.segment = `Todos`;
+      else if (key === `brand`) appState.filters.brand = `Todas`;
+      else if (key === `price`) { appState.filters.priceMin = ``; appState.filters.priceMax = ``; }
+      else if (key === `year`) { appState.filters.yearMin = ``; appState.filters.yearMax = ``; }
+      else if (key === `km`) { appState.filters.kmMin = ``; appState.filters.kmMax = ``; }
+      else if (key === `color`) appState.filters.color = `Todas`;
+      else if (key === `fuel`) appState.filters.fuel = `Todos`;
+      else if (key === `seller`) appState.filters.seller = `Todos`;
+
+      syncFilterInputsFromState();
+      renderCatalog();
+      persistState();
+    }
+
+    function resetAllFilters() {
+      appState.filters = {
+        query: ``,
+        segment: `Todos`,
+        brand: `Todas`,
+        priceMin: ``,
+        priceMax: ``,
+        yearMin: ``,
+        yearMax: ``,
+        kmMin: ``,
+        kmMax: ``,
+        color: `Todas`,
+        fuel: `Todos`,
+        seller: `Todos`,
+        onlyFavorites: false
+      };
+      appState.sortBy = `relevance`;
+      syncFilterInputsFromState();
+      renderCatalog();
+      persistState();
+      showToast(`Todos os filtros foram restaurados.`);
+    }
+
+    function toggleMobileFilters() {
+      const sidebar = document.getElementById(`filter-sidebar`);
+      if (!sidebar) return;
+      sidebar.classList.toggle(`is-mobile-open`);
+    }
+
+    function toggleFavoritesView() {
+      appState.filters.onlyFavorites = !appState.filters.onlyFavorites;
+      syncFilterInputsFromState();
+      renderCatalog();
+      persistState();
+    }
+
+    function toggleFavorite(vehicleId) {
+      const idx = appState.favorites.indexOf(vehicleId);
+      if (idx >= 0) {
+        appState.favorites.splice(idx, 1);
+        showToast(`Veículo removido dos favoritos.`);
+      } else {
+        appState.favorites.push(vehicleId);
+        showToast(`Veículo salvo nos favoritos.`);
+      }
+      renderCatalog();
+      if (appState.activeModalVehicleId === vehicleId) updateModalHeaderButtons(vehicleId);
+      persistState();
+    }
+
+    function toggleCompare(vehicleId) {
+      const idx = appState.compareIds.indexOf(vehicleId);
+      if (idx >= 0) {
+        appState.compareIds.splice(idx, 1);
+        showToast(`Veículo removido do comparativo.`);
+      } else {
+        if (appState.compareIds.length >= 2) {
+          appState.compareIds.shift();
+        }
+        appState.compareIds.push(vehicleId);
+        showToast(appState.compareIds.length === 2
+          ? `2 veículos selecionados. Clique em "Comparar" no topo.`
+          : `1 veículo selecionado. Escolha mais 1 para comparar.`);
+      }
+      renderCatalog();
+      if (appState.activeModalVehicleId === vehicleId) updateModalHeaderButtons(vehicleId);
+      persistState();
+    }
+
+    function updateModalHeaderButtons(vehicleId) {
+      const favBtn = document.getElementById(`modal-fav-btn`);
+      const favLbl = document.getElementById(`modal-fav-label`);
+      const cmpBtn = document.getElementById(`modal-compare-btn`);
+      const cmpLbl = document.getElementById(`modal-compare-label`);
+      const isFav = appState.favorites.includes(vehicleId);
+      const isCmp = appState.compareIds.includes(vehicleId);
+
+      if (favBtn) favBtn.classList.toggle(`is-active`, isFav);
+      if (favLbl) favLbl.textContent = isFav ? `Favoritado` : `Favoritar`;
+      if (cmpBtn) cmpBtn.classList.toggle(`is-active`, isCmp);
+      if (cmpLbl) cmpLbl.textContent = isCmp ? `No comparativo` : `Comparar`;
+    }
+
+    function toggleModalFavorite() {
+      if (appState.activeModalVehicleId) toggleFavorite(appState.activeModalVehicleId);
+    }
+
+    function toggleModalCompare() {
+      if (appState.activeModalVehicleId) toggleCompare(appState.activeModalVehicleId);
+    }
+
+    function openVehicleModal(vehicleId) {
+      const v = VEHICLES.find((item) => item.id === vehicleId);
+      if (!v) return;
+
+      appState.activeModalVehicleId = vehicleId;
+      const modal = document.getElementById(`vehicle-modal`);
+      const body = document.getElementById(`modal-body-content`);
+      const bread = document.getElementById(`modal-breadcrumb`);
+      if (!modal || !body) return;
+
+      if (bread) bread.textContent = `Estoque / ${v.segment} / ${v.brand} ${v.model}`;
+      updateModalHeaderButtons(vehicleId);
+
+      const defaultDown = Math.round(v.price * 0.3);
+      const existingProposal = appState.proposals[v.id];
+
+      body.innerHTML = `
+        <div>
+          <div class="modal-showcase">
+            <div class="card-badges-top">
+              <span class="segment-badge">${v.segment} · ${v.power}</span>
+              <span class="fipe-badge">FIPE ${formatBRL(v.fipe)}</span>
+            </div>
+            <div class="car-photo-box">
+                <img src="${v.imageUrl}" alt="${v.brand} ${v.model}" class="car-real-photo" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?auto=format&fit=crop&w=800&q=80'">
+                <div class="car-photo-overlay"></div>
+              </div>
+          </div>
+
+          <div class="spec-grid-detail">
+            <div class="spec-box">
+              <div class="spec-box-label">Ano</div>
+              <div class="spec-box-val">${v.yearLabel}</div>
+            </div>
+            <div class="spec-box">
+              <div class="spec-box-label">Quilometragem</div>
+              <div class="spec-box-val">${formatKM(v.km)}</div>
+            </div>
+            <div class="spec-box">
+              <div class="spec-box-label">Câmbio</div>
+              <div class="spec-box-val">${v.transmission}</div>
+            </div>
+            <div class="spec-box">
+              <div class="spec-box-label">Combustível</div>
+              <div class="spec-box-val">${v.fuel}</div>
+            </div>
+            <div class="spec-box">
+              <div class="spec-box-label">Cor / Portas</div>
+              <div class="spec-box-val">${v.color} · ${v.doors}P</div>
+            </div>
+            <div class="spec-box">
+              <div class="spec-box-label">Localização</div>
+              <div class="spec-box-val">${v.city}</div>
+            </div>
+          </div>
+
+          <div class="panel-box">
+            <h4>Itens e Equipamentos de Série</h4>
+            <ul class="checklist-grid">
+              ${v.items.map((item) => `<li><span class="check-dot" aria-hidden="true">✓</span><span>${item}</span></li>`).join(``)}
+            </ul>
+          </div>
+        </div>
+
+        <div>
+          <div style="margin-bottom: var(--space-md);">
+            <div class="card-version">${v.seller} · Laudo Cautelar Aprovado</div>
+            <h2 id="modal-vehicle-title" style="font-family:var(--font-headline); font-size:1.75rem; font-weight:800; text-transform:uppercase; margin:4px 0;">${v.brand} ${v.model}</h2>
+            <div style="color:var(--on-surface-variant); font-size:0.9375rem; margin-bottom:var(--space-sm);">${v.version}</div>
+            <div style="display:flex; align-items:baseline; gap:var(--space-md); flex-wrap:wrap;">
+              <span class="price-value" style="font-size:2rem;">${formatBRL(v.price)}</span>
+              <span style="font-family:var(--font-label); font-size:0.8125rem; color:var(--positive);">
+                ${formatBRL(v.fipe - v.price)} abaixo da Tabela FIPE
+              </span>
+            </div>
+          </div>
+
+          <!-- Interactive Financing Simulator -->
+          <div class="panel-box">
+            <h4>Simulador de Financiamento</h4>
+            <div class="range-pair" style="margin-bottom:var(--space-sm);">
+              <div class="sub-input-wrap">
+                <label class="sub-label" for="fin-down-input">Entrada (R$)</label>
+                <input type="number" id="fin-down-input" class="filter-control" value="${defaultDown}" min="0" max="${v.price}" step="1000" oninput="syncFinancingFromNumber(${v.price})">
+              </div>
+              <div class="sub-input-wrap">
+                <label class="sub-label" for="fin-months">Parcelas</label>
+                <select id="fin-months" class="filter-select" onchange="updateFinancingCalc(${v.price})">
+                  <option value="24">24 meses</option>
+                  <option value="36">36 meses</option>
+                  <option value="48" selected>48 meses</option>
+                  <option value="60">60 meses</option>
+                </select>
+              </div>
+            </div>
+            <div class="sub-input-wrap">
+              <label class="sub-label" for="fin-down-slider">Ajustar entrada</label>
+              <input type="range" id="fin-down-slider" value="${defaultDown}" min="0" max="${Math.round(v.price * 0.8)}" step="1000" oninput="syncFinancingFromSlider(${v.price})" style="accent-color: var(--primary); width:100%;">
+            </div>
+            <div class="finance-result">
+              <span style="font-family:var(--font-label); font-size:0.75rem; color:var(--on-surface-variant); text-transform:uppercase;">Parcela estimada (1,49% a.m.)</span>
+              <span class="finance-monthly" id="fin-monthly-output">—</span>
+            </div>
+          </div>
+
+          <!-- Interactive Proposal / Test Drive Form -->
+          <div class="panel-box">
+            <h4>Enviar Proposta ou Agendar Test Drive</h4>
+            <form class="proposal-form" onsubmit="submitVehicleProposal(event, '${v.id}')">
+              <div class="sub-input-wrap">
+                <label class="sub-label" for="prop-name">Seu nome completo</label>
+                <input type="text" id="prop-name" class="filter-control" placeholder="Ex.: Mariana Souza" value="${existingProposal ? existingProposal.name : ``}">
+              </div>
+              <div class="range-pair">
+                <div class="sub-input-wrap">
+                  <label class="sub-label" for="prop-phone">WhatsApp / Telefone</label>
+                  <input type="tel" id="prop-phone" class="filter-control" placeholder="(19) 99999-0000" value="${existingProposal ? existingProposal.phone : ``}">
+                </div>
+                <div class="sub-input-wrap">
+                  <label class="sub-label" for="prop-intent">Interesse</label>
+                  <select id="prop-intent" class="filter-select">
+                    <option value="Proposta de compra">Proposta de compra</option>
+                    <option value="Agendar visita / Test drive">Agendar visita / Test drive</option>
+                    <option value="Avaliar carro na troca">Avaliar carro na troca</option>
+                  </select>
+                </div>
+              </div>
+              <div id="prop-feedback" class="form-feedback ${existingProposal ? `is-success` : ``}">
+                ${existingProposal ? `Solicitação enviada (${existingProposal.intent}). O vendedor entrará em contato pelo número ${existingProposal.phone}.` : ``}
+              </div>
+              <button type="submit" class="btn-primary" style="width:100%;">
+                ${existingProposal ? `Atualizar solicitação` : `Enviar solicitação ao anunciante`}
+              </button>
+            </form>
+          </div>
+        </div>
+      `;
+
+      modal.classList.add(`is-open`);
+      updateFinancingCalc(v.price);
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function syncFinancingFromSlider(price) {
+      const slider = document.getElementById(`fin-down-slider`);
+      const num = document.getElementById(`fin-down-input`);
+      if (slider && num) num.value = slider.value;
+      updateFinancingCalc(price);
+    }
+
+    function syncFinancingFromNumber(price) {
+      const slider = document.getElementById(`fin-down-slider`);
+      const num = document.getElementById(`fin-down-input`);
+      if (slider && num) slider.value = num.value;
+      updateFinancingCalc(price);
+    }
+
+    
+    function switchModalPhoto(url, thumbEl) {
+      const mainImg = document.getElementById('main-modal-img');
+      if (mainImg) mainImg.src = url;
+      document.querySelectorAll('.photo-thumb').forEach(t => t.classList.remove('is-active'));
+      if (thumbEl) thumbEl.classList.add('is-active');
+    }
+
+    function updateFinancingCalc(price) {
+      const num = document.getElementById(`fin-down-input`);
+      const monthsEl = document.getElementById(`fin-months`);
+      const outEl = document.getElementById(`fin-monthly-output`);
+      if (!num || !monthsEl || !outEl) return;
+
+      const down = Math.max(0, Math.min(price, Number(num.value) || 0));
+      const n = Number(monthsEl.value) || 48;
+      const principal = price - down;
+      if (principal <= 0) {
+        outEl.textContent = `Quitado à vista`;
+        return;
+      }
+      const rate = 0.0149;
+      const pmt = (principal * rate) / (1 - Math.pow(1 + rate, -n));
+      outEl.textContent = `${n}x de ${formatBRL(pmt)}`;
+    }
+
+    function submitVehicleProposal(event, vehicleId) {
+      event.preventDefault();
+      const nameEl = document.getElementById(`prop-name`);
+      const phoneEl = document.getElementById(`prop-phone`);
+      const intentEl = document.getElementById(`prop-intent`);
+      const feedbackEl = document.getElementById(`prop-feedback`);
+      if (!nameEl || !phoneEl || !intentEl || !feedbackEl) return;
+
+      const name = nameEl.value.trim();
+      const phone = phoneEl.value.trim();
+      const intent = intentEl.value;
+
+      if (name.length < 3 || phone.length < 8) {
+        feedbackEl.className = `form-feedback is-error`;
+        feedbackEl.textContent = `Preencha seu nome (mínimo 3 letras) e um telefone válido para contato.`;
+        return;
+      }
+
+      appState.proposals[vehicleId] = { name, phone, intent, at: new Date().toISOString() };
+      feedbackEl.className = `form-feedback is-success`;
+      feedbackEl.textContent = `Solicitação confirmada para ${name}! O anunciante responderá via ${phone}.`;
+      showToast(`Proposta enviada com sucesso.`);
+      persistState();
+    }
+
+    function openCompareModal() {
+      const modal = document.getElementById(`compare-modal`);
+      const wrap = document.getElementById(`compare-table-wrap`);
+      if (!modal || !wrap) return;
+
+      const selected = appState.compareIds
+        .map((id) => VEHICLES.find((v) => v.id === id))
+        .filter(Boolean);
+
+      if (selected.length < 2) {
+        showToast(`Selecione 2 veículos para comparar lado a lado.`);
+        return;
+      }
+
+      const [a, b] = selected;
+      const rows = [
+        [`Veículo`, `<strong>${a.brand} ${a.model}</strong><div class="card-version">${a.version}</div>`, `<strong>${b.brand} ${b.model}</strong><div class="card-version">${b.version}</div>`],
+        [`Segmento`, a.segment, b.segment],
+        [`Preço à vista`, `<span class="price-value">${formatBRL(a.price)}</span>`, `<span class="price-value">${formatBRL(b.price)}</span>`],
+        [`Tabela FIPE`, formatBRL(a.fipe), formatBRL(b.fipe)],
+        [`Ano / Modelo`, a.yearLabel, b.yearLabel],
+        [`Quilometragem`, formatKM(a.km), formatKM(b.km)],
+        [`Potência`, a.power, b.power],
+        [`Câmbio`, a.transmission, b.transmission],
+        [`Combustível`, a.fuel, b.fuel],
+        [`Localização`, a.city, b.city],
+        [`Anunciante`, a.seller, b.seller]
+      ];
+
+      wrap.innerHTML = `
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Critério</th>
+              <th>${a.brand} ${a.model}</th>
+              <th>${b.brand} ${b.model}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>Visual</th>
+              <td><div class="car-photo-box" style="max-width:260px; aspect-ratio:16/10;"><img src="${a.imageUrl}" alt="${a.brand} ${a.model}" class="car-real-photo"></div></td>
+              <td><div class="car-photo-box" style="max-width:260px; aspect-ratio:16/10;"><img src="${b.imageUrl}" alt="${b.brand} ${b.model}" class="car-real-photo"></div></td>
+            </tr>
+            ${rows.map((r) => `<tr><th>${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join(``)}
+          </tbody>
+        </table>
+      `;
+
+      modal.classList.add(`is-open`);
+    }
+
+    function clearCompareList() {
+      appState.compareIds = [];
+      closeModal(`compare-modal`);
+      renderCatalog();
+      persistState();
+      showToast(`Comparativo limpo.`);
+    }
+
+    function closeModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (modal) modal.classList.remove(`is-open`);
+      if (modalId === `vehicle-modal`) appState.activeModalVehicleId = null;
+    }
+
+    function handleModalBackdropClick(event, modalId) {
+      if (event.target && event.target.id === modalId) {
+        closeModal(modalId);
+      }
+    }
+
+    function showToast(message) {
+      const region = document.getElementById(`toast-region`);
+      if (!region) return;
+      const el = document.createElement(`div`);
+      el.className = `toast-item`;
+      el.textContent = message;
+      region.appendChild(el);
+      setTimeout(() => {
+        if (el.parentNode) el.parentNode.removeChild(el);
+      }, 2800);
+    }
+
+    async function persistState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) return;
+      try {
+        await window.notebookAppApi.setAppState({
+          filters: appState.filters,
+          sortBy: appState.sortBy,
+          favorites: appState.favorites,
+          compareIds: appState.compareIds,
+          proposals: appState.proposals
+        });
+      } catch (err) {
+        // Ignore persistence errors silently in standalone mode
+      }
+    }
+
+    async function initMarketplace() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.filters) appState.filters = { ...appState.filters, ...saved.filters };
+            if (saved.sortBy) appState.sortBy = saved.sortBy;
+            if (Array.isArray(saved.favorites)) appState.favorites = saved.favorites;
+            if (Array.isArray(saved.compareIds)) appState.compareIds = saved.compareIds;
+            if (saved.proposals && typeof saved.proposals === `object`) appState.proposals = saved.proposals;
+          }
+        } catch (err) {
+          // Proceed with default state
+        }
+      }
+
+      syncFilterInputsFromState();
+      renderCatalog();
+
+      document.addEventListener(`keydown`, (e) => {
+        if (e.key === `Escape`) {
+          closeModal(`vehicle-modal`);
+          closeModal(`compare-modal`);
+        }
+      });
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initMarketplace);
+  </script>
+</body>
+</html>
