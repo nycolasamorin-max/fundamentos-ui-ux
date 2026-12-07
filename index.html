@@ -1268,6 +1268,140 @@
       background: linear-gradient(to top, rgba(8,8,11,0.85) 0%, transparent 40%);
       pointer-events: none;
     }
+    .card-photo-count {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      z-index: 2;
+      padding: 3px 8px;
+      border-radius: var(--rounded);
+      background: rgba(8, 8, 11, 0.84);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Interactive 8-Photo Gallery inside Modal */
+    .gallery-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--rounded);
+      overflow: hidden;
+      background: #0c0c10;
+      border: 1px solid var(--outline-variant);
+    }
+    .gallery-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: opacity 180ms ease;
+    }
+    .gallery-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      border-radius: var(--rounded);
+      background: rgba(8, 8, 11, 0.82);
+      border: 1px solid var(--outline);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      z-index: 3;
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .gallery-nav-btn:hover {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .gallery-nav-btn.prev { left: 10px; }
+    .gallery-nav-btn.next { right: 10px; }
+
+    .gallery-caption-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 8px 12px;
+      background: linear-gradient(to top, rgba(8,8,11,0.94) 0%, rgba(8,8,11,0.65) 75%, transparent 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface);
+      z-index: 2;
+    }
+    .gallery-angle-badge {
+      padding: 2px 8px;
+      border-radius: var(--rounded);
+      background: var(--primary-container);
+      color: #ffffff;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .gallery-thumbs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .gallery-thumb-btn {
+      padding: 0;
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .gallery-thumb-btn:hover {
+      border-color: var(--outline);
+      transform: translateY(-1px);
+    }
+    .gallery-thumb-btn.is-active {
+      border-color: var(--primary);
+      box-shadow: var(--glow-primary);
+    }
+    .gallery-thumb-btn img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      display: block;
+    }
+    .gallery-thumb-label {
+      width: 100%;
+      padding: 3px 5px;
+      font-family: var(--font-label);
+      font-size: 0.625rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      background: var(--surface-container-low);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .gallery-thumb-btn.is-active .gallery-thumb-label {
+      color: #ffffff;
+      background: var(--primary-container);
+    }
 
     /* Responsive Breakpoints */
     @media (max-width: 960px) {
@@ -1661,14 +1795,43 @@
         <input type="hidden" id="edit-id">
 
         <div class="form-group edit-span-2">
-          <label class="form-label" for="edit-imageUrl">URL da Imagem do Carro</label>
+          <label class="form-label" for="edit-imageUrl">Foto Principal (Capa do Anúncio - URL)</label>
           <input type="url" id="edit-imageUrl" class="filter-control" placeholder="https://..." required oninput="updateEditImagePreview(this.value)">
           <div class="preview-banner" style="margin-top:6px;">
             <img id="edit-img-preview" src="" alt="Prévia da foto do veículo">
             <div style="font-size:0.8125rem; color:var(--on-surface-variant);">
-              Cole o link direto de uma foto (Unsplash, CDN ou diretório local). A prévia atualiza instantaneamente.
+              Cole o link direto da foto principal e, se desejar, personalize abaixo os outros 7 ângulos (Dianteira, Lateral, Perfil, Traseira, Interna e Motor).
             </div>
           </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="edit-img-dianteira">URL Foto 2 — Dianteira</label>
+          <input type="url" id="edit-img-dianteira" class="filter-control" placeholder="https://...">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="edit-img-lateral">URL Foto 3 — Lateral</label>
+          <input type="url" id="edit-img-lateral" class="filter-control" placeholder="https://...">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="edit-img-perfil">URL Foto 4 — Perfil</label>
+          <input type="url" id="edit-img-perfil" class="filter-control" placeholder="https://...">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="edit-img-traseira">URL Foto 5 — Traseira</label>
+          <input type="url" id="edit-img-traseira" class="filter-control" placeholder="https://...">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="edit-img-interna1">URL Foto 6 — Interna (Painel)</label>
+          <input type="url" id="edit-img-interna1" class="filter-control" placeholder="https://...">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="edit-img-interna2">URL Foto 7 — Interna (Cabine)</label>
+          <input type="url" id="edit-img-interna2" class="filter-control" placeholder="https://...">
+        </div>
+        <div class="form-group edit-span-2">
+          <label class="form-label" for="edit-img-motor">URL Foto 8 — Motor</label>
+          <input type="url" id="edit-img-motor" class="filter-control" placeholder="https://...">
         </div>
 
         <div class="form-group">
@@ -1812,28 +1975,2966 @@
     // Backup inicial caso db.json não esteja acessível via HTTP (ex: file://)
     const INITIAL_FALLBACK_VEHICLES = [
       {
-        id: "civic-2020",
-        brand: "Honda",
-        model: "Civic",
-        version: "2.0 16V FLEXONE EX 4P CVT",
-        segment: "Sedan",
-        yearLabel: "2019/2020",
-        year: 2020,
-        km: 89676,
-        city: "PIRACICABA / SP",
-        color: "Prata",
-        doors: 4,
-        transmission: "Automático CVT",
-        fuel: "Flex",
-        power: "155 cv",
-        seller: "Pessoa Física",
-        price: 118800,
-        fipe: 121400,
-        featured: true,
-        imageUrl: "https://images.unsplash.com/photo-1606152421802-db97b9c7a11b?auto=format&fit=crop&w=1200&q=80",
-        items: ["Câmera de ré", "Ar digital dual zone", "Freio de estacionamento eletrônico", "Central multimídia 7\"", "Piloto automático", "6 Airbags"]
+            "id": "civic-ex-2020",
+            "brand": "Honda",
+            "model": "Civic",
+            "version": "2.0 16V FLEXONE EX 4P CVT",
+            "segment": "Sedan",
+            "yearLabel": "2019/2020",
+            "year": 2020,
+            "km": 89676.4,
+            "city": "PIRACICABA / SP",
+            "color": "Prata",
+            "doors": 4,
+            "transmission": "Automático CVT",
+            "fuel": "Flex",
+            "power": "155 cv",
+            "seller": "Pessoa Física",
+            "price": 118800,
+            "fipe": 121400,
+            "featured": true,
+            "imageUrl": "https://images.unsplash.com/photo-1606152421802-db97b9c7a11b?auto=format&fit=crop&w=1200&q=80",
+            "items": [
+                  "Câmera de ré",
+                  "Ar digital dual zone",
+                  "Freio de estacionamento eletrônico",
+                  "Central multimídia 7\"",
+                  "Piloto automático",
+                  "6 Airbags"
+            ],
+            "imageQuery": "Honda Civic 10th generation sedan",
+            "galleryQueries": {
+                  "principal": "Honda Civic 10th generation sedan front",
+                  "dianteira": "2020 Honda Civic front",
+                  "lateral": "Honda Civic 10th generation sedan side",
+                  "perfil": "Honda Civic 10th generation sedan rear",
+                  "traseira": "2020 Honda Civic rear",
+                  "interna1": "Honda Civic interior",
+                  "interna2": "Honda Civic dashboard",
+                  "motor": "Honda Civic engine"
+            },
+            "gallery": [
+                  {
+                        "label": "Principal (3/4)",
+                        "url": "https://images.unsplash.com/photo-1606152421802-db97b9c7a11b?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Dianteira",
+                        "url": "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Lateral",
+                        "url": "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Perfil",
+                        "url": "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Traseira",
+                        "url": "https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Painel)",
+                        "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Cabine)",
+                        "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Motor",
+                        "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
+                  }
+            ]
+      },
+      {
+            "id": "corolla-xei-2023",
+            "brand": "Toyota",
+            "model": "Corolla",
+            "version": "2.0 VVT-IE FLEX XEI DIRECT SHIFT",
+            "segment": "Sedan",
+            "yearLabel": "2022/2023",
+            "year": 2023,
+            "km": 34520.5,
+            "city": "SÃO PAULO / SP",
+            "color": "Preto",
+            "doors": 4,
+            "transmission": "Automático 10M",
+            "fuel": "Flex",
+            "power": "177 cv",
+            "seller": "Loja Verificada",
+            "price": 139900,
+            "fipe": 142800,
+            "featured": true,
+            "imageUrl": "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=1200&q=80",
+            "items": [
+                  "Toyota Safety Sense",
+                  "7 Airbags",
+                  "Bancos em couro",
+                  "Apple CarPlay e Android Auto",
+                  "Chave presencial",
+                  "Rodas liga leve 17\""
+            ],
+            "imageQuery": "Toyota Corolla E210 sedan",
+            "galleryQueries": {
+                  "principal": "Toyota Corolla E210 sedan front",
+                  "dianteira": "2023 Toyota Corolla front",
+                  "lateral": "Toyota Corolla E210 sedan side",
+                  "perfil": "Toyota Corolla E210 sedan rear",
+                  "traseira": "2023 Toyota Corolla rear",
+                  "interna1": "Toyota Corolla interior",
+                  "interna2": "Toyota Corolla dashboard",
+                  "motor": "Toyota Corolla engine"
+            },
+            "gallery": [
+                  {
+                        "label": "Principal (3/4)",
+                        "url": "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Dianteira",
+                        "url": "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Lateral",
+                        "url": "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Perfil",
+                        "url": "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Traseira",
+                        "url": "https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Painel)",
+                        "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Cabine)",
+                        "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Motor",
+                        "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
+                  }
+            ]
+      },
+      {
+            "id": "bmw-320i-msport-2022",
+            "brand": "BMW",
+            "model": "320i",
+            "version": "2.0 16V TURBO ACTIVE FLEX M SPORT AUTOMÁTICO",
+            "segment": "Sedan",
+            "yearLabel": "2021/2022",
+            "year": 2022,
+            "km": 28410,
+            "city": "CURITIBA / PR",
+            "color": "Azul",
+            "doors": 4,
+            "transmission": "Automático 8M",
+            "fuel": "Flex",
+            "power": "184 cv",
+            "seller": "Concessionária",
+            "price": 254900,
+            "fipe": 261500,
+            "featured": true,
+            "imageUrl": "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1200&q=80",
+            "items": [
+                  "Pacote M Sport",
+                  "Teto solar elétrico",
+                  "Painel Live Cockpit 12.3\"",
+                  "Som Harman Kardon",
+                  "Faróis Full LED",
+                  "Assistente de estacionamento"
+            ],
+            "imageQuery": "BMW G20 3 Series M Sport",
+            "galleryQueries": {
+                  "principal": "BMW G20 3 Series M Sport front",
+                  "dianteira": "2022 BMW 320i front",
+                  "lateral": "BMW G20 3 Series M Sport side",
+                  "perfil": "BMW G20 3 Series M Sport rear",
+                  "traseira": "2022 BMW 320i rear",
+                  "interna1": "BMW 320i interior",
+                  "interna2": "BMW 320i dashboard",
+                  "motor": "BMW 320i engine"
+            },
+            "gallery": [
+                  {
+                        "label": "Principal (3/4)",
+                        "url": "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Dianteira",
+                        "url": "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Lateral",
+                        "url": "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Perfil",
+                        "url": "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Traseira",
+                        "url": "https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Painel)",
+                        "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Cabine)",
+                        "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Motor",
+                        "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
+                  }
+            ]
+      },
+      {
+            "id": "jetta-gli-2023",
+            "brand": "Volkswagen",
+            "model": "Jetta",
+            "version": "2.0 350 TSI GASOLINA GLI DSG",
+            "segment": "Sedan",
+            "yearLabel": "2023/2023",
+            "year": 2023,
+            "km": 19840.2,
+            "city": "CAMPINAS / SP",
+            "color": "Cinza",
+            "doors": 4,
+            "transmission": "Automatizado DSG",
+            "fuel": "Gasolina",
+            "power": "231 cv",
+            "seller": "Loja Verificada",
+            "price": 214500,
+            "fipe": 219800,
+            "featured": true,
+            "imageUrl": "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1200&q=80",
+            "items": [
+                  "Motor 350 TSI 231 cv",
+                  "Teto solar panorâmico",
+                  "Bancos ventilados com memória",
+                  "ACC Controle de cruzeiro adaptativo",
+                  "Painel Active Info Display",
+                  "Seletor de modos de condução"
+            ],
+            "imageQuery": "Volkswagen Jetta GLI Mk7",
+            "galleryQueries": {
+                  "principal": "Volkswagen Jetta GLI Mk7 front",
+                  "dianteira": "2023 Volkswagen Jetta front",
+                  "lateral": "Volkswagen Jetta GLI Mk7 side",
+                  "perfil": "Volkswagen Jetta GLI Mk7 rear",
+                  "traseira": "2023 Volkswagen Jetta rear",
+                  "interna1": "Volkswagen Jetta interior",
+                  "interna2": "Volkswagen Jetta dashboard",
+                  "motor": "Volkswagen Jetta engine"
+            },
+            "gallery": [
+                  {
+                        "label": "Principal (3/4)",
+                        "url": "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Dianteira",
+                        "url": "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Lateral",
+                        "url": "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Perfil",
+                        "url": "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Traseira",
+                        "url": "https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Painel)",
+                        "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Cabine)",
+                        "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Motor",
+                        "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
+                  }
+            ]
+      },
+      {
+            "id": "sentra-exclusive-2024",
+            "brand": "Nissan",
+            "model": "Sentra",
+            "version": "2.0 16V GASOLINA EXCLUSIVE INT. PREMIUM CVT",
+            "segment": "Sedan",
+            "yearLabel": "2023/2024",
+            "year": 2024,
+            "km": 14200,
+            "city": "FLORIANÓPOLIS / SC",
+            "color": "Branco",
+            "doors": 4,
+            "transmission": "Automático CVT",
+            "fuel": "Gasolina",
+            "power": "151 cv",
+            "seller": "Concessionária",
+            "price": 156900,
+            "fipe": 161200,
+            "featured": false,
+            "imageUrl": "https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=1200&q=80",
+            "items": [
+                  "Som Bose com 8 alto-falantes",
+                  "Visão 360 graus inteligente",
+                  "Alerta de ponto cego",
+                  "Partida remota do motor",
+                  "Interior premium caramelo",
+                  "Teto solar"
+            ],
+            "imageQuery": "Nissan Sentra B18",
+            "galleryQueries": {
+                  "principal": "Nissan Sentra B18 front",
+                  "dianteira": "2024 Nissan Sentra front",
+                  "lateral": "Nissan Sentra B18 side",
+                  "perfil": "Nissan Sentra B18 rear",
+                  "traseira": "2024 Nissan Sentra rear",
+                  "interna1": "Nissan Sentra interior",
+                  "interna2": "Nissan Sentra dashboard",
+                  "motor": "Nissan Sentra engine"
+            },
+            "gallery": [
+                  {
+                        "label": "Principal (3/4)",
+                        "url": "https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Dianteira",
+                        "url": "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Lateral",
+                        "url": "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Perfil",
+                        "url": "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Traseira",
+                        "url": "https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Painel)",
+                        "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Cabine)",
+                        "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Motor",
+                        "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
+                  }
+            ]
+      },
+      {
+            "id": "onix-plus-premier-2023",
+            "brand": "Chevrolet",
+            "model": "Onix Plus",
+            "version": "1.0 TURBO FLEX PREMIER AUTOMÁTICO",
+            "segment": "Sedan",
+            "yearLabel": "2022/2023",
+            "year": 2023,
+            "km": 41230.8,
+            "city": "BELO HORIZONTE / MG",
+            "color": "Prata",
+            "doors": 4,
+            "transmission": "Automático 6M",
+            "fuel": "Flex",
+            "power": "116 cv",
+            "seller": "Loja Verificada",
+            "price": 89900,
+            "fipe": 93400,
+            "featured": false,
+            "imageUrl": "https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=1200&q=80",
+            "items": [
+                  "Carregador por indução",
+                  "Wi-Fi nativo",
+                  "Easy Park",
+                  "Alerta de ponto cego",
+                  "MyLink 8\"",
+                  "6 Airbags"
+            ],
+            "imageQuery": "Chevrolet Onix Plus",
+            "galleryQueries": {
+                  "principal": "Chevrolet Onix Plus front",
+                  "dianteira": "2023 Chevrolet Onix Plus front",
+                  "lateral": "Chevrolet Onix Plus side",
+                  "perfil": "Chevrolet Onix Plus rear",
+                  "traseira": "2023 Chevrolet Onix Plus rear",
+                  "interna1": "Chevrolet Onix Plus interior",
+                  "interna2": "Chevrolet Onix Plus dashboard",
+                  "motor": "Chevrolet Onix Plus engine"
+            },
+            "gallery": [
+                  {
+                        "label": "Principal (3/4)",
+                        "url": "https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Dianteira",
+                        "url": "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Lateral",
+                        "url": "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Perfil",
+                        "url": "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Traseira",
+                        "url": "https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Painel)",
+                        "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Cabine)",
+                        "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Motor",
+                        "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
+                  }
+            ]
+      },
+      {
+            "id": "virtus-highline-2024",
+            "brand": "Volkswagen",
+            "model": "Virtus",
+            "version": "1.0 200 TSI TOTAL FLEX HIGHLINE AUTOMÁTICO",
+            "segment": "Sedan",
+            "yearLabel": "2023/2024",
+            "year": 2024,
+            "km": 21500,
+            "city": "RIBEIRÃO PRETO / SP",
+            "color": "Preto",
+            "doors": 4,
+            "transmission": "Automático 6M",
+            "fuel": "Flex",
+            "power": "128 cv",
+            "seller": "Concessionária",
+            "price": 122900,
+            "fipe": 126500,
+            "featured": false,
+            "imageUrl": "https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=1200&q=80",
+            "items": [
+                  "VW Play 10.1\"",
+                  "ACC + Frenagem autônoma",
+                  "Painel digital 10.25\"",
+                  "Bancos em couro sintético",
+                  "Faróis Full LED",
+                  "Ar Climatronic Touch"
+            ],
+            "imageQuery": "Volkswagen Virtus",
+            "galleryQueries": {
+                  "principal": "Volkswagen Virtus front",
+                  "dianteira": "2024 Volkswagen Virtus front",
+                  "lateral": "Volkswagen Virtus side",
+                  "perfil": "Volkswagen Virtus rear",
+                  "traseira": "2024 Volkswagen Virtus rear",
+                  "interna1": "Volkswagen Virtus interior",
+                  "interna2": "Volkswagen Virtus dashboard",
+                  "motor": "Volkswagen Virtus engine"
+            },
+            "gallery": [
+                  {
+                        "label": "Principal (3/4)",
+                        "url": "https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Dianteira",
+                        "url": "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Lateral",
+                        "url": "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Perfil",
+                        "url": "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Traseira",
+                        "url": "https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Painel)",
+                        "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Cabine)",
+                        "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Motor",
+                        "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
+                  }
+            ]
+      },
+      {
+            "id": "audi-a4-prestige-2022",
+            "brand": "Audi",
+            "model": "A4",
+            "version": "2.0 TFSI GASOLINA PRESTIGE PLUS S TRONIC",
+            "segment": "Sedan",
+            "yearLabel": "2021/2022",
+            "year": 2022,
+            "km": 33900.4,
+            "city": "PORTO ALEGRE / RS",
+            "color": "Branco",
+            "doors": 4,
+            "transmission": "Automatizado 7M",
+            "fuel": "Gasolina",
+            "power": "204 cv",
+            "seller": "Concessionária",
+            "price": 229000,
+            "fipe": 236800,
+            "featured": false,
+            "imageUrl": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80",
+            "items": [
+                  "Audi Virtual Cockpit",
+                  "Teto solar elétrico",
+                  "Ar-condicionado 3 zonas",
+                  "Keyless Go",
+                  "Faróis Full LED",
+                  "Rodas 18\""
+            ],
+            "imageQuery": "Audi A4 B9 facelift",
+            "galleryQueries": {
+                  "principal": "Audi A4 B9 facelift front",
+                  "dianteira": "2022 Audi A4 front",
+                  "lateral": "Audi A4 B9 facelift side",
+                  "perfil": "Audi A4 B9 facelift rear",
+                  "traseira": "2022 Audi A4 rear",
+                  "interna1": "Audi A4 interior",
+                  "interna2": "Audi A4 dashboard",
+                  "motor": "Audi A4 engine"
+            },
+            "gallery": [
+                  {
+                        "label": "Principal (3/4)",
+                        "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Dianteira",
+                        "url": "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Lateral",
+                        "url": "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Perfil",
+                        "url": "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Traseira",
+                        "url": "https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Painel)",
+                        "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Cabine)",
+                        "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Motor",
+                        "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
+                  }
+            ]
+      },
+      {
+            "id": "city-touring-2023",
+            "brand": "Honda",
+            "model": "City",
+            "version": "1.5 16V FLEX TOURING CVT",
+            "segment": "Sedan",
+            "yearLabel": "2022/2023",
+            "year": 2023,
+            "km": 27650,
+            "city": "GOIÂNIA / GO",
+            "color": "Vermelho",
+            "doors": 4,
+            "transmission": "Automático CVT",
+            "fuel": "Flex",
+            "power": "126 cv",
+            "seller": "Pessoa Física",
+            "price": 114900,
+            "fipe": 118500,
+            "featured": false,
+            "imageUrl": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80",
+            "items": [
+                  "Honda Sensing",
+                  "LaneWatch câmera no retrovisor",
+                  "Partida remota",
+                  "Faróis Full LED",
+                  "6 Airbags",
+                  "Bancos em couro"
+            ],
+            "imageQuery": "Honda City 7th generation sedan",
+            "galleryQueries": {
+                  "principal": "Honda City 7th generation sedan front",
+                  "dianteira": "2023 Honda City front",
+                  "lateral": "Honda City 7th generation sedan side",
+                  "perfil": "Honda City 7th generation sedan rear",
+                  "traseira": "2023 Honda City rear",
+                  "interna1": "Honda City interior",
+                  "interna2": "Honda City dashboard",
+                  "motor": "Honda City engine"
+            },
+            "gallery": [
+                  {
+                        "label": "Principal (3/4)",
+                        "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Dianteira",
+                        "url": "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Lateral",
+                        "url": "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Perfil",
+                        "url": "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Traseira",
+                        "url": "https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Painel)",
+                        "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Cabine)",
+                        "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Motor",
+                        "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
+                  }
+            ]
+      },
+      {
+            "id": "c180-avantgarde-2020",
+            "brand": "Mercedes-Benz",
+            "model": "C 180",
+            "version": "1.6 CGI GASOLINA AVANTGARDE 9G-TRONIC",
+            "segment": "Sedan",
+            "yearLabel": "2019/2020",
+            "year": 2020,
+            "km": 54800,
+            "city": "SÃO JOSÉ DOS CAMPOS / SP",
+            "color": "Cinza",
+            "doors": 4,
+            "transmission": "Automático 9M",
+            "fuel": "Gasolina",
+            "power": "156 cv",
+            "seller": "Loja Verificada",
+            "price": 168900,
+            "fipe": 174200,
+            "featured": false,
+            "imageUrl": "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1200&q=80",
+            "items": [
+                  "Câmbio 9G-Tronic",
+                  "Dynamic Select",
+                  "Bancos elétricos em couro",
+                  "Faróis LED High Performance",
+                  "Sensor de fadiga",
+                  "Multimídia 10.25\""
+            ],
+            "imageQuery": "Mercedes-Benz W205 C-Class",
+            "galleryQueries": {
+                  "principal": "Mercedes-Benz W205 C-Class front",
+                  "dianteira": "2020 Mercedes-Benz C 180 front",
+                  "lateral": "Mercedes-Benz W205 C-Class side",
+                  "perfil": "Mercedes-Benz W205 C-Class rear",
+                  "traseira": "2020 Mercedes-Benz C 180 rear",
+                  "interna1": "Mercedes-Benz C 180 interior",
+                  "interna2": "Mercedes-Benz C 180 dashboard",
+                  "motor": "Mercedes-Benz C 180 engine"
+            },
+            "gallery": [
+                  {
+                        "label": "Principal (3/4)",
+                        "url": "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Dianteira",
+                        "url": "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Lateral",
+                        "url": "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Perfil",
+                        "url": "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Traseira",
+                        "url": "https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Painel)",
+                        "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Cabine)",
+                        "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Motor",
+                        "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
+                  }
+            ]
+      },
+      {
+            "id": "golf-gti-2019",
+            "brand": "Volkswagen",
+            "model": "Golf GTI",
+            "version": "2.0 350 TSI GASOLINA DSG",
+            "segment": "Hatch",
+            "yearLabel": "2018/2019",
+            "year": 2019,
+            "km": 62800,
+            "city": "SÃO PAULO / SP",
+            "color": "Vermelho",
+            "doors": 4,
+            "transmission": "Automatizado DSG",
+            "fuel": "Gasolina",
+            "power": "230 cv",
+            "seller": "Loja Verificada",
+            "price": 174900,
+            "fipe": 179000,
+            "featured": true,
+            "imageUrl": "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=1200&q=80",
+            "items": [
+                  "Teto solar panorâmico",
+                  "Bancos Xadrez Clark",
+                  "Painel digital Active Info Display",
+                  "Modo Race",
+                  "Rodas Brooklyn 18\"",
+                  "7 Airbags"
+            ],
+            "imageQuery": "Volkswagen Golf Mk7 GTI",
+            "galleryQueries": {
+                  "principal": "Volkswagen Golf Mk7 GTI front",
+                  "dianteira": "2019 Volkswagen Golf GTI front",
+                  "lateral": "Volkswagen Golf Mk7 GTI side",
+                  "perfil": "Volkswagen Golf Mk7 GTI rear",
+                  "traseira": "2019 Volkswagen Golf GTI rear",
+                  "interna1": "Volkswagen Golf GTI interior",
+                  "interna2": "Volkswagen Golf GTI dashboard",
+                  "motor": "Volkswagen Golf GTI engine"
+            },
+            "gallery": [
+                  {
+                        "label": "Principal (3/4)",
+                        "url": "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Dianteira",
+                        "url": "https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Lateral",
+                        "url": "https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Perfil",
+                        "url": "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Traseira",
+                        "url": "https://images.unsplash.com/photo-1549924231-f129b911e442?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Painel)",
+                        "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Cabine)",
+                        "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Motor",
+                        "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
+                  }
+            ]
+      },
+      {
+            "id": "polo-gts-2023",
+            "brand": "Volkswagen",
+            "model": "Polo GTS",
+            "version": "1.4 250 TSI TOTAL FLEX AUTOMÁTICO",
+            "segment": "Hatch",
+            "yearLabel": "2023/2023",
+            "year": 2023,
+            "km": 18450.5,
+            "city": "JOINVILLE / SC",
+            "color": "Vermelho",
+            "doors": 4,
+            "transmission": "Automático 6M",
+            "fuel": "Flex",
+            "power": "150 cv",
+            "seller": "Concessionária",
+            "price": 132900,
+            "fipe": 136400,
+            "featured": true,
+            "imageUrl": "https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1200&q=80",
+            "items": [
+                  "Faróis IQ.Light Matrix LED",
+                  "Bancos esportivos inteiriços",
+                  "VW Play 10.1\"",
+                  "Seletor de perfil de condução",
+                  "Rodas 18\" diamantadas",
+                  "Bloqueio eletrônico EDS"
+            ],
+            "imageQuery": "Volkswagen Polo Mk6 GTI",
+            "galleryQueries": {
+                  "principal": "Volkswagen Polo Mk6 GTI front",
+                  "dianteira": "2023 Volkswagen Polo GTS front",
+                  "lateral": "Volkswagen Polo Mk6 GTI side",
+                  "perfil": "Volkswagen Polo Mk6 GTI rear",
+                  "traseira": "2023 Volkswagen Polo GTS rear",
+                  "interna1": "Volkswagen Polo GTS interior",
+                  "interna2": "Volkswagen Polo GTS dashboard",
+                  "motor": "Volkswagen Polo GTS engine"
+            },
+            "gallery": [
+                  {
+                        "label": "Principal (3/4)",
+                        "url": "https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Dianteira",
+                        "url": "https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Lateral",
+                        "url": "https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Perfil",
+                        "url": "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Traseira",
+                        "url": "https://images.unsplash.com/photo-1549924231-f129b911e442?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Painel)",
+                        "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Cabine)",
+                        "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Motor",
+                        "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
+                  }
+            ]
+      },
+      {
+            "id": "peugeot-208-griffe-2023",
+            "brand": "Peugeot",
+            "model": "208",
+            "version": "1.6 16V FLEX GRIFFE AT6",
+            "segment": "Hatch",
+            "yearLabel": "2022/2023",
+            "year": 2023,
+            "km": 24190,
+            "city": "CURITIBA / PR",
+            "color": "Azul",
+            "doors": 4,
+            "transmission": "Automático 6M",
+            "fuel": "Flex",
+            "power": "118 cv",
+            "seller": "Loja Verificada",
+            "price": 86900,
+            "fipe": 90200,
+            "featured": false,
+            "imageUrl": "https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=1200&q=80",
+            "items": [
+                  "Teto panorâmico",
+                  "i-Cockpit 3D",
+                  "Faróis Full LED Dente de Sabre",
+                  "Carregador por indução",
+                  "Frenagem automática de emergência",
+                  "6 Airbags"
+            ],
+            "imageQuery": "Peugeot 208 II",
+            "galleryQueries": {
+                  "principal": "Peugeot 208 II front",
+                  "dianteira": "2023 Peugeot 208 front",
+                  "lateral": "Peugeot 208 II side",
+                  "perfil": "Peugeot 208 II rear",
+                  "traseira": "2023 Peugeot 208 rear",
+                  "interna1": "Peugeot 208 interior",
+                  "interna2": "Peugeot 208 dashboard",
+                  "motor": "Peugeot 208 engine"
+            },
+            "gallery": [
+                  {
+                        "label": "Principal (3/4)",
+                        "url": "https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Dianteira",
+                        "url": "https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Lateral",
+                        "url": "https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Perfil",
+                        "url": "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Traseira",
+                        "url": "https://images.unsplash.com/photo-1549924231-f129b911e442?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Painel)",
+                        "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Cabine)",
+                        "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Motor",
+                        "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
+                  }
+            ]
+      },
+      {
+            "id": "hb20-platinum-plus-2024",
+            "brand": "Hyundai",
+            "model": "HB20",
+            "version": "1.0 TGDI FLEX PLATINUM PLUS AUTOMÁTICO",
+            "segment": "Hatch",
+            "yearLabel": "2023/2024",
+            "year": 2024,
+            "km": 15900.2,
+            "city": "CAMPINAS / SP",
+            "color": "Prata",
+            "doors": 4,
+            "transmission": "Automático 6M",
+            "fuel": "Flex",
+            "power": "120 cv",
+            "seller": "Concessionária",
+            "price": 96500,
+            "fipe": 99800,
+            "featured": false,
+            "imageUrl": "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1200&q=80",
+            "items": [
+                  "SmartSense alerta de faixa",
+                  "Painel Supervision Cluster",
+                  "Bluelink com partida remota",
+                  "Câmera de ré",
+                  "Bancos em couro perfurado",
+                  "6 Airbags"
+            ],
+            "imageQuery": "Hyundai HB20 facelift",
+            "galleryQueries": {
+                  "principal": "Hyundai HB20 facelift front",
+                  "dianteira": "2024 Hyundai HB20 front",
+                  "lateral": "Hyundai HB20 facelift side",
+                  "perfil": "Hyundai HB20 facelift rear",
+                  "traseira": "2024 Hyundai HB20 rear",
+                  "interna1": "Hyundai HB20 interior",
+                  "interna2": "Hyundai HB20 dashboard",
+                  "motor": "Hyundai HB20 engine"
+            },
+            "gallery": [
+                  {
+                        "label": "Principal (3/4)",
+                        "url": "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Dianteira",
+                        "url": "https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Lateral",
+                        "url": "https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Perfil",
+                        "url": "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Traseira",
+                        "url": "https://images.unsplash.com/photo-1549924231-f129b911e442?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Painel)",
+                        "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Cabine)",
+                        "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Motor",
+                        "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
+                  }
+            ]
+      },
+      {
+            "id": "onix-rs-2023",
+            "brand": "Chevrolet",
+            "model": "Onix",
+            "version": "1.0 TURBO FLEX RS AUTOMÁTICO",
+            "segment": "Hatch",
+            "yearLabel": "2022/2023",
+            "year": 2023,
+            "km": 31400,
+            "city": "LONDRINA / PR",
+            "color": "Preto",
+            "doors": 4,
+            "transmission": "Automático 6M",
+            "fuel": "Flex",
+            "power": "116 cv",
+            "seller": "Pessoa Física",
+            "price": 84500,
+            "fipe": 87900,
+            "featured": false,
+            "imageUrl": "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1200&q=80",
+            "items": [
+                  "Acabamento esportivo RS",
+                  "Teto preto brilhante",
+                  "Rodas 16\" escurecidas",
+                  "MyLink 8\"",
+                  "6 Airbags",
+                  "Controle de estabilidade"
+            ],
+            "imageQuery": "Chevrolet Onix second generation",
+            "galleryQueries": {
+                  "principal": "Chevrolet Onix second generation front",
+                  "dianteira": "2023 Chevrolet Onix front",
+                  "lateral": "Chevrolet Onix second generation side",
+                  "perfil": "Chevrolet Onix second generation rear",
+                  "traseira": "2023 Chevrolet Onix rear",
+                  "interna1": "Chevrolet Onix interior",
+                  "interna2": "Chevrolet Onix dashboard",
+                  "motor": "Chevrolet Onix engine"
+            },
+            "gallery": [
+                  {
+                        "label": "Principal (3/4)",
+                        "url": "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Dianteira",
+                        "url": "https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Lateral",
+                        "url": "https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Perfil",
+                        "url": "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Traseira",
+                        "url": "https://images.unsplash.com/photo-1549924231-f129b911e442?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Painel)",
+                        "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Cabine)",
+                        "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Motor",
+                        "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
+                  }
+            ]
+      },
+      {
+            "id": "yaris-xls-2023",
+            "brand": "Toyota",
+            "model": "Yaris",
+            "version": "1.5 16V FLEX XLS MULTIDRIVE",
+            "segment": "Hatch",
+            "yearLabel": "2022/2023",
+            "year": 2023,
+            "km": 29300.7,
+            "city": "SOROCABA / SP",
+            "color": "Branco",
+            "doors": 4,
+            "transmission": "Automático CVT",
+            "fuel": "Flex",
+            "power": "110 cv",
+            "seller": "Loja Verificada",
+            "price": 94900,
+            "fipe": 98100,
+            "featured": false,
+            "imageUrl": "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1200&q=80",
+            "items": [
+                  "Teto solar elétrico",
+                  "7 Airbags",
+                  "Alerta de pré-colisão",
+                  "Alerta de saída de faixa",
+                  "Chave presencial",
+                  "Ar digital"
+            ],
+            "imageQuery": "Toyota Yaris XP150 hatchback",
+            "galleryQueries": {
+                  "principal": "Toyota Yaris XP150 hatchback front",
+                  "dianteira": "2023 Toyota Yaris front",
+                  "lateral": "Toyota Yaris XP150 hatchback side",
+                  "perfil": "Toyota Yaris XP150 hatchback rear",
+                  "traseira": "2023 Toyota Yaris rear",
+                  "interna1": "Toyota Yaris interior",
+                  "interna2": "Toyota Yaris dashboard",
+                  "motor": "Toyota Yaris engine"
+            },
+            "gallery": [
+                  {
+                        "label": "Principal (3/4)",
+                        "url": "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Dianteira",
+                        "url": "https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Lateral",
+                        "url": "https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Perfil",
+                        "url": "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Traseira",
+                        "url": "https://images.unsplash.com/photo-1549924231-f129b911e442?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Painel)",
+                        "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Cabine)",
+                        "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Motor",
+                        "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
+                  }
+            ]
+      },
+      {
+            "id": "mini-cooper-s-2021",
+            "brand": "MINI",
+            "model": "Cooper S",
+            "version": "2.0 16V TWINPOWER GASOLINA TOP STEPTRONIC",
+            "segment": "Hatch",
+            "yearLabel": "2020/2021",
+            "year": 2021,
+            "km": 36700,
+            "city": "RIO DE JANEIRO / RJ",
+            "color": "Vermelho",
+            "doors": 4,
+            "transmission": "Automatizado 7M",
+            "fuel": "Gasolina",
+            "power": "192 cv",
+            "seller": "Loja Verificada",
+            "price": 169900,
+            "fipe": 175600,
+            "featured": true,
+            "imageUrl": "https://images.unsplash.com/photo-1567808291548-fc3ee04dbcf0?auto=format&fit=crop&w=1200&q=80",
+            "items": [
+                  "Teto solar duplo",
+                  "Som Harman Kardon",
+                  "Head-Up Display",
+                  "Bancos esportivos John Cooper Works",
+                  "Faróis Union Jack LED",
+                  "Modos Green/Mid/Sport"
+            ],
+            "imageQuery": "Mini Hatch F56 Cooper S",
+            "galleryQueries": {
+                  "principal": "Mini Hatch F56 Cooper S front",
+                  "dianteira": "2021 MINI Cooper S front",
+                  "lateral": "Mini Hatch F56 Cooper S side",
+                  "perfil": "Mini Hatch F56 Cooper S rear",
+                  "traseira": "2021 MINI Cooper S rear",
+                  "interna1": "MINI Cooper S interior",
+                  "interna2": "MINI Cooper S dashboard",
+                  "motor": "MINI Cooper S engine"
+            },
+            "gallery": [
+                  {
+                        "label": "Principal (3/4)",
+                        "url": "https://images.unsplash.com/photo-1567808291548-fc3ee04dbcf0?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Dianteira",
+                        "url": "https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Lateral",
+                        "url": "https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Perfil",
+                        "url": "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Traseira",
+                        "url": "https://images.unsplash.com/photo-1549924231-f129b911e442?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Painel)",
+                        "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Cabine)",
+                        "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Motor",
+                        "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
+                  }
+            ]
+      },
+      {
+            "id": "argo-trekking-2023",
+            "brand": "Fiat",
+            "model": "Argo",
+            "version": "1.3 FIREFLY FLEX TREKKING CVT",
+            "segment": "Hatch",
+            "yearLabel": "2022/2023",
+            "year": 2023,
+            "km": 33800,
+            "city": "UBERLÂNDIA / MG",
+            "color": "Cinza",
+            "doors": 4,
+            "transmission": "Automático CVT",
+            "fuel": "Flex",
+            "power": "107 cv",
+            "seller": "Loja Verificada",
+            "price": 81900,
+            "fipe": 84700,
+            "featured": false,
+            "imageUrl": "https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?auto=format&fit=crop&w=1200&q=80",
+            "items": [
+                  "Suspensão elevada 210mm",
+                  "Pneus de uso misto",
+                  "Central Uconnect 7\"",
+                  "Câmera de ré",
+                  "Adesivos exclusivos Trekking",
+                  "Controle de tração TC+"
+            ],
+            "imageQuery": "Fiat Argo",
+            "galleryQueries": {
+                  "principal": "Fiat Argo front",
+                  "dianteira": "2023 Fiat Argo front",
+                  "lateral": "Fiat Argo side",
+                  "perfil": "Fiat Argo rear",
+                  "traseira": "2023 Fiat Argo rear",
+                  "interna1": "Fiat Argo interior",
+                  "interna2": "Fiat Argo dashboard",
+                  "motor": "Fiat Argo engine"
+            },
+            "gallery": [
+                  {
+                        "label": "Principal (3/4)",
+                        "url": "https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Dianteira",
+                        "url": "https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Lateral",
+                        "url": "https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Perfil",
+                        "url": "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Traseira",
+                        "url": "https://images.unsplash.com/photo-1549924231-f129b911e442?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Painel)",
+                        "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Cabine)",
+                        "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Motor",
+                        "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
+                  }
+            ]
+      },
+      {
+            "id": "a200-amg-2021",
+            "brand": "Mercedes-Benz",
+            "model": "A 200",
+            "version": "1.3 CGI GASOLINA ADVANCE 7G-DCT",
+            "segment": "Hatch",
+            "yearLabel": "2020/2021",
+            "year": 2021,
+            "km": 42150.3,
+            "city": "BALNEÁRIO CAMBORIÚ / SC",
+            "color": "Branco",
+            "doors": 4,
+            "transmission": "Automatizado 7M",
+            "fuel": "Gasolina",
+            "power": "163 cv",
+            "seller": "Concessionária",
+            "price": 184900,
+            "fipe": 191000,
+            "featured": false,
+            "imageUrl": "https://images.unsplash.com/photo-1549924231-f129b911e442?auto=format&fit=crop&w=1200&q=80",
+            "items": [
+                  "Sistema MBUX com comando de voz",
+                  "Tela dupla Widescreen",
+                  "Iluminação ambiente 64 cores",
+                  "Câmera de ré",
+                  "Assistente ativo de frenagem",
+                  "Bancos esportivos"
+            ],
+            "imageQuery": "Mercedes-Benz W177 A-Class",
+            "galleryQueries": {
+                  "principal": "Mercedes-Benz W177 A-Class front",
+                  "dianteira": "2021 Mercedes-Benz A 200 front",
+                  "lateral": "Mercedes-Benz W177 A-Class side",
+                  "perfil": "Mercedes-Benz W177 A-Class rear",
+                  "traseira": "2021 Mercedes-Benz A 200 rear",
+                  "interna1": "Mercedes-Benz A 200 interior",
+                  "interna2": "Mercedes-Benz A 200 dashboard",
+                  "motor": "Mercedes-Benz A 200 engine"
+            },
+            "gallery": [
+                  {
+                        "label": "Principal (3/4)",
+                        "url": "https://images.unsplash.com/photo-1549924231-f129b911e442?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Dianteira",
+                        "url": "https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Lateral",
+                        "url": "https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Perfil",
+                        "url": "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Traseira",
+                        "url": "https://images.unsplash.com/photo-1549924231-f129b911e442?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Painel)",
+                        "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Cabine)",
+                        "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Motor",
+                        "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
+                  }
+            ]
+      },
+      {
+            "id": "cruze-sport6-rs-2022",
+            "brand": "Chevrolet",
+            "model": "Cruze Sport6",
+            "version": "1.4 TURBO FLEX RS AUTOMÁTICO",
+            "segment": "Hatch",
+            "yearLabel": "2021/2022",
+            "year": 2022,
+            "km": 38900,
+            "city": "RIBEIRÃO PRETO / SP",
+            "color": "Vermelho",
+            "doors": 4,
+            "transmission": "Automático 6M",
+            "fuel": "Flex",
+            "power": "153 cv",
+            "seller": "Pessoa Física",
+            "price": 116900,
+            "fipe": 120500,
+            "featured": false,
+            "imageUrl": "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=1200&q=80",
+            "items": [
+                  "Teto solar elétrico",
+                  "Motor 1.4 Turbo 153 cv",
+                  "Wi-Fi nativo 4G",
+                  "MyLink 8\"",
+                  "Rodas 17\" exclusivas RS",
+                  "6 Airbags"
+            ],
+            "imageQuery": "Chevrolet Cruze hatchback second generation",
+            "galleryQueries": {
+                  "principal": "Chevrolet Cruze hatchback second generation front",
+                  "dianteira": "2022 Chevrolet Cruze Sport6 front",
+                  "lateral": "Chevrolet Cruze hatchback second generation side",
+                  "perfil": "Chevrolet Cruze hatchback second generation rear",
+                  "traseira": "2022 Chevrolet Cruze Sport6 rear",
+                  "interna1": "Chevrolet Cruze Sport6 interior",
+                  "interna2": "Chevrolet Cruze Sport6 dashboard",
+                  "motor": "Chevrolet Cruze Sport6 engine"
+            },
+            "gallery": [
+                  {
+                        "label": "Principal (3/4)",
+                        "url": "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Dianteira",
+                        "url": "https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Lateral",
+                        "url": "https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Perfil",
+                        "url": "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Traseira",
+                        "url": "https://images.unsplash.com/photo-1549924231-f129b911e442?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Painel)",
+                        "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Cabine)",
+                        "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Motor",
+                        "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
+                  }
+            ]
+      },
+      {
+            "id": "compass-longitude-2023",
+            "brand": "Jeep",
+            "model": "Compass",
+            "version": "1.3 T270 TURBO FLEX LONGITUDE AT6",
+            "segment": "SUV",
+            "yearLabel": "2022/2023",
+            "year": 2023,
+            "km": 29450,
+            "city": "CAMPINAS / SP",
+            "color": "Cinza",
+            "doors": 4,
+            "transmission": "Automático 6M",
+            "fuel": "Flex",
+            "power": "185 cv",
+            "seller": "Concessionária",
+            "price": 148900,
+            "fipe": 154200,
+            "featured": true,
+            "imageUrl": "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1200&q=80",
+            "items": [
+                  "Motor T270 185 cv",
+                  "Central 10.1\" sem fio",
+                  "Ar digital dual zone",
+                  "Bancos em couro",
+                  "Faróis Full LED",
+                  "6 Airbags"
+            ],
+            "imageQuery": "Jeep Compass MP",
+            "galleryQueries": {
+                  "principal": "Jeep Compass MP front",
+                  "dianteira": "2023 Jeep Compass front",
+                  "lateral": "Jeep Compass MP side",
+                  "perfil": "Jeep Compass MP rear",
+                  "traseira": "2023 Jeep Compass rear",
+                  "interna1": "Jeep Compass interior",
+                  "interna2": "Jeep Compass dashboard",
+                  "motor": "Jeep Compass engine"
+            },
+            "gallery": [
+                  {
+                        "label": "Principal (3/4)",
+                        "url": "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Dianteira",
+                        "url": "https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Lateral",
+                        "url": "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Perfil",
+                        "url": "https://images.unsplash.com/photo-1609521263047-f8f205293f24?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Traseira",
+                        "url": "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Painel)",
+                        "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Cabine)",
+                        "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Motor",
+                        "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
+                  }
+            ]
+      },
+      {
+            "id": "hrv-touring-2024",
+            "brand": "Honda",
+            "model": "HR-V",
+            "version": "1.5 DI VTEC TURBO FLEX TOURING CVT",
+            "segment": "SUV",
+            "yearLabel": "2023/2024",
+            "year": 2024,
+            "km": 12840.6,
+            "city": "SÃO PAULO / SP",
+            "color": "Branco",
+            "doors": 4,
+            "transmission": "Automático CVT",
+            "fuel": "Flex",
+            "power": "177 cv",
+            "seller": "Concessionária",
+            "price": 176900,
+            "fipe": 182500,
+            "featured": true,
+            "imageUrl": "https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?auto=format&fit=crop&w=1200&q=80",
+            "items": [
+                  "Motor 1.5 Turbo 177 cv",
+                  "Honda Sensing completo",
+                  "Porta-malas elétrico Hands-Free",
+                  "Carregador por indução",
+                  "Bancos em couro",
+                  "myHonda Connect"
+            ],
+            "imageQuery": "Honda HR-V third generation",
+            "galleryQueries": {
+                  "principal": "Honda HR-V third generation front",
+                  "dianteira": "2024 Honda HR-V front",
+                  "lateral": "Honda HR-V third generation side",
+                  "perfil": "Honda HR-V third generation rear",
+                  "traseira": "2024 Honda HR-V rear",
+                  "interna1": "Honda HR-V interior",
+                  "interna2": "Honda HR-V dashboard",
+                  "motor": "Honda HR-V engine"
+            },
+            "gallery": [
+                  {
+                        "label": "Principal (3/4)",
+                        "url": "https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Dianteira",
+                        "url": "https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Lateral",
+                        "url": "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Perfil",
+                        "url": "https://images.unsplash.com/photo-1609521263047-f8f205293f24?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Traseira",
+                        "url": "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Painel)",
+                        "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Cabine)",
+                        "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Motor",
+                        "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
+                  }
+            ]
+      },
+      {
+            "id": "tcross-highline-2023",
+            "brand": "Volkswagen",
+            "model": "T-Cross",
+            "version": "1.4 250 TSI TOTAL FLEX HIGHLINE AUTOMÁTICO",
+            "segment": "SUV",
+            "yearLabel": "2022/2023",
+            "year": 2023,
+            "km": 35200,
+            "city": "FLORIANÓPOLIS / SC",
+            "color": "Prata",
+            "doors": 4,
+            "transmission": "Automático 6M",
+            "fuel": "Flex",
+            "power": "150 cv",
+            "seller": "Loja Verificada",
+            "price": 134900,
+            "fipe": 138900,
+            "featured": false,
+            "imageUrl": "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=1200&q=80",
+            "items": [
+                  "Teto solar panorâmico Sky View",
+                  "Park Assist 3.0",
+                  "Active Info Display",
+                  "VW Play 10.1\"",
+                  "Frenagem autônoma",
+                  "6 Airbags"
+            ],
+            "imageQuery": "Volkswagen T-Cross",
+            "galleryQueries": {
+                  "principal": "Volkswagen T-Cross front",
+                  "dianteira": "2023 Volkswagen T-Cross front",
+                  "lateral": "Volkswagen T-Cross side",
+                  "perfil": "Volkswagen T-Cross rear",
+                  "traseira": "2023 Volkswagen T-Cross rear",
+                  "interna1": "Volkswagen T-Cross interior",
+                  "interna2": "Volkswagen T-Cross dashboard",
+                  "motor": "Volkswagen T-Cross engine"
+            },
+            "gallery": [
+                  {
+                        "label": "Principal (3/4)",
+                        "url": "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Dianteira",
+                        "url": "https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Lateral",
+                        "url": "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Perfil",
+                        "url": "https://images.unsplash.com/photo-1609521263047-f8f205293f24?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Traseira",
+                        "url": "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Painel)",
+                        "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Cabine)",
+                        "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Motor",
+                        "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
+                  }
+            ]
+      },
+      {
+            "id": "corolla-cross-xrx-hybrid-2023",
+            "brand": "Toyota",
+            "model": "Corolla Cross",
+            "version": "1.8 VVT-I HYBRID FLEX XRX CVT",
+            "segment": "SUV",
+            "yearLabel": "2022/2023",
+            "year": 2023,
+            "km": 26700,
+            "city": "CURITIBA / PR",
+            "color": "Preto",
+            "doors": 4,
+            "transmission": "Automático CVT",
+            "fuel": "Híbrido",
+            "power": "122 cv",
+            "seller": "Concessionária",
+            "price": 172900,
+            "fipe": 178400,
+            "featured": true,
+            "imageUrl": "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1200&q=80",
+            "items": [
+                  "Sistema Híbrido Flex",
+                  "Teto solar elétrico",
+                  "Toyota Safety Sense",
+                  "Banco do motorista elétrico",
+                  "Alerta de ponto cego",
+                  "7 Airbags"
+            ],
+            "imageQuery": "Toyota Corolla Cross",
+            "galleryQueries": {
+                  "principal": "Toyota Corolla Cross front",
+                  "dianteira": "2023 Toyota Corolla Cross front",
+                  "lateral": "Toyota Corolla Cross side",
+                  "perfil": "Toyota Corolla Cross rear",
+                  "traseira": "2023 Toyota Corolla Cross rear",
+                  "interna1": "Toyota Corolla Cross interior",
+                  "interna2": "Toyota Corolla Cross dashboard",
+                  "motor": "Toyota Corolla Cross engine"
+            },
+            "gallery": [
+                  {
+                        "label": "Principal (3/4)",
+                        "url": "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Dianteira",
+                        "url": "https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Lateral",
+                        "url": "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Perfil",
+                        "url": "https://images.unsplash.com/photo-1609521263047-f8f205293f24?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Traseira",
+                        "url": "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Painel)",
+                        "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Cabine)",
+                        "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Motor",
+                        "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
+                  }
+            ]
+      },
+      {
+            "id": "nivus-highline-2024",
+            "brand": "Volkswagen",
+            "model": "Nivus",
+            "version": "1.0 200 TSI TOTAL FLEX HIGHLINE AUTOMÁTICO",
+            "segment": "SUV",
+            "yearLabel": "2023/2024",
+            "year": 2024,
+            "km": 17320.4,
+            "city": "BLUMENAU / SC",
+            "color": "Azul",
+            "doors": 4,
+            "transmission": "Automático 6M",
+            "fuel": "Flex",
+            "power": "128 cv",
+            "seller": "Concessionária",
+            "price": 124900,
+            "fipe": 128700,
+            "featured": false,
+            "imageUrl": "https://images.unsplash.com/photo-1609521263047-f8f205293f24?auto=format&fit=crop&w=1200&q=80",
+            "items": [
+                  "ACC Controle adaptativo",
+                  "VW Play 10.1\"",
+                  "Painel 100% digital",
+                  "Frenagem autônoma AEB",
+                  "Bancos em couro",
+                  "6 Airbags"
+            ],
+            "imageQuery": "Volkswagen Nivus",
+            "galleryQueries": {
+                  "principal": "Volkswagen Nivus front",
+                  "dianteira": "2024 Volkswagen Nivus front",
+                  "lateral": "Volkswagen Nivus side",
+                  "perfil": "Volkswagen Nivus rear",
+                  "traseira": "2024 Volkswagen Nivus rear",
+                  "interna1": "Volkswagen Nivus interior",
+                  "interna2": "Volkswagen Nivus dashboard",
+                  "motor": "Volkswagen Nivus engine"
+            },
+            "gallery": [
+                  {
+                        "label": "Principal (3/4)",
+                        "url": "https://images.unsplash.com/photo-1609521263047-f8f205293f24?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Dianteira",
+                        "url": "https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Lateral",
+                        "url": "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Perfil",
+                        "url": "https://images.unsplash.com/photo-1609521263047-f8f205293f24?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Traseira",
+                        "url": "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Painel)",
+                        "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Cabine)",
+                        "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Motor",
+                        "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
+                  }
+            ]
+      },
+      {
+            "id": "creta-ultimate-2023",
+            "brand": "Hyundai",
+            "model": "Creta",
+            "version": "2.0 16V FLEX ULTIMATE AUTOMÁTICO",
+            "segment": "SUV",
+            "yearLabel": "2022/2023",
+            "year": 2023,
+            "km": 31900,
+            "city": "GOIÂNIA / GO",
+            "color": "Branco",
+            "doors": 4,
+            "transmission": "Automático 6M",
+            "fuel": "Flex",
+            "power": "167 cv",
+            "seller": "Loja Verificada",
+            "price": 142500,
+            "fipe": 146800,
+            "featured": false,
+            "imageUrl": "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=1200&q=80",
+            "items": [
+                  "Teto solar panorâmico",
+                  "Câmera 360 graus",
+                  "Monitoramento de ponto cego no painel",
+                  "Banco do motorista ventilado",
+                  "Freio eletrônico Auto Hold",
+                  "SmartSense"
+            ],
+            "imageQuery": "Hyundai Creta second generation",
+            "galleryQueries": {
+                  "principal": "Hyundai Creta second generation front",
+                  "dianteira": "2023 Hyundai Creta front",
+                  "lateral": "Hyundai Creta second generation side",
+                  "perfil": "Hyundai Creta second generation rear",
+                  "traseira": "2023 Hyundai Creta rear",
+                  "interna1": "Hyundai Creta interior",
+                  "interna2": "Hyundai Creta dashboard",
+                  "motor": "Hyundai Creta engine"
+            },
+            "gallery": [
+                  {
+                        "label": "Principal (3/4)",
+                        "url": "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Dianteira",
+                        "url": "https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Lateral",
+                        "url": "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Perfil",
+                        "url": "https://images.unsplash.com/photo-1609521263047-f8f205293f24?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Traseira",
+                        "url": "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Painel)",
+                        "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Cabine)",
+                        "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Motor",
+                        "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
+                  }
+            ]
+      },
+      {
+            "id": "tracker-premier-2023",
+            "brand": "Chevrolet",
+            "model": "Tracker",
+            "version": "1.2 TURBO FLEX PREMIER AUTOMÁTICO",
+            "segment": "SUV",
+            "yearLabel": "2022/2023",
+            "year": 2023,
+            "km": 37410,
+            "city": "BELO HORIZONTE / MG",
+            "color": "Cinza",
+            "doors": 4,
+            "transmission": "Automático 6M",
+            "fuel": "Flex",
+            "power": "133 cv",
+            "seller": "Pessoa Física",
+            "price": 119900,
+            "fipe": 123600,
+            "featured": false,
+            "imageUrl": "https://images.unsplash.com/photo-1580274455191-1c62238fa333?auto=format&fit=crop&w=1200&q=80",
+            "items": [
+                  "Teto solar panorâmico",
+                  "Easy Park",
+                  "Alerta de colisão frontal",
+                  "Carregador wireless",
+                  "Wi-Fi nativo",
+                  "6 Airbags"
+            ],
+            "imageQuery": "Chevrolet Tracker third generation",
+            "galleryQueries": {
+                  "principal": "Chevrolet Tracker third generation front",
+                  "dianteira": "2023 Chevrolet Tracker front",
+                  "lateral": "Chevrolet Tracker third generation side",
+                  "perfil": "Chevrolet Tracker third generation rear",
+                  "traseira": "2023 Chevrolet Tracker rear",
+                  "interna1": "Chevrolet Tracker interior",
+                  "interna2": "Chevrolet Tracker dashboard",
+                  "motor": "Chevrolet Tracker engine"
+            },
+            "gallery": [
+                  {
+                        "label": "Principal (3/4)",
+                        "url": "https://images.unsplash.com/photo-1580274455191-1c62238fa333?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Dianteira",
+                        "url": "https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Lateral",
+                        "url": "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Perfil",
+                        "url": "https://images.unsplash.com/photo-1609521263047-f8f205293f24?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Traseira",
+                        "url": "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Painel)",
+                        "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Cabine)",
+                        "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Motor",
+                        "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
+                  }
+            ]
+      },
+      {
+            "id": "sw4-diamond-2023",
+            "brand": "Toyota",
+            "model": "Hilux SW4",
+            "version": "2.8 D-4D TURBO DIESEL DIAMOND 7L 4X4 AUTOMÁTICO",
+            "segment": "SUV",
+            "yearLabel": "2022/2023",
+            "year": 2023,
+            "km": 39800,
+            "city": "CAMPO GRANDE / MS",
+            "color": "Branco",
+            "doors": 4,
+            "transmission": "Automático 6M",
+            "fuel": "Diesel",
+            "power": "204 cv",
+            "seller": "Concessionária",
+            "price": 349900,
+            "fipe": 358500,
+            "featured": true,
+            "imageUrl": "https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=1200&q=80",
+            "items": [
+                  "7 Lugares",
+                  "Tração 4x4 com reduzida",
+                  "Som JBL com subwoofer",
+                  "Bancos dianteiros ventilados",
+                  "Visão 360 graus",
+                  "Carregador por indução"
+            ],
+            "imageQuery": "Toyota Fortuner second generation",
+            "galleryQueries": {
+                  "principal": "Toyota Fortuner second generation front",
+                  "dianteira": "2023 Toyota Hilux SW4 front",
+                  "lateral": "Toyota Fortuner second generation side",
+                  "perfil": "Toyota Fortuner second generation rear",
+                  "traseira": "2023 Toyota Hilux SW4 rear",
+                  "interna1": "Toyota Hilux SW4 interior",
+                  "interna2": "Toyota Hilux SW4 dashboard",
+                  "motor": "Toyota Hilux SW4 engine"
+            },
+            "gallery": [
+                  {
+                        "label": "Principal (3/4)",
+                        "url": "https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Dianteira",
+                        "url": "https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Lateral",
+                        "url": "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Perfil",
+                        "url": "https://images.unsplash.com/photo-1609521263047-f8f205293f24?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Traseira",
+                        "url": "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Painel)",
+                        "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Cabine)",
+                        "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Motor",
+                        "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
+                  }
+            ]
+      },
+      {
+            "id": "xc60-recharge-2022",
+            "brand": "Volvo",
+            "model": "XC60",
+            "version": "2.0 T8 HYBRID INSCRIPTION EXPRESSION AWD GEARTRONIC",
+            "segment": "SUV",
+            "yearLabel": "2021/2022",
+            "year": 2022,
+            "km": 34100.9,
+            "city": "SÃO PAULO / SP",
+            "color": "Preto",
+            "doors": 4,
+            "transmission": "Automático 8M",
+            "fuel": "Híbrido",
+            "power": "407 cv",
+            "seller": "Concessionária",
+            "price": 289000,
+            "fipe": 298500,
+            "featured": true,
+            "imageUrl": "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=1200&q=80",
+            "items": [
+                  "Híbrido Plug-in 407 cv",
+                  "Pilot Assist condução semiautônoma",
+                  "Teto solar panorâmico",
+                  "Google Automotive integrado",
+                  "Tração integral AWD",
+                  "Alerta de tráfego cruzado"
+            ],
+            "imageQuery": "Volvo XC60 second generation",
+            "galleryQueries": {
+                  "principal": "Volvo XC60 second generation front",
+                  "dianteira": "2022 Volvo XC60 front",
+                  "lateral": "Volvo XC60 second generation side",
+                  "perfil": "Volvo XC60 second generation rear",
+                  "traseira": "2022 Volvo XC60 rear",
+                  "interna1": "Volvo XC60 interior",
+                  "interna2": "Volvo XC60 dashboard",
+                  "motor": "Volvo XC60 engine"
+            },
+            "gallery": [
+                  {
+                        "label": "Principal (3/4)",
+                        "url": "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Dianteira",
+                        "url": "https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Lateral",
+                        "url": "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Perfil",
+                        "url": "https://images.unsplash.com/photo-1609521263047-f8f205293f24?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Traseira",
+                        "url": "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Painel)",
+                        "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Cabine)",
+                        "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Motor",
+                        "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
+                  }
+            ]
+      },
+      {
+            "id": "fastback-abarth-2024",
+            "brand": "Fiat",
+            "model": "Fastback",
+            "version": "1.3 TURBO 270 FLEX ABARTH AT6",
+            "segment": "SUV",
+            "yearLabel": "2023/2024",
+            "year": 2024,
+            "km": 14600,
+            "city": "PORTO ALEGRE / RS",
+            "color": "Vermelho",
+            "doors": 4,
+            "transmission": "Automático 6M",
+            "fuel": "Flex",
+            "power": "185 cv",
+            "seller": "Concessionária",
+            "price": 144900,
+            "fipe": 149200,
+            "featured": false,
+            "imageUrl": "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1200&q=80",
+            "items": [
+                  "Modo Poison esportivo",
+                  "Escape duplo esportivo",
+                  "Central 10.1\" com telemetria",
+                  "Rodas 18\" exclusivas Abarth",
+                  "Frenagem autônoma",
+                  "Freio eletrônico Auto Hold"
+            ],
+            "imageQuery": "Fiat Fastback SUV",
+            "galleryQueries": {
+                  "principal": "Fiat Fastback SUV front",
+                  "dianteira": "2024 Fiat Fastback front",
+                  "lateral": "Fiat Fastback SUV side",
+                  "perfil": "Fiat Fastback SUV rear",
+                  "traseira": "2024 Fiat Fastback rear",
+                  "interna1": "Fiat Fastback interior",
+                  "interna2": "Fiat Fastback dashboard",
+                  "motor": "Fiat Fastback engine"
+            },
+            "gallery": [
+                  {
+                        "label": "Principal (3/4)",
+                        "url": "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Dianteira",
+                        "url": "https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Lateral",
+                        "url": "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Perfil",
+                        "url": "https://images.unsplash.com/photo-1609521263047-f8f205293f24?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Traseira",
+                        "url": "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Painel)",
+                        "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Cabine)",
+                        "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Motor",
+                        "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
+                  }
+            ]
+      },
+      {
+            "id": "hilux-srx-2023",
+            "brand": "Toyota",
+            "model": "Hilux",
+            "version": "2.8 D-4D TURBO DIESEL CD SRX 4X4 AUTOMÁTICO",
+            "segment": "Camionete",
+            "yearLabel": "2022/2023",
+            "year": 2023,
+            "km": 41200,
+            "city": "RIBEIRÃO PRETO / SP",
+            "color": "Prata",
+            "doors": 4,
+            "transmission": "Automático 6M",
+            "fuel": "Diesel",
+            "power": "204 cv",
+            "seller": "Concessionária",
+            "price": 268900,
+            "fipe": 276500,
+            "featured": true,
+            "imageUrl": "https://images.unsplash.com/photo-1559416523-140ddc3d238c?auto=format&fit=crop&w=1200&q=80",
+            "items": [
+                  "Tração 4x4 com bloqueio diferencial",
+                  "Som JBL",
+                  "Câmera 360 graus",
+                  "Toyota Safety Sense",
+                  "Bancos em couro perfurado",
+                  "Capota marítima e protetor de caçamba"
+            ],
+            "imageQuery": "Toyota Hilux eighth generation",
+            "galleryQueries": {
+                  "principal": "Toyota Hilux eighth generation front",
+                  "dianteira": "2023 Toyota Hilux front",
+                  "lateral": "Toyota Hilux eighth generation side",
+                  "perfil": "Toyota Hilux eighth generation rear",
+                  "traseira": "2023 Toyota Hilux rear",
+                  "interna1": "Toyota Hilux interior",
+                  "interna2": "Toyota Hilux dashboard",
+                  "motor": "Toyota Hilux engine"
+            },
+            "gallery": [
+                  {
+                        "label": "Principal (3/4)",
+                        "url": "https://images.unsplash.com/photo-1559416523-140ddc3d238c?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Dianteira",
+                        "url": "https://images.unsplash.com/photo-1605893477799-b99e3b8b93fe?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Lateral",
+                        "url": "https://images.unsplash.com/photo-1583267746897-2cf415887172?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Perfil",
+                        "url": "https://images.unsplash.com/photo-1566008885218-90abf9200ddb?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Traseira",
+                        "url": "https://images.unsplash.com/photo-1612544448445-b8232cff3b6c?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Painel)",
+                        "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Cabine)",
+                        "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Motor",
+                        "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
+                  }
+            ]
+      },
+      {
+            "id": "ranger-limited-v6-2024",
+            "brand": "Ford",
+            "model": "Ranger",
+            "version": "3.0 V6 TURBO DIESEL CD LIMITED 4WD AUTOMÁTICO",
+            "segment": "Camionete",
+            "yearLabel": "2023/2024",
+            "year": 2024,
+            "km": 18950.5,
+            "city": "CUIABÁ / MT",
+            "color": "Cinza",
+            "doors": 4,
+            "transmission": "Automático 10M",
+            "fuel": "Diesel",
+            "power": "250 cv",
+            "seller": "Concessionária",
+            "price": 294900,
+            "fipe": 304000,
+            "featured": true,
+            "imageUrl": "https://images.unsplash.com/photo-1605893477799-b99e3b8b93fe?auto=format&fit=crop&w=1200&q=80",
+            "items": [
+                  "Motor V6 250 cv e 61,2 kgfm",
+                  "Tela vertical SYNC 4 de 12\"",
+                  "Painel digital 12.4\"",
+                  "6 Modos de condução",
+                  "Câmera 360 graus",
+                  "ACC com Stop & Go"
+            ],
+            "imageQuery": "Ford Ranger P703",
+            "galleryQueries": {
+                  "principal": "Ford Ranger P703 front",
+                  "dianteira": "2024 Ford Ranger front",
+                  "lateral": "Ford Ranger P703 side",
+                  "perfil": "Ford Ranger P703 rear",
+                  "traseira": "2024 Ford Ranger rear",
+                  "interna1": "Ford Ranger interior",
+                  "interna2": "Ford Ranger dashboard",
+                  "motor": "Ford Ranger engine"
+            },
+            "gallery": [
+                  {
+                        "label": "Principal (3/4)",
+                        "url": "https://images.unsplash.com/photo-1605893477799-b99e3b8b93fe?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Dianteira",
+                        "url": "https://images.unsplash.com/photo-1605893477799-b99e3b8b93fe?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Lateral",
+                        "url": "https://images.unsplash.com/photo-1583267746897-2cf415887172?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Perfil",
+                        "url": "https://images.unsplash.com/photo-1566008885218-90abf9200ddb?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Traseira",
+                        "url": "https://images.unsplash.com/photo-1612544448445-b8232cff3b6c?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Painel)",
+                        "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Cabine)",
+                        "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Motor",
+                        "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
+                  }
+            ]
+      },
+      {
+            "id": "s10-high-country-2023",
+            "brand": "Chevrolet",
+            "model": "S10",
+            "version": "2.8 16V TURBO DIESEL HIGH COUNTRY CD 4X4 AUTOMÁTICO",
+            "segment": "Camionete",
+            "yearLabel": "2022/2023",
+            "year": 2023,
+            "km": 46300,
+            "city": "GOIÂNIA / GO",
+            "color": "Preto",
+            "doors": 4,
+            "transmission": "Automático 6M",
+            "fuel": "Diesel",
+            "power": "200 cv",
+            "seller": "Loja Verificada",
+            "price": 224900,
+            "fipe": 232400,
+            "featured": false,
+            "imageUrl": "https://images.unsplash.com/photo-1583267746897-2cf415887172?auto=format&fit=crop&w=1200&q=80",
+            "items": [
+                  "Santo Antônio integrado High Country",
+                  "Wi-Fi nativo 4G",
+                  "Frenagem automática de emergência",
+                  "Alerta de colisão e faixa",
+                  "Partida remota na chave",
+                  "Tração 4x4"
+            ],
+            "imageQuery": "Chevrolet S10 High Country",
+            "galleryQueries": {
+                  "principal": "Chevrolet S10 High Country front",
+                  "dianteira": "2023 Chevrolet S10 front",
+                  "lateral": "Chevrolet S10 High Country side",
+                  "perfil": "Chevrolet S10 High Country rear",
+                  "traseira": "2023 Chevrolet S10 rear",
+                  "interna1": "Chevrolet S10 interior",
+                  "interna2": "Chevrolet S10 dashboard",
+                  "motor": "Chevrolet S10 engine"
+            },
+            "gallery": [
+                  {
+                        "label": "Principal (3/4)",
+                        "url": "https://images.unsplash.com/photo-1583267746897-2cf415887172?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Dianteira",
+                        "url": "https://images.unsplash.com/photo-1605893477799-b99e3b8b93fe?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Lateral",
+                        "url": "https://images.unsplash.com/photo-1583267746897-2cf415887172?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Perfil",
+                        "url": "https://images.unsplash.com/photo-1566008885218-90abf9200ddb?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Traseira",
+                        "url": "https://images.unsplash.com/photo-1612544448445-b8232cff3b6c?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Painel)",
+                        "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Cabine)",
+                        "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Motor",
+                        "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
+                  }
+            ]
+      },
+      {
+            "id": "toro-ultra-2023",
+            "brand": "Fiat",
+            "model": "Toro",
+            "version": "2.0 16V TURBO DIESEL ULTRA 4WD AT9",
+            "segment": "Camionete",
+            "yearLabel": "2022/2023",
+            "year": 2023,
+            "km": 33750.2,
+            "city": "CHAPECÓ / SC",
+            "color": "Branco",
+            "doors": 4,
+            "transmission": "Automático 9M",
+            "fuel": "Diesel",
+            "power": "170 cv",
+            "seller": "Loja Verificada",
+            "price": 159900,
+            "fipe": 165200,
+            "featured": true,
+            "imageUrl": "https://images.unsplash.com/photo-1566008885218-90abf9200ddb?auto=format&fit=crop&w=1200&q=80",
+            "items": [
+                  "Capota rígida Dynamic Cover",
+                  "Tração 4x4 Low",
+                  "Central vertical 10.1\"",
+                  "Carregador wireless",
+                  "Faróis Full LED",
+                  "6 Airbags"
+            ],
+            "imageQuery": "Fiat Toro pickup",
+            "galleryQueries": {
+                  "principal": "Fiat Toro pickup front",
+                  "dianteira": "2023 Fiat Toro front",
+                  "lateral": "Fiat Toro pickup side",
+                  "perfil": "Fiat Toro pickup rear",
+                  "traseira": "2023 Fiat Toro rear",
+                  "interna1": "Fiat Toro interior",
+                  "interna2": "Fiat Toro dashboard",
+                  "motor": "Fiat Toro engine"
+            },
+            "gallery": [
+                  {
+                        "label": "Principal (3/4)",
+                        "url": "https://images.unsplash.com/photo-1566008885218-90abf9200ddb?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Dianteira",
+                        "url": "https://images.unsplash.com/photo-1605893477799-b99e3b8b93fe?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Lateral",
+                        "url": "https://images.unsplash.com/photo-1583267746897-2cf415887172?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Perfil",
+                        "url": "https://images.unsplash.com/photo-1566008885218-90abf9200ddb?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Traseira",
+                        "url": "https://images.unsplash.com/photo-1612544448445-b8232cff3b6c?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Painel)",
+                        "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Cabine)",
+                        "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Motor",
+                        "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
+                  }
+            ]
+      },
+      {
+            "id": "amarok-v6-extreme-2022",
+            "brand": "Volkswagen",
+            "model": "Amarok",
+            "version": "3.0 V6 TDI DIESEL CD EXTREME 4MOTION AUTOMÁTICO",
+            "segment": "Camionete",
+            "yearLabel": "2021/2022",
+            "year": 2022,
+            "km": 52400,
+            "city": "CASCAVEL / PR",
+            "color": "Azul",
+            "doors": 4,
+            "transmission": "Automático 8M",
+            "fuel": "Diesel",
+            "power": "258 cv",
+            "seller": "Pessoa Física",
+            "price": 234900,
+            "fipe": 242000,
+            "featured": true,
+            "imageUrl": "https://images.unsplash.com/photo-1612544448445-b8232cff3b6c?auto=format&fit=crop&w=1200&q=80",
+            "items": [
+                  "Motor V6 258 cv (272 cv Overboost)",
+                  "Tração integral permanente 4Motion",
+                  "Rodas 20\" Talca",
+                  "Santo Antônio esportivo na cor",
+                  "Bancos elétricos ergoComfort",
+                  "Freios a disco nas 4 rodas"
+            ],
+            "imageQuery": "Volkswagen Amarok V6",
+            "galleryQueries": {
+                  "principal": "Volkswagen Amarok V6 front",
+                  "dianteira": "2022 Volkswagen Amarok front",
+                  "lateral": "Volkswagen Amarok V6 side",
+                  "perfil": "Volkswagen Amarok V6 rear",
+                  "traseira": "2022 Volkswagen Amarok rear",
+                  "interna1": "Volkswagen Amarok interior",
+                  "interna2": "Volkswagen Amarok dashboard",
+                  "motor": "Volkswagen Amarok engine"
+            },
+            "gallery": [
+                  {
+                        "label": "Principal (3/4)",
+                        "url": "https://images.unsplash.com/photo-1612544448445-b8232cff3b6c?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Dianteira",
+                        "url": "https://images.unsplash.com/photo-1605893477799-b99e3b8b93fe?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Lateral",
+                        "url": "https://images.unsplash.com/photo-1583267746897-2cf415887172?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Perfil",
+                        "url": "https://images.unsplash.com/photo-1566008885218-90abf9200ddb?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Traseira",
+                        "url": "https://images.unsplash.com/photo-1612544448445-b8232cff3b6c?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Painel)",
+                        "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Cabine)",
+                        "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Motor",
+                        "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
+                  }
+            ]
+      },
+      {
+            "id": "frontier-pro4x-2023",
+            "brand": "Nissan",
+            "model": "Frontier",
+            "version": "2.3 16V BI-TURBO DIESEL CD PRO-4X 4X4 AUTOMÁTICO",
+            "segment": "Camionete",
+            "yearLabel": "2022/2023",
+            "year": 2023,
+            "km": 29800,
+            "city": "LONDRINA / PR",
+            "color": "Cinza",
+            "doors": 4,
+            "transmission": "Automático 7M",
+            "fuel": "Diesel",
+            "power": "190 cv",
+            "seller": "Concessionária",
+            "price": 239900,
+            "fipe": 247500,
+            "featured": false,
+            "imageUrl": "https://images.unsplash.com/photo-1590362891991-f776e747a588?auto=format&fit=crop&w=1200&q=80",
+            "items": [
+                  "Bloqueio eletrônico do diferencial",
+                  "Teto solar elétrico",
+                  "Visão 360 graus Off-Road",
+                  "Suspensão traseira Multilink",
+                  "Acabamento exclusivo PRO-4X",
+                  "6 Airbags"
+            ],
+            "imageQuery": "Nissan Navara D23 PRO-4X",
+            "galleryQueries": {
+                  "principal": "Nissan Navara D23 PRO-4X front",
+                  "dianteira": "2023 Nissan Frontier front",
+                  "lateral": "Nissan Navara D23 PRO-4X side",
+                  "perfil": "Nissan Navara D23 PRO-4X rear",
+                  "traseira": "2023 Nissan Frontier rear",
+                  "interna1": "Nissan Frontier interior",
+                  "interna2": "Nissan Frontier dashboard",
+                  "motor": "Nissan Frontier engine"
+            },
+            "gallery": [
+                  {
+                        "label": "Principal (3/4)",
+                        "url": "https://images.unsplash.com/photo-1590362891991-f776e747a588?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Dianteira",
+                        "url": "https://images.unsplash.com/photo-1605893477799-b99e3b8b93fe?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Lateral",
+                        "url": "https://images.unsplash.com/photo-1583267746897-2cf415887172?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Perfil",
+                        "url": "https://images.unsplash.com/photo-1566008885218-90abf9200ddb?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Traseira",
+                        "url": "https://images.unsplash.com/photo-1612544448445-b8232cff3b6c?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Painel)",
+                        "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Cabine)",
+                        "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Motor",
+                        "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
+                  }
+            ]
+      },
+      {
+            "id": "ram-rampage-rt-2024",
+            "brand": "RAM",
+            "model": "Rampage",
+            "version": "2.0 HURRICANE 4 TURBO GASOLINA R/T 4X4 AUTOMÁTICO",
+            "segment": "Camionete",
+            "yearLabel": "2023/2024",
+            "year": 2024,
+            "km": 11420.8,
+            "city": "SÃO PAULO / SP",
+            "color": "Vermelho",
+            "doors": 4,
+            "transmission": "Automático 9M",
+            "fuel": "Gasolina",
+            "power": "272 cv",
+            "seller": "Concessionária",
+            "price": 252900,
+            "fipe": 261000,
+            "featured": true,
+            "imageUrl": "https://images.unsplash.com/photo-1533106418989-88406c7cc8ca?auto=format&fit=crop&w=1200&q=80",
+            "items": [
+                  "Motor Hurricane 4 272 cv",
+                  "0 a 100 km/h em 6,9s",
+                  "Interior em suede e couro com costura vermelha",
+                  "Som Harman Kardon 10 alto-falantes",
+                  "Escape duplo esportivo",
+                  "Tração 4x4 Auto"
+            ],
+            "imageQuery": "Ram Rampage",
+            "galleryQueries": {
+                  "principal": "Ram Rampage front",
+                  "dianteira": "2024 RAM Rampage front",
+                  "lateral": "Ram Rampage side",
+                  "perfil": "Ram Rampage rear",
+                  "traseira": "2024 RAM Rampage rear",
+                  "interna1": "RAM Rampage interior",
+                  "interna2": "RAM Rampage dashboard",
+                  "motor": "RAM Rampage engine"
+            },
+            "gallery": [
+                  {
+                        "label": "Principal (3/4)",
+                        "url": "https://images.unsplash.com/photo-1533106418989-88406c7cc8ca?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Dianteira",
+                        "url": "https://images.unsplash.com/photo-1605893477799-b99e3b8b93fe?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Lateral",
+                        "url": "https://images.unsplash.com/photo-1583267746897-2cf415887172?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Perfil",
+                        "url": "https://images.unsplash.com/photo-1566008885218-90abf9200ddb?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Traseira",
+                        "url": "https://images.unsplash.com/photo-1612544448445-b8232cff3b6c?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Painel)",
+                        "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Cabine)",
+                        "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Motor",
+                        "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
+                  }
+            ]
+      },
+      {
+            "id": "l200-triton-hpe-s-2023",
+            "brand": "Mitsubishi",
+            "model": "L200 Triton Sport",
+            "version": "2.4 16V TURBO DIESEL CD HPE-S 4X4 AUTOMÁTICO",
+            "segment": "Camionete",
+            "yearLabel": "2022/2023",
+            "year": 2023,
+            "km": 44100,
+            "city": "PASSO FUNDO / RS",
+            "color": "Branco",
+            "doors": 4,
+            "transmission": "Automático 6M",
+            "fuel": "Diesel",
+            "power": "190 cv",
+            "seller": "Loja Verificada",
+            "price": 219900,
+            "fipe": 226800,
+            "featured": false,
+            "imageUrl": "https://images.unsplash.com/photo-1622185135505-2d795003994a?auto=format&fit=crop&w=1200&q=80",
+            "items": [
+                  "Sistema Super Select 4WD-II",
+                  "Off-Road Mode",
+                  "Frenagem autônoma FCM",
+                  "Monitoramento de ponto cego",
+                  "Ar digital dual zone",
+                  "7 Airbags"
+            ],
+            "imageQuery": "Mitsubishi Triton fifth generation",
+            "galleryQueries": {
+                  "principal": "Mitsubishi Triton fifth generation front",
+                  "dianteira": "2023 Mitsubishi L200 Triton Sport front",
+                  "lateral": "Mitsubishi Triton fifth generation side",
+                  "perfil": "Mitsubishi Triton fifth generation rear",
+                  "traseira": "2023 Mitsubishi L200 Triton Sport rear",
+                  "interna1": "Mitsubishi L200 Triton Sport interior",
+                  "interna2": "Mitsubishi L200 Triton Sport dashboard",
+                  "motor": "Mitsubishi L200 Triton Sport engine"
+            },
+            "gallery": [
+                  {
+                        "label": "Principal (3/4)",
+                        "url": "https://images.unsplash.com/photo-1622185135505-2d795003994a?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Dianteira",
+                        "url": "https://images.unsplash.com/photo-1605893477799-b99e3b8b93fe?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Lateral",
+                        "url": "https://images.unsplash.com/photo-1583267746897-2cf415887172?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Perfil",
+                        "url": "https://images.unsplash.com/photo-1566008885218-90abf9200ddb?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Traseira",
+                        "url": "https://images.unsplash.com/photo-1612544448445-b8232cff3b6c?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Painel)",
+                        "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Cabine)",
+                        "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Motor",
+                        "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
+                  }
+            ]
+      },
+      {
+            "id": "strada-ranch-2024",
+            "brand": "Fiat",
+            "model": "Strada",
+            "version": "1.0 TURBO 200 FLEX CD RANCH CVT",
+            "segment": "Camionete",
+            "yearLabel": "2023/2024",
+            "year": 2024,
+            "km": 16500,
+            "city": "RIO DO SUL / SC",
+            "color": "Prata",
+            "doors": 4,
+            "transmission": "Automático CVT",
+            "fuel": "Flex",
+            "power": "130 cv",
+            "seller": "Concessionária",
+            "price": 124900,
+            "fipe": 128900,
+            "featured": false,
+            "imageUrl": "https://images.unsplash.com/photo-1559416523-140ddc3d238c?auto=format&fit=crop&w=1200&q=80",
+            "items": [
+                  "Motor Turbo 200 130 cv",
+                  "Interior exclusivo marrom Ranch",
+                  "Carregador por indução",
+                  "Central Uconnect 7\" sem fio",
+                  "Estribos laterais e capota marítima",
+                  "Controle de tração E-Locker"
+            ],
+            "imageQuery": "Fiat Strada 281",
+            "galleryQueries": {
+                  "principal": "Fiat Strada 281 front",
+                  "dianteira": "2024 Fiat Strada front",
+                  "lateral": "Fiat Strada 281 side",
+                  "perfil": "Fiat Strada 281 rear",
+                  "traseira": "2024 Fiat Strada rear",
+                  "interna1": "Fiat Strada interior",
+                  "interna2": "Fiat Strada dashboard",
+                  "motor": "Fiat Strada engine"
+            },
+            "gallery": [
+                  {
+                        "label": "Principal (3/4)",
+                        "url": "https://images.unsplash.com/photo-1559416523-140ddc3d238c?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Dianteira",
+                        "url": "https://images.unsplash.com/photo-1605893477799-b99e3b8b93fe?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Lateral",
+                        "url": "https://images.unsplash.com/photo-1583267746897-2cf415887172?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Perfil",
+                        "url": "https://images.unsplash.com/photo-1566008885218-90abf9200ddb?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Traseira",
+                        "url": "https://images.unsplash.com/photo-1612544448445-b8232cff3b6c?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Painel)",
+                        "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Cabine)",
+                        "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Motor",
+                        "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
+                  }
+            ]
+      },
+      {
+            "id": "maverick-lariat-fx4-2023",
+            "brand": "Ford",
+            "model": "Maverick",
+            "version": "2.0 ECOBOOST GASOLINA LARIAT FX4 AWD AUTOMÁTICO",
+            "segment": "Camionete",
+            "yearLabel": "2022/2023",
+            "year": 2023,
+            "km": 23900.3,
+            "city": "CURITIBA / PR",
+            "color": "Azul",
+            "doors": 4,
+            "transmission": "Automático 8M",
+            "fuel": "Gasolina",
+            "power": "253 cv",
+            "seller": "Concessionária",
+            "price": 204900,
+            "fipe": 211500,
+            "featured": false,
+            "imageUrl": "https://images.unsplash.com/photo-1605893477799-b99e3b8b93fe?auto=format&fit=crop&w=1200&q=80",
+            "items": [
+                  "Motor 2.0 EcoBoost 253 cv",
+                  "Pacote Off-Road FX4",
+                  "Tração integral AWD",
+                  "5 Modos de condução",
+                  "Sistema Bang & Olufsen",
+                  "Divisórias inteligentes na caçamba"
+            ],
+            "imageQuery": "Ford Maverick pickup",
+            "galleryQueries": {
+                  "principal": "Ford Maverick pickup front",
+                  "dianteira": "2023 Ford Maverick front",
+                  "lateral": "Ford Maverick pickup side",
+                  "perfil": "Ford Maverick pickup rear",
+                  "traseira": "2023 Ford Maverick rear",
+                  "interna1": "Ford Maverick interior",
+                  "interna2": "Ford Maverick dashboard",
+                  "motor": "Ford Maverick engine"
+            },
+            "gallery": [
+                  {
+                        "label": "Principal (3/4)",
+                        "url": "https://images.unsplash.com/photo-1605893477799-b99e3b8b93fe?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Dianteira",
+                        "url": "https://images.unsplash.com/photo-1605893477799-b99e3b8b93fe?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Lateral",
+                        "url": "https://images.unsplash.com/photo-1583267746897-2cf415887172?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Perfil",
+                        "url": "https://images.unsplash.com/photo-1566008885218-90abf9200ddb?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Traseira",
+                        "url": "https://images.unsplash.com/photo-1612544448445-b8232cff3b6c?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Painel)",
+                        "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Interna (Cabine)",
+                        "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
+                  },
+                  {
+                        "label": "Motor",
+                        "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
+                  }
+            ]
       }
-    ];
+];
 
     let VEHICLES = [];
     let FULL_DB = { users: [], vehicles: [], proposals: [] };
@@ -2119,9 +5220,13 @@
                 <span class="segment-badge">${v.segment}</span>
                 <span class="fipe-badge">${fipePct >= 0 ? `-${fipePct}% FIPE` : `+${Math.abs(fipePct)}% FIPE`}</span>
               </div>
-              <div class="car-photo-box">
+              <div class="car-photo-box" style="cursor:pointer;" onclick="openVehicleModal('${v.id}')">
                 <img src="${v.imageUrl}" alt="${v.brand} ${v.model}" class="car-real-photo" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?auto=format&fit=crop&w=800&q=80'">
                 <div class="car-photo-overlay"></div>
+                <span class="card-photo-count" title="Ver galeria completa com interna, lateral, perfil e motor">
+                  <i data-lucide="camera" style="width:12px;height:12px;" aria-hidden="true"></i>
+                  <span>${Array.isArray(v.gallery) ? v.gallery.length : 8} FOTOS</span>
+                </span>
               </div>
             </div>
 
@@ -2188,9 +5293,17 @@
         titleEl.textContent = `Editar: ${v.brand} ${v.model}`;
         deleteBtn.style.display = "inline-flex";
 
+        const g = ensureVehicleGallery(v);
         document.getElementById("edit-id").value = v.id;
-        document.getElementById("edit-imageUrl").value = v.imageUrl || "";
-        updateEditImagePreview(v.imageUrl || "");
+        document.getElementById("edit-imageUrl").value = v.imageUrl || g[0].url || "";
+        updateEditImagePreview(v.imageUrl || g[0].url || "");
+        document.getElementById("edit-img-dianteira").value = (g[1] && g[1].url) || "";
+        document.getElementById("edit-img-lateral").value = (g[2] && g[2].url) || "";
+        document.getElementById("edit-img-perfil").value = (g[3] && g[3].url) || "";
+        document.getElementById("edit-img-traseira").value = (g[4] && g[4].url) || "";
+        document.getElementById("edit-img-interna1").value = (g[5] && g[5].url) || "";
+        document.getElementById("edit-img-interna2").value = (g[6] && g[6].url) || "";
+        document.getElementById("edit-img-motor").value = (g[7] && g[7].url) || "";
         document.getElementById("edit-brand").value = v.brand || "";
         document.getElementById("edit-model").value = v.model || "";
         document.getElementById("edit-version").value = v.version || "";
@@ -2263,6 +5376,18 @@
       const id = existingId || `${brand.toLowerCase().replace(/[^a-z0-9]/g, "")}-${model.toLowerCase().replace(/[^a-z0-9]/g, "")}-${Date.now().toString().slice(-4)}`;
 
       const previousObj = VEHICLES.find((v) => v.id === id) || {};
+      const prevG = ensureVehicleGallery(previousObj);
+      const updatedGallery = [
+        { label: "Principal (3/4)", url: imageUrl },
+        { label: "Dianteira", url: document.getElementById("edit-img-dianteira").value.trim() || prevG[1].url },
+        { label: "Lateral", url: document.getElementById("edit-img-lateral").value.trim() || prevG[2].url },
+        { label: "Perfil", url: document.getElementById("edit-img-perfil").value.trim() || prevG[3].url },
+        { label: "Traseira", url: document.getElementById("edit-img-traseira").value.trim() || prevG[4].url },
+        { label: "Interna (Painel)", url: document.getElementById("edit-img-interna1").value.trim() || prevG[5].url },
+        { label: "Interna (Cabine)", url: document.getElementById("edit-img-interna2").value.trim() || prevG[6].url },
+        { label: "Motor", url: document.getElementById("edit-img-motor").value.trim() || prevG[7].url }
+      ];
+
       const updatedVehicle = {
         ...previousObj,
         id,
@@ -2283,7 +5408,9 @@
         price,
         fipe,
         featured: previousObj.featured !== undefined ? previousObj.featured : true,
+        customPhotoEdited: true,
         imageUrl,
+        gallery: updatedGallery,
         items: items.length ? items : ["Ar-condicionado", "Direção elétrica", "Airbags frontais"]
       };
 
@@ -2506,21 +5633,45 @@
       if (appState.activeModalVehicleId) toggleCompare(appState.activeModalVehicleId);
     }
 
-    function openVehicleModal(vehicleId) {
+    function selectModalGalleryPhoto(index) {
+      const v = VEHICLES.find((item) => item.id === appState.activeModalVehicleId);
+      if (!v) return;
+      const gallery = ensureVehicleGallery(v);
+      const total = gallery.length;
+      const safeIdx = ((index % total) + total) % total;
+      appState.activeGalleryIndex = safeIdx;
+
+      const mainImg = document.getElementById("modal-gallery-main-img");
+      const angleLabel = document.getElementById("modal-gallery-angle-label");
+      const counterLabel = document.getElementById("modal-gallery-counter");
+      if (mainImg) mainImg.src = gallery[safeIdx].url;
+      if (angleLabel) angleLabel.textContent = gallery[safeIdx].label;
+      if (counterLabel) counterLabel.textContent = `Foto ${safeIdx + 1} de ${total}`;
+
+      document.querySelectorAll(".gallery-thumb-btn").forEach((btn, idx) => {
+        btn.classList.toggle("is-active", idx === safeIdx);
+      });
+    }
+
+    function openVehicleModal(vehicleId, initialPhotoIdx = 0) {
       const v = VEHICLES.find((item) => item.id === vehicleId);
       if (!v) return;
 
+      const gallery = ensureVehicleGallery(v);
       appState.activeModalVehicleId = vehicleId;
+      appState.activeGalleryIndex = initialPhotoIdx;
+
       const modal = document.getElementById("vehicle-modal");
       const body = document.getElementById("modal-body-content");
       const bread = document.getElementById("modal-breadcrumb");
       if (!modal || !body) return;
 
-      if (bread) bread.textContent = `Estoque / ${v.segment} / ${v.brand} ${v.model}`;
+      if (bread) bread.textContent = `Estoque / ${v.segment} / ${v.brand} ${v.model} (${v.yearLabel})`;
       updateModalHeaderButtons(vehicleId);
 
       const defaultDown = Math.round(v.price * 0.3);
       const existingProposal = appState.proposals[v.id];
+      const activePhoto = gallery[initialPhotoIdx] || gallery[0];
 
       body.innerHTML = `
         <div>
@@ -2529,9 +5680,28 @@
               <span class="segment-badge">${v.segment} · ${v.power}</span>
               <span class="fipe-badge">FIPE ${formatBRL(v.fipe)}</span>
             </div>
-            <div class="car-photo-box">
-              <img src="${v.imageUrl}" alt="${v.brand} ${v.model}" class="car-real-photo" onerror="this.src='https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?auto=format&fit=crop&w=800&q=80'">
-              <div class="car-photo-overlay"></div>
+
+            <div class="gallery-stage">
+              <img id="modal-gallery-main-img" src="${activePhoto.url}" alt="${v.brand} ${v.model} - ${activePhoto.label}" onerror="this.src='https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?auto=format&fit=crop&w=800&q=80'">
+              <button type="button" class="gallery-nav-btn prev" aria-label="Foto anterior" onclick="selectModalGalleryPhoto((appState.activeGalleryIndex || 0) - 1)">
+                <i data-lucide="chevron-left" aria-hidden="true"></i>
+              </button>
+              <button type="button" class="gallery-nav-btn next" aria-label="Próxima foto" onclick="selectModalGalleryPhoto((appState.activeGalleryIndex || 0) + 1)">
+                <i data-lucide="chevron-right" aria-hidden="true"></i>
+              </button>
+              <div class="gallery-caption-bar">
+                <span class="gallery-angle-badge" id="modal-gallery-angle-label">${activePhoto.label}</span>
+                <span id="modal-gallery-counter">Foto ${initialPhotoIdx + 1} de ${gallery.length}</span>
+              </div>
+            </div>
+
+            <div class="gallery-thumbs-grid" aria-label="Miniaturas das 8 fotos do veículo">
+              ${gallery.map((item, idx) => `
+                <button type="button" class="gallery-thumb-btn ${idx === initialPhotoIdx ? "is-active" : ""}" onclick="selectModalGalleryPhoto(${idx})" title="${item.label}">
+                  <img src="${item.url}" alt="${item.label}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?auto=format&fit=crop&w=400&q=80'">
+                  <span class="gallery-thumb-label">${item.label}</span>
+                </button>
+              `).join("")}
             </div>
           </div>
 
@@ -2789,11 +5959,124 @@
       }, 2800);
     }
 
+    // Resolve automaticamente 8 fotos reais e coerentes com ano/modelo (Principal, Dianteira, Lateral, Perfil, Traseira, Interna e Motor)
+    const WIKIMEDIA_CACHE_KEY = "veloxauto_model_gallery_cache_v2";
+
+    function ensureVehicleGallery(v) {
+      if (Array.isArray(v.gallery) && v.gallery.length >= 8) return v.gallery;
+      const base = v.imageUrl || "https://images.unsplash.com/photo-1606152421802-db97b9c7a11b?auto=format&fit=crop&w=1200&q=80";
+      v.gallery = [
+        { label: "Principal (3/4)", url: base },
+        { label: "Dianteira", url: "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=1200&q=80" },
+        { label: "Lateral", url: "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1200&q=80" },
+        { label: "Perfil", url: "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1200&q=80" },
+        { label: "Traseira", url: "https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=1200&q=80" },
+        { label: "Interna (Painel)", url: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80" },
+        { label: "Interna (Cabine)", url: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80" },
+        { label: "Motor", url: "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80" }
+      ];
+      return v.gallery;
+    }
+
+    async function searchWikimediaUrls(query, limit = 10, excludeTerms = []) {
+      const apiUrl = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=filetype:bitmap+${encodeURIComponent(query)}&gsrnamespace=6&gsrlimit=${limit}&prop=imageinfo&iiprop=url|size&iiurlwidth=1200&format=json&origin=*`;
+      const resp = await fetch(apiUrl);
+      if (!resp.ok) return [];
+      const data = await resp.json();
+      const pages = Object.values((data.query && data.query.pages) || {}).sort((a, b) => (a.index || 999) - (b.index || 999));
+      const urls = [];
+      for (const p of pages) {
+        const title = (p.title || "").toLowerCase();
+        if (excludeTerms.some((t) => title.includes(t))) continue;
+        const ii = (p.imageinfo && p.imageinfo[0]) || {};
+        const url = ii.thumburl || ii.url;
+        if (url && (ii.width || 0) >= 500 && (ii.width || 0) >= (ii.height || 0)) {
+          if (!urls.includes(url)) urls.push(url);
+        }
+      }
+      return urls;
+    }
+
+    async function resolveAccurateModelPhotos() {
+      let cache = {};
+      try {
+        cache = JSON.parse(sessionStorage.getItem(WIKIMEDIA_CACHE_KEY) || "{}");
+      } catch (_) {}
+
+      const exteriorBad = ["interior", "badge", "logo", "emblem", "wheel", "engine", "dashboard", "diagram", "seat", "cockpit"];
+      let changed = false;
+
+      const tasks = VEHICLES.map(async (v) => {
+        ensureVehicleGallery(v);
+        if (v.customPhotoEdited) return;
+
+        const cacheKey = `${v.id}_${v.year}_${v.brand}_${v.model}`;
+        if (cache[cacheKey] && Array.isArray(cache[cacheKey]) && cache[cacheKey].length >= 8) {
+          v.gallery = cache[cacheKey];
+          v.imageUrl = v.gallery[0].url;
+          changed = true;
+          return;
+        }
+
+        try {
+          const baseQ = v.imageQuery || `${v.year} ${v.brand} ${v.model}`;
+          const [extUrls, rearUrls, intUrls, engUrls] = await Promise.all([
+            searchWikimediaUrls(baseQ, 12, exteriorBad),
+            searchWikimediaUrls(`${baseQ} rear`, 6, exteriorBad),
+            searchWikimediaUrls(`${v.brand} ${v.model} interior`, 6, ["badge", "logo", "diagram"]),
+            searchWikimediaUrls(`${v.brand} ${v.model} engine`, 5, ["badge", "logo", "diagram"])
+          ]);
+
+          const used = new Set();
+          const pickUnique = (pool, fallbackUrl) => {
+            for (const u of pool) {
+              if (!used.has(u)) {
+                used.add(u);
+                return u;
+              }
+            }
+            return fallbackUrl;
+          };
+
+          const g = v.gallery;
+          const updatedGallery = [
+            { label: "Principal (3/4)", url: pickUnique(extUrls, g[0].url) },
+            { label: "Dianteira", url: pickUnique(extUrls, g[1].url) },
+            { label: "Lateral", url: pickUnique(extUrls, g[2].url) },
+            { label: "Perfil", url: pickUnique([...rearUrls, ...extUrls], g[3].url) },
+            { label: "Traseira", url: pickUnique([...rearUrls, ...extUrls], g[4].url) },
+            { label: "Interna (Painel)", url: pickUnique(intUrls, g[5].url) },
+            { label: "Interna (Cabine)", url: pickUnique(intUrls, g[6].url) },
+            { label: "Motor", url: pickUnique(engUrls, g[7].url) }
+          ];
+
+          v.gallery = updatedGallery;
+          v.imageUrl = updatedGallery[0].url;
+          cache[cacheKey] = updatedGallery;
+          changed = true;
+        } catch (_) {}
+      });
+
+      await Promise.allSettled(tasks);
+
+      try {
+        sessionStorage.setItem(WIKIMEDIA_CACHE_KEY, JSON.stringify(cache));
+      } catch (_) {}
+
+      if (changed) {
+        renderCatalog();
+        if (appState.activeModalVehicleId) {
+          openVehicleModal(appState.activeModalVehicleId, appState.activeGalleryIndex || 0);
+        }
+      }
+    }
+
     async function initMarketplace() {
       updateAuthHeaderStatus();
       await loadVehiclesDatabase();
       syncFilterInputsFromState();
       renderCatalog();
+      resolveAccurateModelPhotos();
 
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
