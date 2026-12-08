@@ -73,48 +73,22 @@
         "6 Airbags"
       ],
       "imageQuery": "Honda Civic 10th generation sedan",
-      "galleryQueries": {
-        "principal": "Honda Civic 10th generation sedan front",
-        "dianteira": "2020 Honda Civic front",
-        "lateral": "Honda Civic 10th generation sedan side",
-        "perfil": "Honda Civic 10th generation sedan rear",
-        "traseira": "2020 Honda Civic rear",
-        "interna1": "Honda Civic interior",
-        "interna2": "Honda Civic dashboard",
-        "motor": "Honda Civic engine"
-      },
       "gallery": [
         {
-          "label": "Principal (3/4)",
+          "label": "Frente (Principal)",
           "url": "https://images.unsplash.com/photo-1606152421802-db97b9c7a11b?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Dianteira",
-          "url": "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=1200&q=80"
         },
         {
           "label": "Lateral",
           "url": "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Perfil",
-          "url": "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
           "label": "Traseira",
           "url": "https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Interna (Painel)",
+          "label": "Interna",
           "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Interna (Cabine)",
-          "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Motor",
-          "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
@@ -147,23 +121,9 @@
         "Rodas liga leve 17\""
       ],
       "imageQuery": "Toyota Corolla E210 sedan",
-      "galleryQueries": {
-        "principal": "Toyota Corolla E210 sedan front",
-        "dianteira": "2023 Toyota Corolla front",
-        "lateral": "Toyota Corolla E210 sedan side",
-        "perfil": "Toyota Corolla E210 sedan rear",
-        "traseira": "2023 Toyota Corolla rear",
-        "interna1": "Toyota Corolla interior",
-        "interna2": "Toyota Corolla dashboard",
-        "motor": "Toyota Corolla engine"
-      },
       "gallery": [
         {
-          "label": "Principal (3/4)",
-          "url": "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Dianteira",
+          "label": "Frente (Principal)",
           "url": "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=1200&q=80"
         },
         {
@@ -171,24 +131,12 @@
           "url": "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Perfil",
-          "url": "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
           "label": "Traseira",
           "url": "https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Interna (Painel)",
+          "label": "Interna",
           "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Interna (Cabine)",
-          "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Motor",
-          "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
@@ -221,48 +169,22 @@
         "Assistente de estacionamento"
       ],
       "imageQuery": "BMW G20 3 Series M Sport",
-      "galleryQueries": {
-        "principal": "BMW G20 3 Series M Sport front",
-        "dianteira": "2022 BMW 320i front",
-        "lateral": "BMW G20 3 Series M Sport side",
-        "perfil": "BMW G20 3 Series M Sport rear",
-        "traseira": "2022 BMW 320i rear",
-        "interna1": "BMW 320i interior",
-        "interna2": "BMW 320i dashboard",
-        "motor": "BMW 320i engine"
-      },
       "gallery": [
         {
-          "label": "Principal (3/4)",
+          "label": "Frente (Principal)",
           "url": "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Dianteira",
-          "url": "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=1200&q=80"
         },
         {
           "label": "Lateral",
           "url": "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Perfil",
-          "url": "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
           "label": "Traseira",
           "url": "https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Interna (Painel)",
+          "label": "Interna",
           "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Interna (Cabine)",
-          "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Motor",
-          "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
@@ -295,48 +217,22 @@
         "Seletor de modos de condução"
       ],
       "imageQuery": "Volkswagen Jetta GLI Mk7",
-      "galleryQueries": {
-        "principal": "Volkswagen Jetta GLI Mk7 front",
-        "dianteira": "2023 Volkswagen Jetta front",
-        "lateral": "Volkswagen Jetta GLI Mk7 side",
-        "perfil": "Volkswagen Jetta GLI Mk7 rear",
-        "traseira": "2023 Volkswagen Jetta rear",
-        "interna1": "Volkswagen Jetta interior",
-        "interna2": "Volkswagen Jetta dashboard",
-        "motor": "Volkswagen Jetta engine"
-      },
       "gallery": [
         {
-          "label": "Principal (3/4)",
+          "label": "Frente (Principal)",
           "url": "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Dianteira",
-          "url": "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=1200&q=80"
         },
         {
           "label": "Lateral",
           "url": "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Perfil",
-          "url": "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
           "label": "Traseira",
           "url": "https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Interna (Painel)",
+          "label": "Interna",
           "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Interna (Cabine)",
-          "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Motor",
-          "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
@@ -369,48 +265,22 @@
         "Teto solar"
       ],
       "imageQuery": "Nissan Sentra B18",
-      "galleryQueries": {
-        "principal": "Nissan Sentra B18 front",
-        "dianteira": "2024 Nissan Sentra front",
-        "lateral": "Nissan Sentra B18 side",
-        "perfil": "Nissan Sentra B18 rear",
-        "traseira": "2024 Nissan Sentra rear",
-        "interna1": "Nissan Sentra interior",
-        "interna2": "Nissan Sentra dashboard",
-        "motor": "Nissan Sentra engine"
-      },
       "gallery": [
         {
-          "label": "Principal (3/4)",
+          "label": "Frente (Principal)",
           "url": "https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Dianteira",
-          "url": "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=1200&q=80"
         },
         {
           "label": "Lateral",
           "url": "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Perfil",
-          "url": "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
           "label": "Traseira",
           "url": "https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Interna (Painel)",
+          "label": "Interna",
           "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Interna (Cabine)",
-          "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Motor",
-          "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
@@ -443,48 +313,22 @@
         "6 Airbags"
       ],
       "imageQuery": "Chevrolet Onix Plus",
-      "galleryQueries": {
-        "principal": "Chevrolet Onix Plus front",
-        "dianteira": "2023 Chevrolet Onix Plus front",
-        "lateral": "Chevrolet Onix Plus side",
-        "perfil": "Chevrolet Onix Plus rear",
-        "traseira": "2023 Chevrolet Onix Plus rear",
-        "interna1": "Chevrolet Onix Plus interior",
-        "interna2": "Chevrolet Onix Plus dashboard",
-        "motor": "Chevrolet Onix Plus engine"
-      },
       "gallery": [
         {
-          "label": "Principal (3/4)",
+          "label": "Frente (Principal)",
           "url": "https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Dianteira",
-          "url": "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=1200&q=80"
         },
         {
           "label": "Lateral",
           "url": "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Perfil",
-          "url": "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
           "label": "Traseira",
           "url": "https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Interna (Painel)",
+          "label": "Interna",
           "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Interna (Cabine)",
-          "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Motor",
-          "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
@@ -517,48 +361,22 @@
         "Ar Climatronic Touch"
       ],
       "imageQuery": "Volkswagen Virtus",
-      "galleryQueries": {
-        "principal": "Volkswagen Virtus front",
-        "dianteira": "2024 Volkswagen Virtus front",
-        "lateral": "Volkswagen Virtus side",
-        "perfil": "Volkswagen Virtus rear",
-        "traseira": "2024 Volkswagen Virtus rear",
-        "interna1": "Volkswagen Virtus interior",
-        "interna2": "Volkswagen Virtus dashboard",
-        "motor": "Volkswagen Virtus engine"
-      },
       "gallery": [
         {
-          "label": "Principal (3/4)",
+          "label": "Frente (Principal)",
           "url": "https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Dianteira",
-          "url": "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=1200&q=80"
         },
         {
           "label": "Lateral",
           "url": "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Perfil",
-          "url": "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
           "label": "Traseira",
           "url": "https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Interna (Painel)",
+          "label": "Interna",
           "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Interna (Cabine)",
-          "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Motor",
-          "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
@@ -591,48 +409,22 @@
         "Rodas 18\""
       ],
       "imageQuery": "Audi A4 B9 facelift",
-      "galleryQueries": {
-        "principal": "Audi A4 B9 facelift front",
-        "dianteira": "2022 Audi A4 front",
-        "lateral": "Audi A4 B9 facelift side",
-        "perfil": "Audi A4 B9 facelift rear",
-        "traseira": "2022 Audi A4 rear",
-        "interna1": "Audi A4 interior",
-        "interna2": "Audi A4 dashboard",
-        "motor": "Audi A4 engine"
-      },
       "gallery": [
         {
-          "label": "Principal (3/4)",
+          "label": "Frente (Principal)",
           "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Dianteira",
-          "url": "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=1200&q=80"
         },
         {
           "label": "Lateral",
           "url": "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Perfil",
-          "url": "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
           "label": "Traseira",
           "url": "https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Interna (Painel)",
+          "label": "Interna",
           "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Interna (Cabine)",
-          "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Motor",
-          "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
@@ -665,48 +457,22 @@
         "Bancos em couro"
       ],
       "imageQuery": "Honda City 7th generation sedan",
-      "galleryQueries": {
-        "principal": "Honda City 7th generation sedan front",
-        "dianteira": "2023 Honda City front",
-        "lateral": "Honda City 7th generation sedan side",
-        "perfil": "Honda City 7th generation sedan rear",
-        "traseira": "2023 Honda City rear",
-        "interna1": "Honda City interior",
-        "interna2": "Honda City dashboard",
-        "motor": "Honda City engine"
-      },
       "gallery": [
         {
-          "label": "Principal (3/4)",
+          "label": "Frente (Principal)",
           "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Dianteira",
-          "url": "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=1200&q=80"
         },
         {
           "label": "Lateral",
           "url": "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Perfil",
-          "url": "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
           "label": "Traseira",
           "url": "https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Interna (Painel)",
+          "label": "Interna",
           "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Interna (Cabine)",
-          "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Motor",
-          "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
@@ -739,48 +505,22 @@
         "Multimídia 10.25\""
       ],
       "imageQuery": "Mercedes-Benz W205 C-Class",
-      "galleryQueries": {
-        "principal": "Mercedes-Benz W205 C-Class front",
-        "dianteira": "2020 Mercedes-Benz C 180 front",
-        "lateral": "Mercedes-Benz W205 C-Class side",
-        "perfil": "Mercedes-Benz W205 C-Class rear",
-        "traseira": "2020 Mercedes-Benz C 180 rear",
-        "interna1": "Mercedes-Benz C 180 interior",
-        "interna2": "Mercedes-Benz C 180 dashboard",
-        "motor": "Mercedes-Benz C 180 engine"
-      },
       "gallery": [
         {
-          "label": "Principal (3/4)",
+          "label": "Frente (Principal)",
           "url": "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Dianteira",
-          "url": "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=1200&q=80"
         },
         {
           "label": "Lateral",
           "url": "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Perfil",
-          "url": "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
           "label": "Traseira",
           "url": "https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Interna (Painel)",
+          "label": "Interna",
           "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Interna (Cabine)",
-          "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Motor",
-          "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
@@ -813,48 +553,22 @@
         "7 Airbags"
       ],
       "imageQuery": "Volkswagen Golf Mk7 GTI",
-      "galleryQueries": {
-        "principal": "Volkswagen Golf Mk7 GTI front",
-        "dianteira": "2019 Volkswagen Golf GTI front",
-        "lateral": "Volkswagen Golf Mk7 GTI side",
-        "perfil": "Volkswagen Golf Mk7 GTI rear",
-        "traseira": "2019 Volkswagen Golf GTI rear",
-        "interna1": "Volkswagen Golf GTI interior",
-        "interna2": "Volkswagen Golf GTI dashboard",
-        "motor": "Volkswagen Golf GTI engine"
-      },
       "gallery": [
         {
-          "label": "Principal (3/4)",
+          "label": "Frente (Principal)",
           "url": "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Dianteira",
-          "url": "https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1200&q=80"
         },
         {
           "label": "Lateral",
           "url": "https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Perfil",
-          "url": "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
           "label": "Traseira",
           "url": "https://images.unsplash.com/photo-1549924231-f129b911e442?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Interna (Painel)",
+          "label": "Interna",
           "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Interna (Cabine)",
-          "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Motor",
-          "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
@@ -887,23 +601,9 @@
         "Bloqueio eletrônico EDS"
       ],
       "imageQuery": "Volkswagen Polo Mk6 GTI",
-      "galleryQueries": {
-        "principal": "Volkswagen Polo Mk6 GTI front",
-        "dianteira": "2023 Volkswagen Polo GTS front",
-        "lateral": "Volkswagen Polo Mk6 GTI side",
-        "perfil": "Volkswagen Polo Mk6 GTI rear",
-        "traseira": "2023 Volkswagen Polo GTS rear",
-        "interna1": "Volkswagen Polo GTS interior",
-        "interna2": "Volkswagen Polo GTS dashboard",
-        "motor": "Volkswagen Polo GTS engine"
-      },
       "gallery": [
         {
-          "label": "Principal (3/4)",
-          "url": "https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Dianteira",
+          "label": "Frente (Principal)",
           "url": "https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1200&q=80"
         },
         {
@@ -911,24 +611,12 @@
           "url": "https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Perfil",
-          "url": "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
           "label": "Traseira",
           "url": "https://images.unsplash.com/photo-1549924231-f129b911e442?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Interna (Painel)",
+          "label": "Interna",
           "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Interna (Cabine)",
-          "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Motor",
-          "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
@@ -961,48 +649,22 @@
         "6 Airbags"
       ],
       "imageQuery": "Peugeot 208 II",
-      "galleryQueries": {
-        "principal": "Peugeot 208 II front",
-        "dianteira": "2023 Peugeot 208 front",
-        "lateral": "Peugeot 208 II side",
-        "perfil": "Peugeot 208 II rear",
-        "traseira": "2023 Peugeot 208 rear",
-        "interna1": "Peugeot 208 interior",
-        "interna2": "Peugeot 208 dashboard",
-        "motor": "Peugeot 208 engine"
-      },
       "gallery": [
         {
-          "label": "Principal (3/4)",
+          "label": "Frente (Principal)",
           "url": "https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Dianteira",
-          "url": "https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1200&q=80"
         },
         {
           "label": "Lateral",
           "url": "https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Perfil",
-          "url": "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
           "label": "Traseira",
           "url": "https://images.unsplash.com/photo-1549924231-f129b911e442?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Interna (Painel)",
+          "label": "Interna",
           "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Interna (Cabine)",
-          "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Motor",
-          "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
@@ -1035,48 +697,22 @@
         "6 Airbags"
       ],
       "imageQuery": "Hyundai HB20 facelift",
-      "galleryQueries": {
-        "principal": "Hyundai HB20 facelift front",
-        "dianteira": "2024 Hyundai HB20 front",
-        "lateral": "Hyundai HB20 facelift side",
-        "perfil": "Hyundai HB20 facelift rear",
-        "traseira": "2024 Hyundai HB20 rear",
-        "interna1": "Hyundai HB20 interior",
-        "interna2": "Hyundai HB20 dashboard",
-        "motor": "Hyundai HB20 engine"
-      },
       "gallery": [
         {
-          "label": "Principal (3/4)",
+          "label": "Frente (Principal)",
           "url": "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Dianteira",
-          "url": "https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1200&q=80"
         },
         {
           "label": "Lateral",
           "url": "https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Perfil",
-          "url": "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
           "label": "Traseira",
           "url": "https://images.unsplash.com/photo-1549924231-f129b911e442?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Interna (Painel)",
+          "label": "Interna",
           "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Interna (Cabine)",
-          "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Motor",
-          "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
@@ -1109,48 +745,22 @@
         "Controle de estabilidade"
       ],
       "imageQuery": "Chevrolet Onix second generation",
-      "galleryQueries": {
-        "principal": "Chevrolet Onix second generation front",
-        "dianteira": "2023 Chevrolet Onix front",
-        "lateral": "Chevrolet Onix second generation side",
-        "perfil": "Chevrolet Onix second generation rear",
-        "traseira": "2023 Chevrolet Onix rear",
-        "interna1": "Chevrolet Onix interior",
-        "interna2": "Chevrolet Onix dashboard",
-        "motor": "Chevrolet Onix engine"
-      },
       "gallery": [
         {
-          "label": "Principal (3/4)",
+          "label": "Frente (Principal)",
           "url": "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Dianteira",
-          "url": "https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1200&q=80"
         },
         {
           "label": "Lateral",
           "url": "https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Perfil",
-          "url": "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
           "label": "Traseira",
           "url": "https://images.unsplash.com/photo-1549924231-f129b911e442?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Interna (Painel)",
+          "label": "Interna",
           "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Interna (Cabine)",
-          "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Motor",
-          "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
@@ -1183,48 +793,22 @@
         "Ar digital"
       ],
       "imageQuery": "Toyota Yaris XP150 hatchback",
-      "galleryQueries": {
-        "principal": "Toyota Yaris XP150 hatchback front",
-        "dianteira": "2023 Toyota Yaris front",
-        "lateral": "Toyota Yaris XP150 hatchback side",
-        "perfil": "Toyota Yaris XP150 hatchback rear",
-        "traseira": "2023 Toyota Yaris rear",
-        "interna1": "Toyota Yaris interior",
-        "interna2": "Toyota Yaris dashboard",
-        "motor": "Toyota Yaris engine"
-      },
       "gallery": [
         {
-          "label": "Principal (3/4)",
+          "label": "Frente (Principal)",
           "url": "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Dianteira",
-          "url": "https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1200&q=80"
         },
         {
           "label": "Lateral",
           "url": "https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Perfil",
-          "url": "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
           "label": "Traseira",
           "url": "https://images.unsplash.com/photo-1549924231-f129b911e442?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Interna (Painel)",
+          "label": "Interna",
           "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Interna (Cabine)",
-          "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Motor",
-          "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
@@ -1257,48 +841,22 @@
         "Modos Green/Mid/Sport"
       ],
       "imageQuery": "Mini Hatch F56 Cooper S",
-      "galleryQueries": {
-        "principal": "Mini Hatch F56 Cooper S front",
-        "dianteira": "2021 MINI Cooper S front",
-        "lateral": "Mini Hatch F56 Cooper S side",
-        "perfil": "Mini Hatch F56 Cooper S rear",
-        "traseira": "2021 MINI Cooper S rear",
-        "interna1": "MINI Cooper S interior",
-        "interna2": "MINI Cooper S dashboard",
-        "motor": "MINI Cooper S engine"
-      },
       "gallery": [
         {
-          "label": "Principal (3/4)",
+          "label": "Frente (Principal)",
           "url": "https://images.unsplash.com/photo-1567808291548-fc3ee04dbcf0?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Dianteira",
-          "url": "https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1200&q=80"
         },
         {
           "label": "Lateral",
           "url": "https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Perfil",
-          "url": "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
           "label": "Traseira",
           "url": "https://images.unsplash.com/photo-1549924231-f129b911e442?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Interna (Painel)",
+          "label": "Interna",
           "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Interna (Cabine)",
-          "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Motor",
-          "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
@@ -1331,48 +889,22 @@
         "Controle de tração TC+"
       ],
       "imageQuery": "Fiat Argo",
-      "galleryQueries": {
-        "principal": "Fiat Argo front",
-        "dianteira": "2023 Fiat Argo front",
-        "lateral": "Fiat Argo side",
-        "perfil": "Fiat Argo rear",
-        "traseira": "2023 Fiat Argo rear",
-        "interna1": "Fiat Argo interior",
-        "interna2": "Fiat Argo dashboard",
-        "motor": "Fiat Argo engine"
-      },
       "gallery": [
         {
-          "label": "Principal (3/4)",
+          "label": "Frente (Principal)",
           "url": "https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Dianteira",
-          "url": "https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1200&q=80"
         },
         {
           "label": "Lateral",
           "url": "https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Perfil",
-          "url": "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
           "label": "Traseira",
           "url": "https://images.unsplash.com/photo-1549924231-f129b911e442?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Interna (Painel)",
+          "label": "Interna",
           "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Interna (Cabine)",
-          "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Motor",
-          "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
@@ -1405,48 +937,22 @@
         "Bancos esportivos"
       ],
       "imageQuery": "Mercedes-Benz W177 A-Class",
-      "galleryQueries": {
-        "principal": "Mercedes-Benz W177 A-Class front",
-        "dianteira": "2021 Mercedes-Benz A 200 front",
-        "lateral": "Mercedes-Benz W177 A-Class side",
-        "perfil": "Mercedes-Benz W177 A-Class rear",
-        "traseira": "2021 Mercedes-Benz A 200 rear",
-        "interna1": "Mercedes-Benz A 200 interior",
-        "interna2": "Mercedes-Benz A 200 dashboard",
-        "motor": "Mercedes-Benz A 200 engine"
-      },
       "gallery": [
         {
-          "label": "Principal (3/4)",
+          "label": "Frente (Principal)",
           "url": "https://images.unsplash.com/photo-1549924231-f129b911e442?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Dianteira",
-          "url": "https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1200&q=80"
         },
         {
           "label": "Lateral",
           "url": "https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Perfil",
-          "url": "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
           "label": "Traseira",
           "url": "https://images.unsplash.com/photo-1549924231-f129b911e442?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Interna (Painel)",
+          "label": "Interna",
           "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Interna (Cabine)",
-          "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Motor",
-          "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
@@ -1479,48 +985,22 @@
         "6 Airbags"
       ],
       "imageQuery": "Chevrolet Cruze hatchback second generation",
-      "galleryQueries": {
-        "principal": "Chevrolet Cruze hatchback second generation front",
-        "dianteira": "2022 Chevrolet Cruze Sport6 front",
-        "lateral": "Chevrolet Cruze hatchback second generation side",
-        "perfil": "Chevrolet Cruze hatchback second generation rear",
-        "traseira": "2022 Chevrolet Cruze Sport6 rear",
-        "interna1": "Chevrolet Cruze Sport6 interior",
-        "interna2": "Chevrolet Cruze Sport6 dashboard",
-        "motor": "Chevrolet Cruze Sport6 engine"
-      },
       "gallery": [
         {
-          "label": "Principal (3/4)",
+          "label": "Frente (Principal)",
           "url": "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Dianteira",
-          "url": "https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1200&q=80"
         },
         {
           "label": "Lateral",
           "url": "https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Perfil",
-          "url": "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
           "label": "Traseira",
           "url": "https://images.unsplash.com/photo-1549924231-f129b911e442?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Interna (Painel)",
+          "label": "Interna",
           "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Interna (Cabine)",
-          "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Motor",
-          "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
@@ -1553,48 +1033,22 @@
         "6 Airbags"
       ],
       "imageQuery": "Jeep Compass MP",
-      "galleryQueries": {
-        "principal": "Jeep Compass MP front",
-        "dianteira": "2023 Jeep Compass front",
-        "lateral": "Jeep Compass MP side",
-        "perfil": "Jeep Compass MP rear",
-        "traseira": "2023 Jeep Compass rear",
-        "interna1": "Jeep Compass interior",
-        "interna2": "Jeep Compass dashboard",
-        "motor": "Jeep Compass engine"
-      },
       "gallery": [
         {
-          "label": "Principal (3/4)",
+          "label": "Frente (Principal)",
           "url": "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Dianteira",
-          "url": "https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?auto=format&fit=crop&w=1200&q=80"
         },
         {
           "label": "Lateral",
           "url": "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Perfil",
-          "url": "https://images.unsplash.com/photo-1609521263047-f8f205293f24?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
           "label": "Traseira",
           "url": "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Interna (Painel)",
+          "label": "Interna",
           "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Interna (Cabine)",
-          "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Motor",
-          "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
@@ -1627,23 +1081,9 @@
         "myHonda Connect"
       ],
       "imageQuery": "Honda HR-V third generation",
-      "galleryQueries": {
-        "principal": "Honda HR-V third generation front",
-        "dianteira": "2024 Honda HR-V front",
-        "lateral": "Honda HR-V third generation side",
-        "perfil": "Honda HR-V third generation rear",
-        "traseira": "2024 Honda HR-V rear",
-        "interna1": "Honda HR-V interior",
-        "interna2": "Honda HR-V dashboard",
-        "motor": "Honda HR-V engine"
-      },
       "gallery": [
         {
-          "label": "Principal (3/4)",
-          "url": "https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Dianteira",
+          "label": "Frente (Principal)",
           "url": "https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?auto=format&fit=crop&w=1200&q=80"
         },
         {
@@ -1651,24 +1091,12 @@
           "url": "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Perfil",
-          "url": "https://images.unsplash.com/photo-1609521263047-f8f205293f24?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
           "label": "Traseira",
           "url": "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Interna (Painel)",
+          "label": "Interna",
           "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Interna (Cabine)",
-          "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Motor",
-          "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
@@ -1701,48 +1129,22 @@
         "6 Airbags"
       ],
       "imageQuery": "Volkswagen T-Cross",
-      "galleryQueries": {
-        "principal": "Volkswagen T-Cross front",
-        "dianteira": "2023 Volkswagen T-Cross front",
-        "lateral": "Volkswagen T-Cross side",
-        "perfil": "Volkswagen T-Cross rear",
-        "traseira": "2023 Volkswagen T-Cross rear",
-        "interna1": "Volkswagen T-Cross interior",
-        "interna2": "Volkswagen T-Cross dashboard",
-        "motor": "Volkswagen T-Cross engine"
-      },
       "gallery": [
         {
-          "label": "Principal (3/4)",
+          "label": "Frente (Principal)",
           "url": "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Dianteira",
-          "url": "https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?auto=format&fit=crop&w=1200&q=80"
         },
         {
           "label": "Lateral",
           "url": "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Perfil",
-          "url": "https://images.unsplash.com/photo-1609521263047-f8f205293f24?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
           "label": "Traseira",
           "url": "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Interna (Painel)",
+          "label": "Interna",
           "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Interna (Cabine)",
-          "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Motor",
-          "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
@@ -1775,48 +1177,22 @@
         "7 Airbags"
       ],
       "imageQuery": "Toyota Corolla Cross",
-      "galleryQueries": {
-        "principal": "Toyota Corolla Cross front",
-        "dianteira": "2023 Toyota Corolla Cross front",
-        "lateral": "Toyota Corolla Cross side",
-        "perfil": "Toyota Corolla Cross rear",
-        "traseira": "2023 Toyota Corolla Cross rear",
-        "interna1": "Toyota Corolla Cross interior",
-        "interna2": "Toyota Corolla Cross dashboard",
-        "motor": "Toyota Corolla Cross engine"
-      },
       "gallery": [
         {
-          "label": "Principal (3/4)",
+          "label": "Frente (Principal)",
           "url": "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Dianteira",
-          "url": "https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?auto=format&fit=crop&w=1200&q=80"
         },
         {
           "label": "Lateral",
           "url": "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Perfil",
-          "url": "https://images.unsplash.com/photo-1609521263047-f8f205293f24?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
           "label": "Traseira",
           "url": "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Interna (Painel)",
+          "label": "Interna",
           "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Interna (Cabine)",
-          "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Motor",
-          "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
@@ -1849,48 +1225,22 @@
         "6 Airbags"
       ],
       "imageQuery": "Volkswagen Nivus",
-      "galleryQueries": {
-        "principal": "Volkswagen Nivus front",
-        "dianteira": "2024 Volkswagen Nivus front",
-        "lateral": "Volkswagen Nivus side",
-        "perfil": "Volkswagen Nivus rear",
-        "traseira": "2024 Volkswagen Nivus rear",
-        "interna1": "Volkswagen Nivus interior",
-        "interna2": "Volkswagen Nivus dashboard",
-        "motor": "Volkswagen Nivus engine"
-      },
       "gallery": [
         {
-          "label": "Principal (3/4)",
+          "label": "Frente (Principal)",
           "url": "https://images.unsplash.com/photo-1609521263047-f8f205293f24?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Dianteira",
-          "url": "https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?auto=format&fit=crop&w=1200&q=80"
         },
         {
           "label": "Lateral",
           "url": "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Perfil",
-          "url": "https://images.unsplash.com/photo-1609521263047-f8f205293f24?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
           "label": "Traseira",
           "url": "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Interna (Painel)",
+          "label": "Interna",
           "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Interna (Cabine)",
-          "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Motor",
-          "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
@@ -1923,48 +1273,22 @@
         "SmartSense"
       ],
       "imageQuery": "Hyundai Creta second generation",
-      "galleryQueries": {
-        "principal": "Hyundai Creta second generation front",
-        "dianteira": "2023 Hyundai Creta front",
-        "lateral": "Hyundai Creta second generation side",
-        "perfil": "Hyundai Creta second generation rear",
-        "traseira": "2023 Hyundai Creta rear",
-        "interna1": "Hyundai Creta interior",
-        "interna2": "Hyundai Creta dashboard",
-        "motor": "Hyundai Creta engine"
-      },
       "gallery": [
         {
-          "label": "Principal (3/4)",
+          "label": "Frente (Principal)",
           "url": "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Dianteira",
-          "url": "https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?auto=format&fit=crop&w=1200&q=80"
         },
         {
           "label": "Lateral",
           "url": "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Perfil",
-          "url": "https://images.unsplash.com/photo-1609521263047-f8f205293f24?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
           "label": "Traseira",
           "url": "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Interna (Painel)",
+          "label": "Interna",
           "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Interna (Cabine)",
-          "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Motor",
-          "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
@@ -1997,48 +1321,22 @@
         "6 Airbags"
       ],
       "imageQuery": "Chevrolet Tracker third generation",
-      "galleryQueries": {
-        "principal": "Chevrolet Tracker third generation front",
-        "dianteira": "2023 Chevrolet Tracker front",
-        "lateral": "Chevrolet Tracker third generation side",
-        "perfil": "Chevrolet Tracker third generation rear",
-        "traseira": "2023 Chevrolet Tracker rear",
-        "interna1": "Chevrolet Tracker interior",
-        "interna2": "Chevrolet Tracker dashboard",
-        "motor": "Chevrolet Tracker engine"
-      },
       "gallery": [
         {
-          "label": "Principal (3/4)",
+          "label": "Frente (Principal)",
           "url": "https://images.unsplash.com/photo-1580274455191-1c62238fa333?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Dianteira",
-          "url": "https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?auto=format&fit=crop&w=1200&q=80"
         },
         {
           "label": "Lateral",
           "url": "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Perfil",
-          "url": "https://images.unsplash.com/photo-1609521263047-f8f205293f24?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
           "label": "Traseira",
           "url": "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Interna (Painel)",
+          "label": "Interna",
           "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Interna (Cabine)",
-          "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Motor",
-          "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
@@ -2071,48 +1369,22 @@
         "Carregador por indução"
       ],
       "imageQuery": "Toyota Fortuner second generation",
-      "galleryQueries": {
-        "principal": "Toyota Fortuner second generation front",
-        "dianteira": "2023 Toyota Hilux SW4 front",
-        "lateral": "Toyota Fortuner second generation side",
-        "perfil": "Toyota Fortuner second generation rear",
-        "traseira": "2023 Toyota Hilux SW4 rear",
-        "interna1": "Toyota Hilux SW4 interior",
-        "interna2": "Toyota Hilux SW4 dashboard",
-        "motor": "Toyota Hilux SW4 engine"
-      },
       "gallery": [
         {
-          "label": "Principal (3/4)",
+          "label": "Frente (Principal)",
           "url": "https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Dianteira",
-          "url": "https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?auto=format&fit=crop&w=1200&q=80"
         },
         {
           "label": "Lateral",
           "url": "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Perfil",
-          "url": "https://images.unsplash.com/photo-1609521263047-f8f205293f24?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
           "label": "Traseira",
           "url": "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Interna (Painel)",
+          "label": "Interna",
           "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Interna (Cabine)",
-          "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Motor",
-          "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
@@ -2145,48 +1417,22 @@
         "Alerta de tráfego cruzado"
       ],
       "imageQuery": "Volvo XC60 second generation",
-      "galleryQueries": {
-        "principal": "Volvo XC60 second generation front",
-        "dianteira": "2022 Volvo XC60 front",
-        "lateral": "Volvo XC60 second generation side",
-        "perfil": "Volvo XC60 second generation rear",
-        "traseira": "2022 Volvo XC60 rear",
-        "interna1": "Volvo XC60 interior",
-        "interna2": "Volvo XC60 dashboard",
-        "motor": "Volvo XC60 engine"
-      },
       "gallery": [
         {
-          "label": "Principal (3/4)",
+          "label": "Frente (Principal)",
           "url": "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Dianteira",
-          "url": "https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?auto=format&fit=crop&w=1200&q=80"
         },
         {
           "label": "Lateral",
           "url": "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Perfil",
-          "url": "https://images.unsplash.com/photo-1609521263047-f8f205293f24?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
           "label": "Traseira",
           "url": "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Interna (Painel)",
+          "label": "Interna",
           "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Interna (Cabine)",
-          "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Motor",
-          "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
@@ -2219,48 +1465,22 @@
         "Freio eletrônico Auto Hold"
       ],
       "imageQuery": "Fiat Fastback SUV",
-      "galleryQueries": {
-        "principal": "Fiat Fastback SUV front",
-        "dianteira": "2024 Fiat Fastback front",
-        "lateral": "Fiat Fastback SUV side",
-        "perfil": "Fiat Fastback SUV rear",
-        "traseira": "2024 Fiat Fastback rear",
-        "interna1": "Fiat Fastback interior",
-        "interna2": "Fiat Fastback dashboard",
-        "motor": "Fiat Fastback engine"
-      },
       "gallery": [
         {
-          "label": "Principal (3/4)",
+          "label": "Frente (Principal)",
           "url": "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Dianteira",
-          "url": "https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?auto=format&fit=crop&w=1200&q=80"
         },
         {
           "label": "Lateral",
           "url": "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Perfil",
-          "url": "https://images.unsplash.com/photo-1609521263047-f8f205293f24?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
           "label": "Traseira",
           "url": "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Interna (Painel)",
+          "label": "Interna",
           "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Interna (Cabine)",
-          "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Motor",
-          "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
@@ -2293,48 +1513,22 @@
         "Capota marítima e protetor de caçamba"
       ],
       "imageQuery": "Toyota Hilux eighth generation",
-      "galleryQueries": {
-        "principal": "Toyota Hilux eighth generation front",
-        "dianteira": "2023 Toyota Hilux front",
-        "lateral": "Toyota Hilux eighth generation side",
-        "perfil": "Toyota Hilux eighth generation rear",
-        "traseira": "2023 Toyota Hilux rear",
-        "interna1": "Toyota Hilux interior",
-        "interna2": "Toyota Hilux dashboard",
-        "motor": "Toyota Hilux engine"
-      },
       "gallery": [
         {
-          "label": "Principal (3/4)",
+          "label": "Frente (Principal)",
           "url": "https://images.unsplash.com/photo-1559416523-140ddc3d238c?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Dianteira",
-          "url": "https://images.unsplash.com/photo-1605893477799-b99e3b8b93fe?auto=format&fit=crop&w=1200&q=80"
         },
         {
           "label": "Lateral",
           "url": "https://images.unsplash.com/photo-1583267746897-2cf415887172?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Perfil",
-          "url": "https://images.unsplash.com/photo-1566008885218-90abf9200ddb?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
           "label": "Traseira",
           "url": "https://images.unsplash.com/photo-1612544448445-b8232cff3b6c?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Interna (Painel)",
+          "label": "Interna",
           "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Interna (Cabine)",
-          "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Motor",
-          "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
@@ -2367,23 +1561,9 @@
         "ACC com Stop & Go"
       ],
       "imageQuery": "Ford Ranger P703",
-      "galleryQueries": {
-        "principal": "Ford Ranger P703 front",
-        "dianteira": "2024 Ford Ranger front",
-        "lateral": "Ford Ranger P703 side",
-        "perfil": "Ford Ranger P703 rear",
-        "traseira": "2024 Ford Ranger rear",
-        "interna1": "Ford Ranger interior",
-        "interna2": "Ford Ranger dashboard",
-        "motor": "Ford Ranger engine"
-      },
       "gallery": [
         {
-          "label": "Principal (3/4)",
-          "url": "https://images.unsplash.com/photo-1605893477799-b99e3b8b93fe?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Dianteira",
+          "label": "Frente (Principal)",
           "url": "https://images.unsplash.com/photo-1605893477799-b99e3b8b93fe?auto=format&fit=crop&w=1200&q=80"
         },
         {
@@ -2391,24 +1571,12 @@
           "url": "https://images.unsplash.com/photo-1583267746897-2cf415887172?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Perfil",
-          "url": "https://images.unsplash.com/photo-1566008885218-90abf9200ddb?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
           "label": "Traseira",
           "url": "https://images.unsplash.com/photo-1612544448445-b8232cff3b6c?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Interna (Painel)",
+          "label": "Interna",
           "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Interna (Cabine)",
-          "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Motor",
-          "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
@@ -2441,48 +1609,22 @@
         "Tração 4x4"
       ],
       "imageQuery": "Chevrolet S10 High Country",
-      "galleryQueries": {
-        "principal": "Chevrolet S10 High Country front",
-        "dianteira": "2023 Chevrolet S10 front",
-        "lateral": "Chevrolet S10 High Country side",
-        "perfil": "Chevrolet S10 High Country rear",
-        "traseira": "2023 Chevrolet S10 rear",
-        "interna1": "Chevrolet S10 interior",
-        "interna2": "Chevrolet S10 dashboard",
-        "motor": "Chevrolet S10 engine"
-      },
       "gallery": [
         {
-          "label": "Principal (3/4)",
+          "label": "Frente (Principal)",
           "url": "https://images.unsplash.com/photo-1583267746897-2cf415887172?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Dianteira",
-          "url": "https://images.unsplash.com/photo-1605893477799-b99e3b8b93fe?auto=format&fit=crop&w=1200&q=80"
         },
         {
           "label": "Lateral",
           "url": "https://images.unsplash.com/photo-1583267746897-2cf415887172?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Perfil",
-          "url": "https://images.unsplash.com/photo-1566008885218-90abf9200ddb?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
           "label": "Traseira",
           "url": "https://images.unsplash.com/photo-1612544448445-b8232cff3b6c?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Interna (Painel)",
+          "label": "Interna",
           "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Interna (Cabine)",
-          "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Motor",
-          "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
@@ -2515,48 +1657,22 @@
         "6 Airbags"
       ],
       "imageQuery": "Fiat Toro pickup",
-      "galleryQueries": {
-        "principal": "Fiat Toro pickup front",
-        "dianteira": "2023 Fiat Toro front",
-        "lateral": "Fiat Toro pickup side",
-        "perfil": "Fiat Toro pickup rear",
-        "traseira": "2023 Fiat Toro rear",
-        "interna1": "Fiat Toro interior",
-        "interna2": "Fiat Toro dashboard",
-        "motor": "Fiat Toro engine"
-      },
       "gallery": [
         {
-          "label": "Principal (3/4)",
+          "label": "Frente (Principal)",
           "url": "https://images.unsplash.com/photo-1566008885218-90abf9200ddb?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Dianteira",
-          "url": "https://images.unsplash.com/photo-1605893477799-b99e3b8b93fe?auto=format&fit=crop&w=1200&q=80"
         },
         {
           "label": "Lateral",
           "url": "https://images.unsplash.com/photo-1583267746897-2cf415887172?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Perfil",
-          "url": "https://images.unsplash.com/photo-1566008885218-90abf9200ddb?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
           "label": "Traseira",
           "url": "https://images.unsplash.com/photo-1612544448445-b8232cff3b6c?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Interna (Painel)",
+          "label": "Interna",
           "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Interna (Cabine)",
-          "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Motor",
-          "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
@@ -2589,48 +1705,22 @@
         "Freios a disco nas 4 rodas"
       ],
       "imageQuery": "Volkswagen Amarok V6",
-      "galleryQueries": {
-        "principal": "Volkswagen Amarok V6 front",
-        "dianteira": "2022 Volkswagen Amarok front",
-        "lateral": "Volkswagen Amarok V6 side",
-        "perfil": "Volkswagen Amarok V6 rear",
-        "traseira": "2022 Volkswagen Amarok rear",
-        "interna1": "Volkswagen Amarok interior",
-        "interna2": "Volkswagen Amarok dashboard",
-        "motor": "Volkswagen Amarok engine"
-      },
       "gallery": [
         {
-          "label": "Principal (3/4)",
+          "label": "Frente (Principal)",
           "url": "https://images.unsplash.com/photo-1612544448445-b8232cff3b6c?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Dianteira",
-          "url": "https://images.unsplash.com/photo-1605893477799-b99e3b8b93fe?auto=format&fit=crop&w=1200&q=80"
         },
         {
           "label": "Lateral",
           "url": "https://images.unsplash.com/photo-1583267746897-2cf415887172?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Perfil",
-          "url": "https://images.unsplash.com/photo-1566008885218-90abf9200ddb?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
           "label": "Traseira",
           "url": "https://images.unsplash.com/photo-1612544448445-b8232cff3b6c?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Interna (Painel)",
+          "label": "Interna",
           "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Interna (Cabine)",
-          "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Motor",
-          "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
@@ -2663,48 +1753,22 @@
         "6 Airbags"
       ],
       "imageQuery": "Nissan Navara D23 PRO-4X",
-      "galleryQueries": {
-        "principal": "Nissan Navara D23 PRO-4X front",
-        "dianteira": "2023 Nissan Frontier front",
-        "lateral": "Nissan Navara D23 PRO-4X side",
-        "perfil": "Nissan Navara D23 PRO-4X rear",
-        "traseira": "2023 Nissan Frontier rear",
-        "interna1": "Nissan Frontier interior",
-        "interna2": "Nissan Frontier dashboard",
-        "motor": "Nissan Frontier engine"
-      },
       "gallery": [
         {
-          "label": "Principal (3/4)",
+          "label": "Frente (Principal)",
           "url": "https://images.unsplash.com/photo-1590362891991-f776e747a588?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Dianteira",
-          "url": "https://images.unsplash.com/photo-1605893477799-b99e3b8b93fe?auto=format&fit=crop&w=1200&q=80"
         },
         {
           "label": "Lateral",
           "url": "https://images.unsplash.com/photo-1583267746897-2cf415887172?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Perfil",
-          "url": "https://images.unsplash.com/photo-1566008885218-90abf9200ddb?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
           "label": "Traseira",
           "url": "https://images.unsplash.com/photo-1612544448445-b8232cff3b6c?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Interna (Painel)",
+          "label": "Interna",
           "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Interna (Cabine)",
-          "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Motor",
-          "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
@@ -2737,48 +1801,22 @@
         "Tração 4x4 Auto"
       ],
       "imageQuery": "Ram Rampage",
-      "galleryQueries": {
-        "principal": "Ram Rampage front",
-        "dianteira": "2024 RAM Rampage front",
-        "lateral": "Ram Rampage side",
-        "perfil": "Ram Rampage rear",
-        "traseira": "2024 RAM Rampage rear",
-        "interna1": "RAM Rampage interior",
-        "interna2": "RAM Rampage dashboard",
-        "motor": "RAM Rampage engine"
-      },
       "gallery": [
         {
-          "label": "Principal (3/4)",
+          "label": "Frente (Principal)",
           "url": "https://images.unsplash.com/photo-1533106418989-88406c7cc8ca?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Dianteira",
-          "url": "https://images.unsplash.com/photo-1605893477799-b99e3b8b93fe?auto=format&fit=crop&w=1200&q=80"
         },
         {
           "label": "Lateral",
           "url": "https://images.unsplash.com/photo-1583267746897-2cf415887172?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Perfil",
-          "url": "https://images.unsplash.com/photo-1566008885218-90abf9200ddb?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
           "label": "Traseira",
           "url": "https://images.unsplash.com/photo-1612544448445-b8232cff3b6c?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Interna (Painel)",
+          "label": "Interna",
           "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Interna (Cabine)",
-          "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Motor",
-          "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
@@ -2811,48 +1849,22 @@
         "7 Airbags"
       ],
       "imageQuery": "Mitsubishi Triton fifth generation",
-      "galleryQueries": {
-        "principal": "Mitsubishi Triton fifth generation front",
-        "dianteira": "2023 Mitsubishi L200 Triton Sport front",
-        "lateral": "Mitsubishi Triton fifth generation side",
-        "perfil": "Mitsubishi Triton fifth generation rear",
-        "traseira": "2023 Mitsubishi L200 Triton Sport rear",
-        "interna1": "Mitsubishi L200 Triton Sport interior",
-        "interna2": "Mitsubishi L200 Triton Sport dashboard",
-        "motor": "Mitsubishi L200 Triton Sport engine"
-      },
       "gallery": [
         {
-          "label": "Principal (3/4)",
+          "label": "Frente (Principal)",
           "url": "https://images.unsplash.com/photo-1622185135505-2d795003994a?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Dianteira",
-          "url": "https://images.unsplash.com/photo-1605893477799-b99e3b8b93fe?auto=format&fit=crop&w=1200&q=80"
         },
         {
           "label": "Lateral",
           "url": "https://images.unsplash.com/photo-1583267746897-2cf415887172?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Perfil",
-          "url": "https://images.unsplash.com/photo-1566008885218-90abf9200ddb?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
           "label": "Traseira",
           "url": "https://images.unsplash.com/photo-1612544448445-b8232cff3b6c?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Interna (Painel)",
+          "label": "Interna",
           "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Interna (Cabine)",
-          "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Motor",
-          "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
@@ -2885,48 +1897,22 @@
         "Controle de tração E-Locker"
       ],
       "imageQuery": "Fiat Strada 281",
-      "galleryQueries": {
-        "principal": "Fiat Strada 281 front",
-        "dianteira": "2024 Fiat Strada front",
-        "lateral": "Fiat Strada 281 side",
-        "perfil": "Fiat Strada 281 rear",
-        "traseira": "2024 Fiat Strada rear",
-        "interna1": "Fiat Strada interior",
-        "interna2": "Fiat Strada dashboard",
-        "motor": "Fiat Strada engine"
-      },
       "gallery": [
         {
-          "label": "Principal (3/4)",
+          "label": "Frente (Principal)",
           "url": "https://images.unsplash.com/photo-1559416523-140ddc3d238c?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Dianteira",
-          "url": "https://images.unsplash.com/photo-1605893477799-b99e3b8b93fe?auto=format&fit=crop&w=1200&q=80"
         },
         {
           "label": "Lateral",
           "url": "https://images.unsplash.com/photo-1583267746897-2cf415887172?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Perfil",
-          "url": "https://images.unsplash.com/photo-1566008885218-90abf9200ddb?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
           "label": "Traseira",
           "url": "https://images.unsplash.com/photo-1612544448445-b8232cff3b6c?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Interna (Painel)",
+          "label": "Interna",
           "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Interna (Cabine)",
-          "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Motor",
-          "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     },
@@ -2959,23 +1945,9 @@
         "Divisórias inteligentes na caçamba"
       ],
       "imageQuery": "Ford Maverick pickup",
-      "galleryQueries": {
-        "principal": "Ford Maverick pickup front",
-        "dianteira": "2023 Ford Maverick front",
-        "lateral": "Ford Maverick pickup side",
-        "perfil": "Ford Maverick pickup rear",
-        "traseira": "2023 Ford Maverick rear",
-        "interna1": "Ford Maverick interior",
-        "interna2": "Ford Maverick dashboard",
-        "motor": "Ford Maverick engine"
-      },
       "gallery": [
         {
-          "label": "Principal (3/4)",
-          "url": "https://images.unsplash.com/photo-1605893477799-b99e3b8b93fe?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Dianteira",
+          "label": "Frente (Principal)",
           "url": "https://images.unsplash.com/photo-1605893477799-b99e3b8b93fe?auto=format&fit=crop&w=1200&q=80"
         },
         {
@@ -2983,24 +1955,12 @@
           "url": "https://images.unsplash.com/photo-1583267746897-2cf415887172?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Perfil",
-          "url": "https://images.unsplash.com/photo-1566008885218-90abf9200ddb?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
           "label": "Traseira",
           "url": "https://images.unsplash.com/photo-1612544448445-b8232cff3b6c?auto=format&fit=crop&w=1200&q=80"
         },
         {
-          "label": "Interna (Painel)",
+          "label": "Interna",
           "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Interna (Cabine)",
-          "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
-        },
-        {
-          "label": "Motor",
-          "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
         }
       ]
     }
