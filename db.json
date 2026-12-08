@@ -114,14 +114,14 @@
       "city": "SÃO PAULO / SP",
       "color": "Preto",
       "doors": 4,
-      "transmission": "Automático 10M",
+      "transmission": "Automático CVT",
       "fuel": "Flex",
       "power": "177 cv",
       "seller": "Loja Verificada",
       "price": 139900,
       "fipe": 142800,
       "featured": true,
-      "imageUrl": "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=1200&q=80",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Toyota_Corolla_Hybrid_Sedan%2C_GIMS_2019%2C_Le_Grand-Saconnex_%28GIMS1338%29.jpg/1280px-Toyota_Corolla_Hybrid_Sedan%2C_GIMS_2019%2C_Le_Grand-Saconnex_%28GIMS1338%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "items": [
         "Toyota Safety Sense",
         "7 Airbags",
@@ -134,21 +134,22 @@
       "gallery": [
         {
           "label": "Frente (Principal)",
-          "url": "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=1200&q=80"
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Toyota_Corolla_Hybrid_Sedan%2C_GIMS_2019%2C_Le_Grand-Saconnex_%28GIMS1338%29.jpg/1280px-Toyota_Corolla_Hybrid_Sedan%2C_GIMS_2019%2C_Le_Grand-Saconnex_%28GIMS1338%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
         },
         {
           "label": "Lateral",
-          "url": "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1200&q=80"
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Toyota_Corolla_sedan_E210_hydrid.jpg/1280px-Toyota_Corolla_sedan_E210_hydrid.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
         },
         {
           "label": "Traseira",
-          "url": "https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=1200&q=80"
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Toyota_Corolla_E210_sedan_hybrid_rear.jpg/1280px-Toyota_Corolla_E210_sedan_hybrid_rear.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
         },
         {
           "label": "Interna",
-          "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Toyota_Corolla_Cross_1.8_G_interior_20221019.jpg/1280px-Toyota_Corolla_Cross_1.8_G_interior_20221019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
         }
-      ]
+      ],
+      "customPhotoEdited": true
     },
     {
       "id": "bmw-320i-msport-2022",
