@@ -601,7 +601,7 @@
       "price": 132900,
       "fipe": 136400,
       "featured": true,
-      "imageUrl": "https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1200&q=80",
+      "imageUrl": "https://image.webmotors.com.br/_fotos/anunciousados/gigante/2026/202612/20261204/volkswagenpolo14250tsigtsautomatico-wmimagem22252489444.jpg?s=fill&w=552&h=414&q=60",
       "items": [
         "Faróis IQ.Light Matrix LED",
         "Bancos esportivos inteiriços",
@@ -614,21 +614,22 @@
       "gallery": [
         {
           "label": "Frente (Principal)",
-          "url": "https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1200&q=80"
+          "url": "https://image.webmotors.com.br/_fotos/anunciousados/gigante/2026/202612/20261204/volkswagenpolo14250tsigtsautomatico-wmimagem22252489444.jpg?s=fill&w=552&h=414&q=60"
         },
         {
           "label": "Lateral",
-          "url": "https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=1200&q=80"
+          "url": "https://image.webmotors.com.br/_fotos/anunciousados/gigante/2026/202612/20261204/volkswagenpolo14250tsigtsautomatico-wmimagem2226035602.jpg?s=fill&w=1920&h=1440&q=75"
         },
         {
           "label": "Traseira",
-          "url": "https://images.unsplash.com/photo-1549924231-f129b911e442?auto=format&fit=crop&w=1200&q=80"
+          "url": "https://image.webmotors.com.br/_fotos/anunciousados/gigante/2026/202612/20261204/volkswagenpolo14250tsigtsautomatico-wmimagem22242338316.jpg?s=fill&w=1920&h=1440&q=75"
         },
         {
           "label": "Interna",
-          "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
+          "url": "https://image.webmotors.com.br/_fotos/anunciousados/gigante/2026/202612/20261204/volkswagenpolo14250tsigtsautomatico-wmimagem22263155723.jpg?s=fill&w=1920&h=1440&q=75"
         }
-      ]
+      ],
+      "customPhotoEdited": true
     },
     {
       "id": "peugeot-208-griffe-2023",
