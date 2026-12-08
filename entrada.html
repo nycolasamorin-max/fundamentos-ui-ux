@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="design-style" content="neon_noir">
+  <title>VeloxAuto — Bem-vindo ao Marketplace Automotivo</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #08080b;
+      --surface-container-low: #101015;
+      --surface-container: #15151c;
+      --surface-container-high: #1f1f29;
+      --on-surface: #f4f4f7;
+      --on-surface-variant: #a8abb8;
+      --outline: #4d4f5e;
+      --outline-variant: #262833;
+      --primary: #ff3b4e;
+      --on-primary: #ffffff;
+      --primary-container: #c8102e;
+      --on-primary-container: #ffffff;
+      --positive: #10b981;
+      --glow-primary: 0 0 24px color-mix(in srgb, var(--primary) 45%, transparent);
+      --glow-text: 0 0 18px color-mix(in srgb, var(--primary) 42%, transparent);
+      --font-headline: "Sora", sans-serif;
+      --font-body: "Inter", sans-serif;
+      --font-label: "Space Mono", monospace;
+      --rounded: 4px;
+      --rounded-lg: 8px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--background);
+      background-image:
+        radial-gradient(circle at 82% 18%, color-mix(in srgb, var(--primary) 16%, transparent) 0%, transparent 46%),
+        radial-gradient(circle at 12% 85%, color-mix(in srgb, var(--primary-container) 12%, transparent) 0%, transparent 45%),
+        linear-gradient(180deg, #08080b 0%, #0b0b10 100%);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .entry-header {
+      border-bottom: 1px solid var(--outline-variant);
+      background: rgba(16, 16, 21, 0.85);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .entry-header-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--on-surface);
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--rounded);
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-container) 100%);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: -0.04em;
+      color: #ffffff;
+      box-shadow: var(--glow-primary);
+    }
+
+    .brand-name {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .brand-name span {
+      color: var(--primary);
+      text-shadow: var(--glow-text);
+    }
+
+    .brand-sub {
+      font-family: var(--font-label);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--on-surface-variant);
+    }
+
+    .header-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-ghost {
+      min-height: 40px;
+      padding: 8px 14px;
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: border-color 150ms var(--ease-out), background-color 150ms var(--ease-out);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--outline);
+      background: var(--surface-container-high);
+    }
+
+    .btn-login-cta {
+      min-height: 40px;
+      padding: 8px 16px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-container) 100%);
+      border: 1px solid #ff707e;
+      border-radius: var(--rounded);
+      color: #ffffff;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 0 18px color-mix(in srgb, var(--primary) 50%, transparent);
+      transition: transform 150ms var(--ease-out), filter 150ms var(--ease-out);
+    }
+
+    .btn-login-cta:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+
+    /* Main Container */
+    .entry-main {
+      flex: 1;
+      max-width: 1360px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 40px 24px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
+
+    /* Hero Entry Grid */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--positive);
+      margin-bottom: 18px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--positive);
+      box-shadow: 0 0 10px var(--positive);
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: clamp(2.1rem, 4.2vw, 3.4rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+
+    .hero-title span {
+      color: var(--primary);
+      text-shadow: var(--glow-text);
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--on-surface-variant);
+      max-width: 600px;
+      margin-bottom: 28px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .btn-enter-primary {
+      min-height: 50px;
+      padding: 12px 26px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-container) 100%);
+      border: 1px solid #ff7a87;
+      border-radius: var(--rounded);
+      color: #ffffff;
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 0 26px color-mix(in srgb, var(--primary) 55%, transparent);
+      transition: transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out), filter 160ms var(--ease-out);
+    }
+
+    .btn-enter-primary:hover {
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+      box-shadow: 0 0 34px color-mix(in srgb, var(--primary) 80%, transparent);
+    }
+
+    .btn-enter-secondary {
+      min-height: 50px;
+      padding: 12px 22px;
+      background: var(--surface-container);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out), transform 160ms var(--ease-out);
+    }
+
+    .btn-enter-secondary:hover {
+      border-color: var(--primary);
+      background: var(--surface-container-high);
+      transform: translateY(-2px);
+    }
+
+    /* Telemetry Strip */
+    .telemetry-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .telemetry-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: 14px 16px;
+    }
+
+    .telemetry-label {
+      font-family: var(--font-label);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      margin-bottom: 4px;
+    }
+
+    .telemetry-value {
+      font-family: var(--font-headline);
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+
+    .telemetry-value.accent {
+      color: var(--primary);
+      text-shadow: var(--glow-text);
+    }
+
+    /* Hero Right Visual Showroom Card */
+    .showroom-frame {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      position: relative;
+    }
+
+    .showroom-img-wrap {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #0c0c10;
+    }
+
+    .showroom-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 500ms var(--ease-out);
+    }
+
+    .showroom-frame:hover .showroom-img-wrap img {
+      transform: scale(1.03);
+    }
+
+    .showroom-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(8, 8, 11, 0.92) 0%, rgba(8, 8, 11, 0.2) 55%, transparent 100%);
+    }
+
+    .showroom-badge-top {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 2;
+    }
+
+    .badge-tag {
+      padding: 4px 10px;
+      border-radius: var(--rounded);
+      background: rgba(8, 8, 11, 0.85);
+      border: 1px solid var(--outline-variant);
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .badge-fipe {
+      padding: 4px 10px;
+      border-radius: var(--rounded);
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid var(--positive);
+      color: var(--positive);
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    .showroom-caption {
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    .showroom-car-title {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .showroom-car-sub {
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+    }
+
+    .showroom-car-price {
+      font-family: var(--font-headline);
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: 1.45rem;
+      font-weight: 800;
+    }
+
+    /* Quick Category Entry Cards */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .category-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: 20px;
+      text-decoration: none;
+      color: var(--on-surface);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 180ms var(--ease-out), transform 180ms var(--ease-out), background-color 180ms var(--ease-out);
+    }
+
+    .category-card:hover {
+      border-color: var(--primary);
+      background: var(--surface-container);
+      transform: translateY(-3px);
+    }
+
+    .category-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .category-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--rounded);
+      background: var(--surface-container-high);
+      border: 1px solid var(--outline-variant);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+    }
+
+    .category-count {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: var(--rounded);
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+    }
+
+    .category-name {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .category-meta {
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+    }
+
+    .category-link {
+      margin-top: auto;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Footer */
+    .entry-footer {
+      border-top: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      padding: 20px 24px;
+      text-align: center;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+      letter-spacing: 0.05em;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .telemetry-strip,
+      .category-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="entry-header">
+    <div class="entry-header-inner">
+      <a href="entrada.html" class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true">VA</div>
+        <div class="brand-text">
+          <div class="brand-name">VELOX<span>AUTO</span></div>
+          <div class="brand-sub">Marketplace Automotivo Nacional</div>
+        </div>
+      </a>
+
+      <nav class="header-nav" aria-label="Navegação rápida">
+        <a href="index.html" class="btn-ghost">
+          <i data-lucide="layout-grid" aria-hidden="true"></i>
+          <span>Catálogo</span>
+        </a>
+        <a href="index.html?action=novo" class="btn-ghost">
+          <i data-lucide="plus-circle" aria-hidden="true"></i>
+          <span>Anunciar Carro</span>
+        </a>
+        <a href="login.html" id="entry-auth-btn" class="btn-login-cta">
+          <i data-lucide="log-in" aria-hidden="true"></i>
+          <span id="entry-auth-label">Entrar / Cadastrar</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="entry-main">
+    <!-- Hero Section -->
+    <section class="hero-grid">
+      <div>
+        <div class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="db-live-badge">Estoque sincronizado em tempo real</span>
+        </div>
+
+        <h1 class="hero-title">
+          ACELERE PARA A SUA <span>PRÓXIMA MÁQUINA</span>
+        </h1>
+
+        <p class="hero-desc">
+          Explore dezenas de Sedans, Hatches, SUVs e Camionetes selecionados com laudo cautelar aprovado, comparativo direto com a Tabela FIPE e simulação de parcelas na hora.
+        </p>
+
+        <div class="hero-cta-row">
+          <a href="index.html" class="btn-enter-primary">
+            <i data-lucide="arrow-right-circle" aria-hidden="true"></i>
+            <span>Entrar no Catálogo</span>
+          </a>
+          <a href="login.html" class="btn-enter-secondary">
+            <i data-lucide="user-check" aria-hidden="true"></i>
+            <span>Acessar Minha Conta</span>
+          </a>
+        </div>
+
+        <div class="telemetry-strip">
+          <div class="telemetry-card">
+            <div class="telemetry-label">Veículos Ativos</div>
+            <div class="telemetry-value accent" id="stat-total-cars">40</div>
+          </div>
+          <div class="telemetry-card">
+            <div class="telemetry-label">Carrocerias</div>
+            <div class="telemetry-value">4 Categorias</div>
+          </div>
+          <div class="telemetry-card">
+            <div class="telemetry-label">Garantia FIPE</div>
+            <div class="telemetry-value">100% Verificado</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Vehicle Showcase Card -->
+      <a href="index.html?vehicle=bmw-320i-msport-2022" id="hero-featured-link" class="showroom-frame" style="text-decoration:none; color:inherit;">
+        <div class="showroom-img-wrap">
+          <img id="hero-featured-img" src="https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1200&q=80" alt="Veículo em destaque VeloxAuto">
+          <div class="showroom-overlay"></div>
+          <div class="showroom-badge-top">
+            <span class="badge-tag" id="hero-featured-seg">DESTAQUE · SEDAN</span>
+            <span class="badge-fipe" id="hero-featured-fipe">ABAIXO DA FIPE</span>
+          </div>
+        </div>
+        <div class="showroom-caption">
+          <div>
+            <div class="showroom-car-title" id="hero-featured-title">BMW 320i M Sport</div>
+            <div class="showroom-car-sub" id="hero-featured-sub">2021/2022 · 28.410 km · Curitiba / PR</div>
+          </div>
+          <div class="showroom-car-price" id="hero-featured-price">R$ 254.900</div>
+        </div>
+      </a>
+    </section>
+
+    <!-- Entry by Body Type -->
+    <section aria-labelledby="cat-heading">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Acesso Direto por Segmento</div>
+          <h2 class="section-title" id="cat-heading">Escolha o estilo ideal para você</h2>
+        </div>
+        <a href="index.html" class="btn-ghost">
+          <span>Ver todos os anúncios</span>
+          <i data-lucide="chevron-right" aria-hidden="true"></i>
+        </a>
+      </div>
+
+      <div class="category-grid">
+        <a href="index.html?segment=Sedan" class="category-card">
+          <div class="category-top">
+            <div class="category-icon"><i data-lucide="car-front" aria-hidden="true"></i></div>
+            <span class="category-count" id="cat-count-Sedan">10 veículos</span>
+          </div>
+          <div class="category-name">Sedans</div>
+          <div class="category-meta" id="cat-meta-Sedan">Conforto executivo, porta-malas amplo e estabilidade na estrada.</div>
+          <span class="category-link">Explorar Sedans <i data-lucide="arrow-right" style="width:14px;height:14px;" aria-hidden="true"></i></span>
+        </a>
+
+        <a href="index.html?segment=Hatch" class="category-card">
+          <div class="category-top">
+            <div class="category-icon"><i data-lucide="car" aria-hidden="true"></i></div>
+            <span class="category-count" id="cat-count-Hatch">10 veículos</span>
+          </div>
+          <div class="category-name">Hatches</div>
+          <div class="category-meta" id="cat-meta-Hatch">Agilidade urbana, esportividade e excelente consumo.</div>
+          <span class="category-link">Explorar Hatches <i data-lucide="arrow-right" style="width:14px;height:14px;" aria-hidden="true"></i></span>
+        </a>
+
+        <a href="index.html?segment=SUV" class="category-card">
+          <div class="category-top">
+            <div class="category-icon"><i data-lucide="shield" aria-hidden="true"></i></div>
+            <span class="category-count" id="cat-count-SUV">10 veículos</span>
+          </div>
+          <div class="category-name">SUVs</div>
+          <div class="category-meta" id="cat-meta-SUV">Posição elevada de dirigir, espaço familiar e tecnologia embarcada.</div>
+          <span class="category-link">Explorar SUVs <i data-lucide="arrow-right" style="width:14px;height:14px;" aria-hidden="true"></i></span>
+        </a>
+
+        <a href="index.html?segment=Camionete" class="category-card">
+          <div class="category-top">
+            <div class="category-icon"><i data-lucide="truck" aria-hidden="true"></i></div>
+            <span class="category-count" id="cat-count-Camionete">10 veículos</span>
+          </div>
+          <div class="category-name">Camionetes</div>
+          <div class="category-meta" id="cat-meta-Camionete">Tração 4x4, torque diesel ou turbo e capacidade para qualquer terreno.</div>
+          <span class="category-link">Explorar Camionetes <i data-lucide="arrow-right" style="width:14px;height:14px;" aria-hidden="true"></i></span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="entry-footer">
+    VELOXAUTO MARKETPLACE AUTOMOTIVO NACIONAL · TODOS OS DIREITOS RESERVADOS
+  </footer>
+
+  <script>
+    function formatBRL(val) {
+      return Number(val || 0).toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL",
+        maximumFractionDigits: 0
+      });
+    }
+
+    function syncSessionHeader() {
+      const session = JSON.parse(localStorage.getItem("veloxauto_session") || "null");
+      const labelEl = document.getElementById("entry-auth-label");
+      if (labelEl && session && session.name) {
+        labelEl.textContent = `Olá, ${session.name.split(" ")[0]}`;
+      }
+    }
+
+    async function loadEntryTelemetry() {
+      const endpoints = ["http://localhost:3000/vehicles", "./db.json"];
+      let vehicles = null;
+
+      for (const url of endpoints) {
+        try {
+          const resp = await fetch(url);
+          if (!resp.ok) continue;
+          const data = await resp.json();
+          const list = Array.isArray(data) ? data : (data && Array.isArray(data.vehicles) ? data.vehicles : null);
+          if (list && list.length > 0) {
+            vehicles = list;
+            break;
+          }
+        } catch (_) {}
+      }
+
+      if (!vehicles) return;
+
+      const totalEl = document.getElementById("stat-total-cars");
+      if (totalEl) totalEl.textContent = String(vehicles.length);
+
+      ["Sedan", "Hatch", "SUV", "Camionete"].forEach((seg) => {
+        const list = vehicles.filter((v) => v.segment === seg);
+        const countEl = document.getElementById(`cat-count-${seg}`);
+        if (countEl) countEl.textContent = `${list.length} veículos`;
+      });
+
+      const featured = vehicles.find((v) => v.featured) || vehicles[0];
+      if (featured) {
+        const linkEl = document.getElementById("hero-featured-link");
+        const imgEl = document.getElementById("hero-featured-img");
+        const segEl = document.getElementById("hero-featured-seg");
+        const titleEl = document.getElementById("hero-featured-title");
+        const subEl = document.getElementById("hero-featured-sub");
+        const priceEl = document.getElementById("hero-featured-price");
+
+        if (linkEl) linkEl.href = `index.html?vehicle=${encodeURIComponent(featured.id)}`;
+        if (imgEl && featured.imageUrl) imgEl.src = featured.imageUrl;
+        if (segEl) segEl.textContent = `DESTAQUE · ${String(featured.segment || "").toUpperCase()}`;
+        if (titleEl) titleEl.textContent = `${featured.brand} ${featured.model}`;
+        if (subEl) subEl.textContent = `${featured.yearLabel} · ${Number(featured.km || 0).toLocaleString("pt-BR")} km · ${featured.city}`;
+        if (priceEl) priceEl.textContent = formatBRL(featured.price);
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      syncSessionHeader();
+      loadEntryTelemetry();
+      if (window.lucide && typeof window.lucide.createIcons === "function") {
+        window.lucide.createIcons();
+      }
+    });
+  </script>
+</body>
+</html>

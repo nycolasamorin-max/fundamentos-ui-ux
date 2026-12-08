@@ -41,6 +41,15 @@
         "ranger-v6-2024"
       ],
       "createdAt": "2026-03-10T09:00:00Z"
+    },
+    {
+      "id": "2PTJNe-Ay7k",
+      "name": "Caio Tobia",
+      "email": "caio_tobia@estudante.sesisenai.org.br",
+      "password": "12345678910",
+      "role": "Pessoa Física",
+      "city": "Brasil",
+      "favorites": []
     }
   ],
   "vehicles": [
@@ -63,7 +72,7 @@
       "price": 118800,
       "fipe": 121400,
       "featured": true,
-      "imageUrl": "https://images.unsplash.com/photo-1606152421802-db97b9c7a11b?auto=format&fit=crop&w=1200&q=80",
+      "imageUrl": "https://autocenterguapore.com.br/carros/20ce85ecc236aaf53fa8b533327965d8-thumbjpeg-honda-civic-13796367-1000-750-70.jpg",
       "items": [
         "Câmera de ré",
         "Ar digital dual zone",
@@ -76,21 +85,22 @@
       "gallery": [
         {
           "label": "Frente (Principal)",
-          "url": "https://images.unsplash.com/photo-1606152421802-db97b9c7a11b?auto=format&fit=crop&w=1200&q=80"
+          "url": "https://autocenterguapore.com.br/carros/20ce85ecc236aaf53fa8b533327965d8-thumbjpeg-honda-civic-13796367-1000-750-70.jpg"
         },
         {
           "label": "Lateral",
-          "url": "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1200&q=80"
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Honda_Civic_%2810th_generation%29_hatchback_in_Kayuagung.jpg/1280px-Honda_Civic_%2810th_generation%29_hatchback_in_Kayuagung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
         },
         {
           "label": "Traseira",
-          "url": "https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=1200&q=80"
+          "url": "https://autocenterguapore.com.br/carros/1ce2612343ed884a8f4be7e90c9d41c0-thumbjpeg-honda-civic-13796367-1000-750-70.jpg"
         },
         {
           "label": "Interna",
-          "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
+          "url": "https://autocenterguapore.com.br/carros/8753c1a4505ba7040a605c435cf4f787-thumbjpeg-honda-civic-13796367-1000-750-70.jpg"
         }
-      ]
+      ],
+      "customPhotoEdited": true
     },
     {
       "id": "corolla-xei-2023",
@@ -1976,5 +1986,6 @@
       "status": "Pendente",
       "createdAt": "2026-12-06T16:45:00Z"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

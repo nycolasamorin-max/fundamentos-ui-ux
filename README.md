@@ -1,9 +1,10 @@
 # VeloxAuto Marketplace (Vite + HTML + CSS + JS + db.json)
 
 ## Estrutura do Pacote
-- `index.html`: Catálogo principal com leitura dinâmica do `db.json` e editor integrado (imagem, preço, descrição/versão, local, características, marca e modelo).
+- `entrada.html`: Tela de entrada (showroom inicial) com telemetria ao vivo, destaque do estoque, atalhos diretos por carroceria e acesso rápido ao catálogo e ao login.
+- `index.html`: Catálogo principal com 40 anúncios, filtros avançados, galeria de 4 fotos por veículo, simulador FIPE e editor sincronizado com `db.json`.
 - `login.html`: Tela de login e cadastro de usuários sincronizada com `db.json`.
-- `db.json`: Banco de dados JSON com usuários, veículos e propostas.
+- `db.json`: Banco de dados JSON com usuários, 40 veículos (Sedans, Hatches, SUVs e Camionetes) e propostas.
 - `package.json`: Configuração pronta com `vite` e `json-server`.
 
 ## Como executar
@@ -19,3 +20,4 @@
    ```bash
    npm run dev
    ```
+4. Acesse `http://localhost:5173/entrada.html` para abrir pela Tela de Entrada ou `http://localhost:5173/` para ir direto ao catálogo.

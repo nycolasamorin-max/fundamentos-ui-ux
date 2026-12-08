@@ -1347,6 +1347,76 @@
         grid-template-columns: 1fr;
       }
     }
+
+    .four-photos-editor-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 6px;
+    }
+    .photo-slot-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .photo-slot-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .photo-slot-thumb {
+      width: 88px;
+      height: 54px;
+      object-fit: cover;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: #0c0c10;
+      flex-shrink: 0;
+    }
+    .photo-slot-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+      flex: 1;
+    }
+    .photo-slot-title {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--on-surface);
+      letter-spacing: 0.05em;
+    }
+    .btn-upload-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      font-family: var(--font-label);
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--on-surface);
+      background: var(--surface-container-high);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      width: fit-content;
+    }
+    .btn-upload-mini:hover {
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    @media (max-width: 640px) {
+      .four-photos-editor-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1354,7 +1424,7 @@
   <!-- Top Header & Dedicated Category Filter Bar -->
   <header class="site-header">
     <div class="header-inner">
-      <a href="index.html" class="brand-lockup">
+      <a href="entrada.html" class="brand-lockup" title="Voltar à Tela de Entrada">
         <div class="brand-mark" aria-hidden="true">VA</div>
         <div class="brand-text">
           <div class="brand-name">VELOX<span>AUTO</span></div>
@@ -1363,6 +1433,10 @@
       </a>
 
       <div class="header-actions">
+        <a href="entrada.html" class="btn-utility" title="Voltar para a Tela de Entrada">
+          <i data-lucide="home" aria-hidden="true"></i>
+          <span>Início</span>
+        </a>
         <button type="button" class="btn-utility" onclick="openVehicleEditorModal(null)" title="Adicionar novo veículo ao db.json">
           <i data-lucide="plus-circle" aria-hidden="true"></i>
           <span>Novo Carro</span>
@@ -1689,12 +1763,62 @@
         <input type="hidden" id="edit-id">
 
         <div class="form-group edit-span-2">
-          <label class="form-label" for="edit-imageUrl">URL da Imagem do Carro</label>
-          <input type="url" id="edit-imageUrl" class="filter-control" placeholder="https://..." required oninput="updateEditImagePreview(this.value)">
-          <div class="preview-banner" style="margin-top:6px;">
-            <img id="edit-img-preview" src="" alt="Prévia da foto do veículo">
-            <div style="font-size:0.8125rem; color:var(--on-surface-variant);">
-              Cole o link direto de uma foto (Unsplash, CDN ou diretório local). A prévia atualiza instantaneamente.
+          <label class="form-label">Galeria Editável do Veículo (4 Fotos — Cole a URL ou Envie do Computador)</label>
+          <div class="four-photos-editor-grid">
+            <div class="photo-slot-card">
+              <div class="photo-slot-top">
+                <img id="edit-img-preview-0" class="photo-slot-thumb" src="" alt="Prévia Foto 1">
+                <div class="photo-slot-meta">
+                  <span class="photo-slot-title">1. Frente (Capa Principal)</span>
+                  <label class="btn-upload-mini">
+                    <span>Enviar Arquivo</span>
+                    <input type="file" accept="image/*" style="display:none;" onchange="handlePhotoFileUpload(event, 0)">
+                  </label>
+                </div>
+              </div>
+              <input type="text" id="edit-imageUrl" class="filter-control" placeholder="URL da Foto 1 (Frente)..." required oninput="updateEditSlotPreview(0, this.value)">
+            </div>
+
+            <div class="photo-slot-card">
+              <div class="photo-slot-top">
+                <img id="edit-img-preview-1" class="photo-slot-thumb" src="" alt="Prévia Foto 2">
+                <div class="photo-slot-meta">
+                  <span class="photo-slot-title">2. Lateral</span>
+                  <label class="btn-upload-mini">
+                    <span>Enviar Arquivo</span>
+                    <input type="file" accept="image/*" style="display:none;" onchange="handlePhotoFileUpload(event, 1)">
+                  </label>
+                </div>
+              </div>
+              <input type="text" id="edit-photo-1" class="filter-control" placeholder="URL da Foto 2 (Lateral)..." required oninput="updateEditSlotPreview(1, this.value)">
+            </div>
+
+            <div class="photo-slot-card">
+              <div class="photo-slot-top">
+                <img id="edit-img-preview-2" class="photo-slot-thumb" src="" alt="Prévia Foto 3">
+                <div class="photo-slot-meta">
+                  <span class="photo-slot-title">3. Traseira</span>
+                  <label class="btn-upload-mini">
+                    <span>Enviar Arquivo</span>
+                    <input type="file" accept="image/*" style="display:none;" onchange="handlePhotoFileUpload(event, 2)">
+                  </label>
+                </div>
+              </div>
+              <input type="text" id="edit-photo-2" class="filter-control" placeholder="URL da Foto 3 (Traseira)..." required oninput="updateEditSlotPreview(2, this.value)">
+            </div>
+
+            <div class="photo-slot-card">
+              <div class="photo-slot-top">
+                <img id="edit-img-preview-3" class="photo-slot-thumb" src="" alt="Prévia Foto 4">
+                <div class="photo-slot-meta">
+                  <span class="photo-slot-title">4. Interna / Painel</span>
+                  <label class="btn-upload-mini">
+                    <span>Enviar Arquivo</span>
+                    <input type="file" accept="image/*" style="display:none;" onchange="handlePhotoFileUpload(event, 3)">
+                  </label>
+                </div>
+              </div>
+              <input type="text" id="edit-photo-3" class="filter-control" placeholder="URL da Foto 4 (Interna)..." required oninput="updateEditSlotPreview(3, this.value)">
             </div>
           </div>
         </div>
@@ -1847,15 +1971,15 @@
             "segment": "Sedan",
             "yearLabel": "2019/2020",
             "year": 2020,
-            "km": 89676.4,
-            "city": "PIRACICABA / SP",
-            "color": "Prata",
+            "km": 72023.1,
+            "city": "UBERLÂNDIA / MG",
+            "color": "Cinza Grafite",
             "doors": 4,
             "transmission": "Automático CVT",
             "fuel": "Flex",
             "power": "155 cv",
-            "seller": "Pessoa Física",
-            "price": 118800,
+            "seller": "Loja Verificada",
+            "price": 120300,
             "fipe": 121400,
             "featured": true,
             "imageUrl": "https://images.unsplash.com/photo-1606152421802-db97b9c7a11b?auto=format&fit=crop&w=1200&q=80",
@@ -1895,15 +2019,15 @@
             "segment": "Sedan",
             "yearLabel": "2022/2023",
             "year": 2023,
-            "km": 34520.5,
-            "city": "SÃO PAULO / SP",
-            "color": "Preto",
+            "km": 39516.6,
+            "city": "NITERÓI / RJ",
+            "color": "Branco Pérola",
             "doors": 4,
             "transmission": "Automático 10M",
             "fuel": "Flex",
             "power": "177 cv",
-            "seller": "Loja Verificada",
-            "price": 139900,
+            "seller": "Pessoa Física",
+            "price": 138900,
             "fipe": 142800,
             "featured": true,
             "imageUrl": "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=1200&q=80",
@@ -1943,15 +2067,15 @@
             "segment": "Sedan",
             "yearLabel": "2021/2022",
             "year": 2022,
-            "km": 28410,
-            "city": "CURITIBA / PR",
-            "color": "Azul",
+            "km": 59636.6,
+            "city": "SOROCABA / SP",
+            "color": "Preto Ônix",
             "doors": 4,
             "transmission": "Automático 8M",
             "fuel": "Flex",
             "power": "184 cv",
             "seller": "Concessionária",
-            "price": 254900,
+            "price": 256400,
             "fipe": 261500,
             "featured": true,
             "imageUrl": "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1200&q=80",
@@ -1991,15 +2115,15 @@
             "segment": "Sedan",
             "yearLabel": "2023/2023",
             "year": 2023,
-            "km": 19840.2,
-            "city": "CAMPINAS / SP",
-            "color": "Cinza",
+            "km": 38702.8,
+            "city": "CURITIBA / PR",
+            "color": "Prata Metálico",
             "doors": 4,
             "transmission": "Automatizado DSG",
             "fuel": "Gasolina",
             "power": "231 cv",
             "seller": "Loja Verificada",
-            "price": 214500,
+            "price": 215500,
             "fipe": 219800,
             "featured": true,
             "imageUrl": "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1200&q=80",
@@ -2039,15 +2163,15 @@
             "segment": "Sedan",
             "yearLabel": "2023/2024",
             "year": 2024,
-            "km": 14200,
-            "city": "FLORIANÓPOLIS / SC",
-            "color": "Branco",
+            "km": 27922.2,
+            "city": "ITAJAÍ / SC",
+            "color": "Azul Marinho",
             "doors": 4,
             "transmission": "Automático CVT",
             "fuel": "Gasolina",
             "power": "151 cv",
-            "seller": "Concessionária",
-            "price": 156900,
+            "seller": "Pessoa Física",
+            "price": 157900,
             "fipe": 161200,
             "featured": false,
             "imageUrl": "https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=1200&q=80",
@@ -2087,15 +2211,15 @@
             "segment": "Sedan",
             "yearLabel": "2022/2023",
             "year": 2023,
-            "km": 41230.8,
-            "city": "BELO HORIZONTE / MG",
-            "color": "Prata",
+            "km": 43487.7,
+            "city": "RIO DO SUL / SC",
+            "color": "Cinza Grafite",
             "doors": 4,
             "transmission": "Automático 6M",
             "fuel": "Flex",
             "power": "116 cv",
-            "seller": "Loja Verificada",
-            "price": 89900,
+            "seller": "Concessionária",
+            "price": 88400,
             "fipe": 93400,
             "featured": false,
             "imageUrl": "https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=1200&q=80",
@@ -2135,15 +2259,15 @@
             "segment": "Sedan",
             "yearLabel": "2023/2024",
             "year": 2024,
-            "km": 21500,
-            "city": "RIBEIRÃO PRETO / SP",
-            "color": "Preto",
+            "km": 22727.7,
+            "city": "SANTOS / SP",
+            "color": "Branco Pérola",
             "doors": 4,
             "transmission": "Automático 6M",
             "fuel": "Flex",
             "power": "128 cv",
-            "seller": "Concessionária",
-            "price": 122900,
+            "seller": "Loja Verificada",
+            "price": 123900,
             "fipe": 126500,
             "featured": false,
             "imageUrl": "https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=1200&q=80",
@@ -2183,15 +2307,15 @@
             "segment": "Sedan",
             "yearLabel": "2021/2022",
             "year": 2022,
-            "km": 33900.4,
-            "city": "PORTO ALEGRE / RS",
-            "color": "Branco",
+            "km": 47273.2,
+            "city": "BALNEÁRIO CAMBORIÚ / SC",
+            "color": "Preto Ônix",
             "doors": 4,
             "transmission": "Automatizado 7M",
             "fuel": "Gasolina",
             "power": "204 cv",
-            "seller": "Concessionária",
-            "price": 229000,
+            "seller": "Pessoa Física",
+            "price": 228000,
             "fipe": 236800,
             "featured": false,
             "imageUrl": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80",
@@ -2231,15 +2355,15 @@
             "segment": "Sedan",
             "yearLabel": "2022/2023",
             "year": 2023,
-            "km": 27650,
-            "city": "GOIÂNIA / GO",
-            "color": "Vermelho",
+            "km": 37687.2,
+            "city": "BALNEÁRIO CAMBORIÚ / SC",
+            "color": "Prata Metálico",
             "doors": 4,
             "transmission": "Automático CVT",
             "fuel": "Flex",
             "power": "126 cv",
-            "seller": "Pessoa Física",
-            "price": 114900,
+            "seller": "Concessionária",
+            "price": 113900,
             "fipe": 118500,
             "featured": false,
             "imageUrl": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80",
@@ -2279,15 +2403,15 @@
             "segment": "Sedan",
             "yearLabel": "2019/2020",
             "year": 2020,
-            "km": 54800,
-            "city": "SÃO JOSÉ DOS CAMPOS / SP",
-            "color": "Cinza",
+            "km": 71545.4,
+            "city": "INDAIATUBA / SP",
+            "color": "Azul Marinho",
             "doors": 4,
             "transmission": "Automático 9M",
             "fuel": "Gasolina",
             "power": "156 cv",
             "seller": "Loja Verificada",
-            "price": 168900,
+            "price": 167900,
             "fipe": 174200,
             "featured": false,
             "imageUrl": "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1200&q=80",
@@ -2327,15 +2451,15 @@
             "segment": "Hatch",
             "yearLabel": "2018/2019",
             "year": 2019,
-            "km": 62800,
-            "city": "SÃO PAULO / SP",
-            "color": "Vermelho",
+            "km": 89811.4,
+            "city": "BLUMENAU / SC",
+            "color": "Vermelho Rubi",
             "doors": 4,
             "transmission": "Automatizado DSG",
             "fuel": "Gasolina",
             "power": "230 cv",
-            "seller": "Loja Verificada",
-            "price": 174900,
+            "seller": "Pessoa Física",
+            "price": 175400,
             "fipe": 179000,
             "featured": true,
             "imageUrl": "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=1200&q=80",
@@ -2375,15 +2499,15 @@
             "segment": "Hatch",
             "yearLabel": "2023/2023",
             "year": 2023,
-            "km": 18450.5,
-            "city": "JOINVILLE / SC",
-            "color": "Vermelho",
+            "km": 39441.2,
+            "city": "GOIÂNIA / GO",
+            "color": "Branco Polar",
             "doors": 4,
             "transmission": "Automático 6M",
             "fuel": "Flex",
             "power": "150 cv",
             "seller": "Concessionária",
-            "price": 132900,
+            "price": 132400,
             "fipe": 136400,
             "featured": true,
             "imageUrl": "https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1200&q=80",
@@ -2423,15 +2547,15 @@
             "segment": "Hatch",
             "yearLabel": "2022/2023",
             "year": 2023,
-            "km": 24190,
-            "city": "CURITIBA / PR",
-            "color": "Azul",
+            "km": 33737.1,
+            "city": "JOINVILLE / SC",
+            "color": "Cinza Lunar",
             "doors": 4,
             "transmission": "Automático 6M",
             "fuel": "Flex",
             "power": "118 cv",
             "seller": "Loja Verificada",
-            "price": 86900,
+            "price": 86400,
             "fipe": 90200,
             "featured": false,
             "imageUrl": "https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=1200&q=80",
@@ -2471,15 +2595,15 @@
             "segment": "Hatch",
             "yearLabel": "2023/2024",
             "year": 2024,
-            "km": 15900.2,
-            "city": "CAMPINAS / SP",
-            "color": "Prata",
+            "km": 24534.8,
+            "city": "SÃO JOSÉ DOS CAMPOS / SP",
+            "color": "Preto Ninja",
             "doors": 4,
             "transmission": "Automático 6M",
             "fuel": "Flex",
             "power": "120 cv",
-            "seller": "Concessionária",
-            "price": 96500,
+            "seller": "Pessoa Física",
+            "price": 95500,
             "fipe": 99800,
             "featured": false,
             "imageUrl": "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1200&q=80",
@@ -2519,15 +2643,15 @@
             "segment": "Hatch",
             "yearLabel": "2022/2023",
             "year": 2023,
-            "km": 31400,
-            "city": "LONDRINA / PR",
-            "color": "Preto",
+            "km": 38392.4,
+            "city": "RIO DO SUL / SC",
+            "color": "Azul Cobalto",
             "doors": 4,
             "transmission": "Automático 6M",
             "fuel": "Flex",
             "power": "116 cv",
-            "seller": "Pessoa Física",
-            "price": 84500,
+            "seller": "Concessionária",
+            "price": 86000,
             "fipe": 87900,
             "featured": false,
             "imageUrl": "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1200&q=80",
@@ -2567,15 +2691,15 @@
             "segment": "Hatch",
             "yearLabel": "2022/2023",
             "year": 2023,
-            "km": 29300.7,
-            "city": "SOROCABA / SP",
-            "color": "Branco",
+            "km": 36675.5,
+            "city": "ITAJAÍ / SC",
+            "color": "Vermelho Rubi",
             "doors": 4,
             "transmission": "Automático CVT",
             "fuel": "Flex",
             "power": "110 cv",
             "seller": "Loja Verificada",
-            "price": 94900,
+            "price": 94400,
             "fipe": 98100,
             "featured": false,
             "imageUrl": "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1200&q=80",
@@ -2615,15 +2739,15 @@
             "segment": "Hatch",
             "yearLabel": "2020/2021",
             "year": 2021,
-            "km": 36700,
-            "city": "RIO DE JANEIRO / RJ",
-            "color": "Vermelho",
+            "km": 69888.7,
+            "city": "BAURU / SP",
+            "color": "Branco Polar",
             "doors": 4,
             "transmission": "Automatizado 7M",
             "fuel": "Gasolina",
             "power": "192 cv",
-            "seller": "Loja Verificada",
-            "price": 169900,
+            "seller": "Pessoa Física",
+            "price": 170900,
             "fipe": 175600,
             "featured": true,
             "imageUrl": "https://images.unsplash.com/photo-1567808291548-fc3ee04dbcf0?auto=format&fit=crop&w=1200&q=80",
@@ -2663,15 +2787,15 @@
             "segment": "Hatch",
             "yearLabel": "2022/2023",
             "year": 2023,
-            "km": 33800,
-            "city": "UBERLÂNDIA / MG",
-            "color": "Cinza",
+            "km": 43589.8,
+            "city": "INDAIATUBA / SP",
+            "color": "Cinza Lunar",
             "doors": 4,
             "transmission": "Automático CVT",
             "fuel": "Flex",
             "power": "107 cv",
-            "seller": "Loja Verificada",
-            "price": 81900,
+            "seller": "Concessionária",
+            "price": 82900,
             "fipe": 84700,
             "featured": false,
             "imageUrl": "https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?auto=format&fit=crop&w=1200&q=80",
@@ -2711,15 +2835,15 @@
             "segment": "Hatch",
             "yearLabel": "2020/2021",
             "year": 2021,
-            "km": 42150.3,
-            "city": "BALNEÁRIO CAMBORIÚ / SC",
-            "color": "Branco",
+            "km": 65265.1,
+            "city": "BLUMENAU / SC",
+            "color": "Preto Ninja",
             "doors": 4,
             "transmission": "Automatizado 7M",
             "fuel": "Gasolina",
             "power": "163 cv",
-            "seller": "Concessionária",
-            "price": 184900,
+            "seller": "Loja Verificada",
+            "price": 186400,
             "fipe": 191000,
             "featured": false,
             "imageUrl": "https://images.unsplash.com/photo-1549924231-f129b911e442?auto=format&fit=crop&w=1200&q=80",
@@ -2759,15 +2883,15 @@
             "segment": "Hatch",
             "yearLabel": "2021/2022",
             "year": 2022,
-            "km": 38900,
-            "city": "RIBEIRÃO PRETO / SP",
-            "color": "Vermelho",
+            "km": 47522.2,
+            "city": "UBERLÂNDIA / MG",
+            "color": "Azul Cobalto",
             "doors": 4,
             "transmission": "Automático 6M",
             "fuel": "Flex",
             "power": "153 cv",
             "seller": "Pessoa Física",
-            "price": 116900,
+            "price": 115900,
             "fipe": 120500,
             "featured": false,
             "imageUrl": "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=1200&q=80",
@@ -2807,15 +2931,15 @@
             "segment": "SUV",
             "yearLabel": "2022/2023",
             "year": 2023,
-            "km": 29450,
-            "city": "CAMPINAS / SP",
-            "color": "Cinza",
+            "km": 32471.2,
+            "city": "LONDRINA / PR",
+            "color": "Branco Pérola",
             "doors": 4,
             "transmission": "Automático 6M",
             "fuel": "Flex",
             "power": "185 cv",
             "seller": "Concessionária",
-            "price": 148900,
+            "price": 148400,
             "fipe": 154200,
             "featured": true,
             "imageUrl": "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1200&q=80",
@@ -2855,15 +2979,15 @@
             "segment": "SUV",
             "yearLabel": "2023/2024",
             "year": 2024,
-            "km": 12840.6,
-            "city": "SÃO PAULO / SP",
-            "color": "Branco",
+            "km": 29389.1,
+            "city": "CAXIAS DO SUL / RS",
+            "color": "Cinza Chumbo",
             "doors": 4,
             "transmission": "Automático CVT",
             "fuel": "Flex",
             "power": "177 cv",
-            "seller": "Concessionária",
-            "price": 176900,
+            "seller": "Loja Verificada",
+            "price": 175900,
             "fipe": 182500,
             "featured": true,
             "imageUrl": "https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?auto=format&fit=crop&w=1200&q=80",
@@ -2903,15 +3027,15 @@
             "segment": "SUV",
             "yearLabel": "2022/2023",
             "year": 2023,
-            "km": 35200,
-            "city": "FLORIANÓPOLIS / SC",
-            "color": "Prata",
+            "km": 38946.2,
+            "city": "CAMPINAS / SP",
+            "color": "Preto Carbono",
             "doors": 4,
             "transmission": "Automático 6M",
             "fuel": "Flex",
             "power": "150 cv",
-            "seller": "Loja Verificada",
-            "price": 134900,
+            "seller": "Pessoa Física",
+            "price": 135400,
             "fipe": 138900,
             "featured": false,
             "imageUrl": "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=1200&q=80",
@@ -2951,15 +3075,15 @@
             "segment": "SUV",
             "yearLabel": "2022/2023",
             "year": 2023,
-            "km": 26700,
-            "city": "CURITIBA / PR",
-            "color": "Preto",
+            "km": 34618.2,
+            "city": "JOINVILLE / SC",
+            "color": "Prata Bari",
             "doors": 4,
             "transmission": "Automático CVT",
             "fuel": "Híbrido",
             "power": "122 cv",
             "seller": "Concessionária",
-            "price": 172900,
+            "price": 173400,
             "fipe": 178400,
             "featured": true,
             "imageUrl": "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1200&q=80",
@@ -2999,15 +3123,15 @@
             "segment": "SUV",
             "yearLabel": "2023/2024",
             "year": 2024,
-            "km": 17320.4,
-            "city": "BLUMENAU / SC",
-            "color": "Azul",
+            "km": 21759.2,
+            "city": "BAURU / SP",
+            "color": "Verde Esmeralda",
             "doors": 4,
             "transmission": "Automático 6M",
             "fuel": "Flex",
             "power": "128 cv",
-            "seller": "Concessionária",
-            "price": 124900,
+            "seller": "Loja Verificada",
+            "price": 123900,
             "fipe": 128700,
             "featured": false,
             "imageUrl": "https://images.unsplash.com/photo-1609521263047-f8f205293f24?auto=format&fit=crop&w=1200&q=80",
@@ -3047,15 +3171,15 @@
             "segment": "SUV",
             "yearLabel": "2022/2023",
             "year": 2023,
-            "km": 31900,
-            "city": "GOIÂNIA / GO",
-            "color": "Branco",
+            "km": 34143.7,
+            "city": "CASCAVEL / PR",
+            "color": "Branco Pérola",
             "doors": 4,
             "transmission": "Automático 6M",
             "fuel": "Flex",
             "power": "167 cv",
-            "seller": "Loja Verificada",
-            "price": 142500,
+            "seller": "Pessoa Física",
+            "price": 141500,
             "fipe": 146800,
             "featured": false,
             "imageUrl": "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=1200&q=80",
@@ -3095,15 +3219,15 @@
             "segment": "SUV",
             "yearLabel": "2022/2023",
             "year": 2023,
-            "km": 37410,
-            "city": "BELO HORIZONTE / MG",
-            "color": "Cinza",
+            "km": 33148.7,
+            "city": "CHAPECÓ / SC",
+            "color": "Cinza Chumbo",
             "doors": 4,
             "transmission": "Automático 6M",
             "fuel": "Flex",
             "power": "133 cv",
-            "seller": "Pessoa Física",
-            "price": 119900,
+            "seller": "Concessionária",
+            "price": 120900,
             "fipe": 123600,
             "featured": false,
             "imageUrl": "https://images.unsplash.com/photo-1580274455191-1c62238fa333?auto=format&fit=crop&w=1200&q=80",
@@ -3143,15 +3267,15 @@
             "segment": "SUV",
             "yearLabel": "2022/2023",
             "year": 2023,
-            "km": 39800,
-            "city": "CAMPO GRANDE / MS",
-            "color": "Branco",
+            "km": 42690.9,
+            "city": "ANÁPOLIS / GO",
+            "color": "Preto Carbono",
             "doors": 4,
             "transmission": "Automático 6M",
             "fuel": "Diesel",
             "power": "204 cv",
-            "seller": "Concessionária",
-            "price": 349900,
+            "seller": "Loja Verificada",
+            "price": 350900,
             "fipe": 358500,
             "featured": true,
             "imageUrl": "https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=1200&q=80",
@@ -3191,15 +3315,15 @@
             "segment": "SUV",
             "yearLabel": "2021/2022",
             "year": 2022,
-            "km": 34100.9,
-            "city": "SÃO PAULO / SP",
-            "color": "Preto",
+            "km": 58060.3,
+            "city": "PELOTAS / RS",
+            "color": "Prata Bari",
             "doors": 4,
             "transmission": "Automático 8M",
             "fuel": "Híbrido",
             "power": "407 cv",
-            "seller": "Concessionária",
-            "price": 289000,
+            "seller": "Pessoa Física",
+            "price": 288000,
             "fipe": 298500,
             "featured": true,
             "imageUrl": "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=1200&q=80",
@@ -3239,15 +3363,15 @@
             "segment": "SUV",
             "yearLabel": "2023/2024",
             "year": 2024,
-            "km": 14600,
-            "city": "PORTO ALEGRE / RS",
-            "color": "Vermelho",
+            "km": 26048.1,
+            "city": "BLUMENAU / SC",
+            "color": "Verde Esmeralda",
             "doors": 4,
             "transmission": "Automático 6M",
             "fuel": "Flex",
             "power": "185 cv",
             "seller": "Concessionária",
-            "price": 144900,
+            "price": 143400,
             "fipe": 149200,
             "featured": false,
             "imageUrl": "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1200&q=80",
@@ -3287,15 +3411,15 @@
             "segment": "Camionete",
             "yearLabel": "2022/2023",
             "year": 2023,
-            "km": 41200,
-            "city": "RIBEIRÃO PRETO / SP",
-            "color": "Prata",
+            "km": 40521.2,
+            "city": "CAMPINAS / SP",
+            "color": "Prata Metálico",
             "doors": 4,
             "transmission": "Automático 6M",
             "fuel": "Diesel",
             "power": "204 cv",
-            "seller": "Concessionária",
-            "price": 268900,
+            "seller": "Loja Verificada",
+            "price": 267900,
             "fipe": 276500,
             "featured": true,
             "imageUrl": "https://images.unsplash.com/photo-1559416523-140ddc3d238c?auto=format&fit=crop&w=1200&q=80",
@@ -3335,15 +3459,15 @@
             "segment": "Camionete",
             "yearLabel": "2023/2024",
             "year": 2024,
-            "km": 18950.5,
-            "city": "CUIABÁ / MT",
-            "color": "Cinza",
+            "km": 28994.1,
+            "city": "NITERÓI / RJ",
+            "color": "Branco Glacial",
             "doors": 4,
             "transmission": "Automático 10M",
             "fuel": "Diesel",
             "power": "250 cv",
-            "seller": "Concessionária",
-            "price": 294900,
+            "seller": "Pessoa Física",
+            "price": 296400,
             "fipe": 304000,
             "featured": true,
             "imageUrl": "https://images.unsplash.com/photo-1605893477799-b99e3b8b93fe?auto=format&fit=crop&w=1200&q=80",
@@ -3383,15 +3507,15 @@
             "segment": "Camionete",
             "yearLabel": "2022/2023",
             "year": 2023,
-            "km": 46300,
-            "city": "GOIÂNIA / GO",
-            "color": "Preto",
+            "km": 39103.8,
+            "city": "CURITIBA / PR",
+            "color": "Preto Eclipse",
             "doors": 4,
             "transmission": "Automático 6M",
             "fuel": "Diesel",
             "power": "200 cv",
-            "seller": "Loja Verificada",
-            "price": 224900,
+            "seller": "Concessionária",
+            "price": 224400,
             "fipe": 232400,
             "featured": false,
             "imageUrl": "https://images.unsplash.com/photo-1583267746897-2cf415887172?auto=format&fit=crop&w=1200&q=80",
@@ -3431,15 +3555,15 @@
             "segment": "Camionete",
             "yearLabel": "2022/2023",
             "year": 2023,
-            "km": 33750.2,
-            "city": "CHAPECÓ / SC",
-            "color": "Branco",
+            "km": 41415.5,
+            "city": "RIO DO SUL / SC",
+            "color": "Cinza Titanium",
             "doors": 4,
             "transmission": "Automático 9M",
             "fuel": "Diesel",
             "power": "170 cv",
             "seller": "Loja Verificada",
-            "price": 159900,
+            "price": 158900,
             "fipe": 165200,
             "featured": true,
             "imageUrl": "https://images.unsplash.com/photo-1566008885218-90abf9200ddb?auto=format&fit=crop&w=1200&q=80",
@@ -3479,15 +3603,15 @@
             "segment": "Camionete",
             "yearLabel": "2021/2022",
             "year": 2022,
-            "km": 52400,
-            "city": "CASCAVEL / PR",
-            "color": "Azul",
+            "km": 52850.7,
+            "city": "PORTO ALEGRE / RS",
+            "color": "Vermelho Bari",
             "doors": 4,
             "transmission": "Automático 8M",
             "fuel": "Diesel",
             "power": "258 cv",
             "seller": "Pessoa Física",
-            "price": 234900,
+            "price": 235400,
             "fipe": 242000,
             "featured": true,
             "imageUrl": "https://images.unsplash.com/photo-1612544448445-b8232cff3b6c?auto=format&fit=crop&w=1200&q=80",
@@ -3527,15 +3651,15 @@
             "segment": "Camionete",
             "yearLabel": "2022/2023",
             "year": 2023,
-            "km": 29800,
-            "city": "LONDRINA / PR",
-            "color": "Cinza",
+            "km": 44197.1,
+            "city": "CHAPECÓ / SC",
+            "color": "Prata Metálico",
             "doors": 4,
             "transmission": "Automático 7M",
             "fuel": "Diesel",
             "power": "190 cv",
             "seller": "Concessionária",
-            "price": 239900,
+            "price": 238900,
             "fipe": 247500,
             "featured": false,
             "imageUrl": "https://images.unsplash.com/photo-1590362891991-f776e747a588?auto=format&fit=crop&w=1200&q=80",
@@ -3575,15 +3699,15 @@
             "segment": "Camionete",
             "yearLabel": "2023/2024",
             "year": 2024,
-            "km": 11420.8,
-            "city": "SÃO PAULO / SP",
-            "color": "Vermelho",
+            "km": 25438.4,
+            "city": "JUIZ DE FORA / MG",
+            "color": "Branco Glacial",
             "doors": 4,
             "transmission": "Automático 9M",
             "fuel": "Gasolina",
             "power": "272 cv",
-            "seller": "Concessionária",
-            "price": 252900,
+            "seller": "Loja Verificada",
+            "price": 251900,
             "fipe": 261000,
             "featured": true,
             "imageUrl": "https://images.unsplash.com/photo-1533106418989-88406c7cc8ca?auto=format&fit=crop&w=1200&q=80",
@@ -3623,15 +3747,15 @@
             "segment": "Camionete",
             "yearLabel": "2022/2023",
             "year": 2023,
-            "km": 44100,
-            "city": "PASSO FUNDO / RS",
-            "color": "Branco",
+            "km": 32285.6,
+            "city": "CHAPECÓ / SC",
+            "color": "Preto Eclipse",
             "doors": 4,
             "transmission": "Automático 6M",
             "fuel": "Diesel",
             "power": "190 cv",
-            "seller": "Loja Verificada",
-            "price": 219900,
+            "seller": "Pessoa Física",
+            "price": 219400,
             "fipe": 226800,
             "featured": false,
             "imageUrl": "https://images.unsplash.com/photo-1622185135505-2d795003994a?auto=format&fit=crop&w=1200&q=80",
@@ -3671,15 +3795,15 @@
             "segment": "Camionete",
             "yearLabel": "2023/2024",
             "year": 2024,
-            "km": 16500,
-            "city": "RIO DO SUL / SC",
-            "color": "Prata",
+            "km": 28823.4,
+            "city": "RIBEIRÃO PRETO / SP",
+            "color": "Cinza Titanium",
             "doors": 4,
             "transmission": "Automático CVT",
             "fuel": "Flex",
             "power": "130 cv",
             "seller": "Concessionária",
-            "price": 124900,
+            "price": 126400,
             "fipe": 128900,
             "featured": false,
             "imageUrl": "https://images.unsplash.com/photo-1559416523-140ddc3d238c?auto=format&fit=crop&w=1200&q=80",
@@ -3719,15 +3843,15 @@
             "segment": "Camionete",
             "yearLabel": "2022/2023",
             "year": 2023,
-            "km": 23900.3,
-            "city": "CURITIBA / PR",
-            "color": "Azul",
+            "km": 43452.7,
+            "city": "UBERLÂNDIA / MG",
+            "color": "Vermelho Bari",
             "doors": 4,
             "transmission": "Automático 8M",
             "fuel": "Gasolina",
             "power": "253 cv",
-            "seller": "Concessionária",
-            "price": 204900,
+            "seller": "Loja Verificada",
+            "price": 204400,
             "fipe": 211500,
             "featured": false,
             "imageUrl": "https://images.unsplash.com/photo-1605893477799-b99e3b8b93fe?auto=format&fit=crop&w=1200&q=80",
@@ -4114,9 +4238,16 @@
         titleEl.textContent = `Editar: ${v.brand} ${v.model}`;
         deleteBtn.style.display = "inline-flex";
 
+        const fourPhotos = getVehicleFourPhotos(v);
         document.getElementById("edit-id").value = v.id;
-        document.getElementById("edit-imageUrl").value = v.imageUrl || "";
-        updateEditImagePreview(v.imageUrl || "");
+        document.getElementById("edit-imageUrl").value = v.imageUrl || fourPhotos[0].url || "";
+        document.getElementById("edit-photo-1").value = (fourPhotos[1] && fourPhotos[1].url) || "";
+        document.getElementById("edit-photo-2").value = (fourPhotos[2] && fourPhotos[2].url) || "";
+        document.getElementById("edit-photo-3").value = (fourPhotos[3] && fourPhotos[3].url) || "";
+        updateEditSlotPreview(0, document.getElementById("edit-imageUrl").value);
+        updateEditSlotPreview(1, document.getElementById("edit-photo-1").value);
+        updateEditSlotPreview(2, document.getElementById("edit-photo-2").value);
+        updateEditSlotPreview(3, document.getElementById("edit-photo-3").value);
         document.getElementById("edit-brand").value = v.brand || "";
         document.getElementById("edit-model").value = v.model || "";
         document.getElementById("edit-version").value = v.version || "";
@@ -4137,9 +4268,18 @@
         deleteBtn.style.display = "none";
         document.getElementById("vehicle-editor-form").reset();
         document.getElementById("edit-id").value = "";
-        const defaultPhoto = "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=800&q=80";
-        document.getElementById("edit-imageUrl").value = defaultPhoto;
-        updateEditImagePreview(defaultPhoto);
+        const def0 = "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1200&q=80";
+        const def1 = "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1200&q=80";
+        const def2 = "https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=1200&q=80";
+        const def3 = "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80";
+        document.getElementById("edit-imageUrl").value = def0;
+        document.getElementById("edit-photo-1").value = def1;
+        document.getElementById("edit-photo-2").value = def2;
+        document.getElementById("edit-photo-3").value = def3;
+        updateEditSlotPreview(0, def0);
+        updateEditSlotPreview(1, def1);
+        updateEditSlotPreview(2, def2);
+        updateEditSlotPreview(3, def3);
       }
 
       modal.classList.add("is-open");
@@ -4148,11 +4288,29 @@
       }
     }
 
-    function updateEditImagePreview(url) {
-      const img = document.getElementById("edit-img-preview");
+    function updateEditSlotPreview(slotIdx, url) {
+      const img = document.getElementById(`edit-img-preview-${slotIdx}`);
       if (img) {
         img.src = url || "https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?auto=format&fit=crop&w=800&q=80";
       }
+    }
+
+    function updateEditImagePreview(url) {
+      updateEditSlotPreview(0, url);
+    }
+
+    function handlePhotoFileUpload(event, slotIdx) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = String(reader.result || "");
+        const inputId = slotIdx === 0 ? "edit-imageUrl" : `edit-photo-${slotIdx}`;
+        const inputEl = document.getElementById(inputId);
+        if (inputEl) inputEl.value = dataUrl;
+        updateEditSlotPreview(slotIdx, dataUrl);
+      };
+      reader.readAsDataURL(file);
     }
 
     function editCurrentModalVehicle() {
@@ -4211,11 +4369,12 @@
         featured: previousObj.featured !== undefined ? previousObj.featured : true,
         customPhotoEdited: true,
         imageUrl,
-        gallery: (() => {
-          const g = getVehicleFourPhotos(previousObj);
-          g[0] = { label: "Frente", url: imageUrl };
-          return g;
-        })(),
+        gallery: [
+          { label: "Frente (Principal)", url: imageUrl },
+          { label: "Lateral", url: document.getElementById("edit-photo-1").value.trim() || imageUrl },
+          { label: "Traseira", url: document.getElementById("edit-photo-2").value.trim() || imageUrl },
+          { label: "Interna", url: document.getElementById("edit-photo-3").value.trim() || imageUrl }
+        ],
         items: items.length ? items : ["Ar-condicionado", "Direção elétrica", "Airbags frontais"]
       };
 
@@ -4829,9 +4988,28 @@
     async function initMarketplace() {
       updateAuthHeaderStatus();
       await loadVehiclesDatabase();
+
+      const params = new URLSearchParams(window.location.search);
+      const paramSegment = params.get("segment");
+      const paramAction = params.get("action");
+      const paramVehicle = params.get("vehicle");
+
+      if (paramSegment && ["Todos", "Sedan", "Hatch", "SUV", "Camionete"].includes(paramSegment)) {
+        appState.segment = paramSegment;
+        document.querySelectorAll(".nav-tab").forEach((tab) => {
+          tab.classList.toggle("is-active", tab.dataset.seg === paramSegment);
+        });
+      }
+
       syncFilterInputsFromState();
       renderCatalog();
       resolveAccurateModelPhotos();
+
+      if (paramAction === "novo") {
+        openVehicleEditorModal(null);
+      } else if (paramVehicle) {
+        openVehicleModal(paramVehicle);
+      }
 
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
